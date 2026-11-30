@@ -43,7 +43,7 @@ const FOOTER_GROUPS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm leading-6 text-ink-2">
@@ -56,6 +56,26 @@ export function SiteFooter() {
           >
             {SUPPORT_EMAIL}
           </a>
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-ink">Download</p>
+          <ul className="mt-3 space-y-1">
+            <li>
+              <a
+                href={PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center text-sm text-ink-2 transition-colors hover:text-ink"
+              >
+                Google Play
+              </a>
+            </li>
+            <li>
+              <span className="inline-flex min-h-9 items-center text-sm text-ink-2">
+                App Store (coming soon)
+              </span>
+            </li>
+          </ul>
         </div>
         {FOOTER_GROUPS.map((group) => (
           <div key={group.title}>
@@ -77,12 +97,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-ink-2 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>
-            © {new Date().getFullYear()} FitLens AI ·{" "}
-            <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
-              Get it on Google Play
-            </a>
-          </span>
+          <span>© {new Date().getFullYear()} FitLens AI</span>
           <a
             href="https://repdb.co"
             target="_blank"

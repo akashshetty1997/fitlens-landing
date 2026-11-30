@@ -48,7 +48,8 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         "@type": "MobileApplication",
         "@id": `${SITE_URL}/#app`,
         name: "FitLens AI",
-        operatingSystem: "iOS, Android",
+        // Add "iOS" when the App Store listing is live
+        operatingSystem: "Android",
         installUrl: PLAY_URL,
         sameAs: [PLAY_URL],
         applicationCategory: "HealthApplication",

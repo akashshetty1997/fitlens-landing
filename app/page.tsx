@@ -52,7 +52,7 @@ import { SiteFooter } from "@/components/site-chrome";
 import { StructuredData } from "@/components/structured-data";
 import { PilotForm } from "@/components/pilot-form";
 import { PLAY_URL } from "@/lib/site";
-import { PlayBadge } from "@/components/play-badge";
+import { StoreBadges } from "@/components/store-badges";
 import { HeroVideo } from "@/components/hero-video";
 import { AiDemo } from "@/components/ai-demo";
 import { Phone, type Screen } from "@/components/phone";
@@ -154,7 +154,7 @@ const steps = [
 const pilotFacts = [
   ["Free for up to 10 clients", "Pilot trainers keep 10 free clients after launch. Coaching more? Email us and we'll add room."],
   ["Clients always free", "Your clients never pay to use FitLens AI."],
-  ["iPhone and Android", "FitLens AI is on iPhone, and on Android through Google Play."],
+  ["Android now, iPhone soon", "FitLens AI is on Google Play now. The iPhone app is coming to the App Store soon."],
   ["Private by default", "No ads. Data is never sold, and clients can delete their account any time."],
 ];
 
@@ -256,11 +256,11 @@ const faqs = [
   },
   {
     q: "What do my clients need?",
-    a: "Just the FitLens AI app, on iPhone or Android. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
+    a: "Just the FitLens AI app, on Android from Google Play now, and on iPhone soon. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
   },
   {
     q: "Is there an Android app?",
-    a: "Yes. FitLens AI is on Google Play for Android phones, and on iPhone. Your clients can use either.",
+    a: "Yes. FitLens AI is on Google Play for Android phones now. The iPhone app is coming to the App Store soon.",
   },
   {
     q: "What happens to my clients' data?",
@@ -407,7 +407,7 @@ function Hero() {
 
           <div className="mt-9 flex flex-col items-center gap-4">
             <PilotForm id="hero-email" agentTool />
-            <PlayBadge />
+            <StoreBadges />
             <Link
               href="#how"
               className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
@@ -432,11 +432,7 @@ function Hero() {
             ))}
           </dl>
           <p className="mt-6 text-sm text-ink-2">
-            Clients always free · iPhone and Android ·{" "}
-            <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
-              Get it on Google Play
-            </a>{" "}
-            ·{" "}
+            Clients always free · Android now, iPhone soon ·{" "}
             <Link href="#features" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
               See every feature
             </Link>
@@ -855,11 +851,11 @@ function FinalCta() {
           We&apos;re onboarding a small group of personal trainers first. Leave
           your email and we&apos;ll set you up, free for up to 10 clients,
           and you keep that after launch.
-          FitLens AI is on iPhone and Android, and your clients always use it for free.
+          FitLens AI is on Google Play now and coming to iPhone soon. Your clients always use it for free.
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">
           <PilotForm id="pilot-email" />
-          <PlayBadge />
+          <StoreBadges />
         </div>
       </div>
     </section>
