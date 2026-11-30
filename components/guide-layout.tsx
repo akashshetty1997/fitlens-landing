@@ -87,7 +87,7 @@ export function GuideLayout({
           {guide.description}
         </p>
         <p className="mt-6 border-b border-line pb-8 text-sm text-ink-2">
-          By the FitLens team <span className="text-ink-2">{"//"}</span>{" "}
+          By the FitLens AI team <span className="text-ink-2">{"//"}</span>{" "}
           {formatDate(guide.published)}{" "}
           {guide.updated && (
             <>
@@ -102,13 +102,13 @@ export function GuideLayout({
 
         <aside className="mt-16 rounded-[20px] bg-card p-7">
           <p className="text-sm font-semibold text-ink">
-            FitLens
+            FitLens AI
           </p>
           <p className="mt-3 text-2xl font-bold tracking-tight">
             See every client&apos;s meals in one place.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            Clients snap a photo of each meal, FitLens estimates the calories
+            Clients snap a photo of each meal, FitLens AI estimates the calories
             and macros, and you get a daily list of who needs you. Pilot
             trainers get up to 10 clients free.
           </p>

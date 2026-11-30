@@ -159,7 +159,7 @@ export function AiDemo() {
         </ul>
 
         <p className="mt-5 text-xs leading-5 text-ink-2">
-          A real FitLens analysis, replayed as an example. Nutrition values are
+          A real FitLens AI analysis, replayed as an example. Nutrition values are
           AI estimates to support coaching, not medical advice.
         </p>
       </div>

@@ -7,14 +7,14 @@ import { SITE_URL } from "@/lib/site";
 const path = "/workout-plans";
 const title = "Workout Plan App for Personal Trainers";
 const description =
-  "Build workout plans from 650+ exercises, share them with clients and see every set they log. FitLens puts training and nutrition coaching in one app.";
+  "Build workout plans from 650+ exercises, share them with clients and see every set they log. FitLens AI puts training and nutrition coaching in one app.";
 const updated = "2026-10-26";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title: `${title} | FitLens`, description },
+  openGraph: { url: path, title: `${title} | FitLens AI`, description },
 };
 
 const screens = [
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: "Do clients have to pay for workouts?",
-    a: "No. Clients always use FitLens for free, including workout plans. Trainers in the pilot coach up to 10 clients free too, and keep that after launch.",
+    a: "No. Clients always use FitLens AI for free, including workout plans. Trainers in the pilot coach up to 10 clients free too, and keep that after launch.",
   },
 ];
 
@@ -86,10 +86,10 @@ export default function WorkoutPlansPage() {
       }
       intro={
         <p>
-          FitLens is a workout plan app for personal trainers. Build a plan from
+          FitLens AI is a workout plan app for personal trainers. Build a plan from
           more than 650 exercises, share it with any client, and they follow it
           one set at a time on their phone. Every set they log, with the weight,
-          reps and time, lands in FitLens next to their meals, so you coach
+          reps and time, lands in FitLens AI next to their meals, so you coach
           training and nutrition from one place.
         </p>
       }
@@ -168,7 +168,7 @@ export default function WorkoutPlansPage() {
       <h2>Training and nutrition in one app</h2>
       <p>
         Most trainers run workouts in one app and food diaries in another, or in
-        WhatsApp. FitLens keeps both together: clients log meals with a photo
+        WhatsApp. FitLens AI keeps both together: clients log meals with a photo
         and follow your workouts in the same app, and you see both on one
         client screen. Shared tasks tie it together, for example &ldquo;film
         your last set&rdquo; linked to a workout day. Read more about{" "}
@@ -190,7 +190,7 @@ export default function WorkoutPlansPage() {
 
       <h2>Pricing</h2>
       <p>
-        Workout plans are included in FitLens at no extra cost. Trainers who
+        Workout plans are included in FitLens AI at no extra cost. Trainers who
         join the pilot get <strong>up to 10 clients free</strong>, and keep that
         after launch. Clients always use it for free.
       </p>

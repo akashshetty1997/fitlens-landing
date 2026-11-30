@@ -6,13 +6,13 @@ import { Phone } from "@/components/phone";
 const path = "/for-trainers";
 const title = "Nutrition Tracking App for Personal Trainers";
 const description =
-  "FitLens lets personal trainers see what clients actually eat. Clients snap a photo of each meal, AI estimates calories and macros, and you get a daily list of who needs you.";
+  "FitLens AI lets personal trainers see what clients actually eat. Clients snap a photo of each meal, AI estimates calories and macros, and you get a daily list of who needs you.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title: `${title} | FitLens`, description },
+  openGraph: { url: path, title: `${title} | FitLens AI`, description },
 };
 
 const screens = [
@@ -49,8 +49,8 @@ export default function ForTrainersPage() {
       }
       intro={
         <p>
-          FitLens shows you what your clients actually eat. Clients snap a photo
-          of each meal or type a one-line description, FitLens estimates the
+          FitLens AI shows you what your clients actually eat. Clients snap a photo
+          of each meal or type a one-line description, FitLens AI estimates the
           calories, protein, carbs and fat, and every meal lands on your
           dashboard with a daily list of the clients who need you most.
         </p>
@@ -78,7 +78,7 @@ export default function ForTrainersPage() {
         usually find out a client has drifted weeks after it started.
       </p>
       <p>
-        FitLens fixes the two things that break nutrition coaching:{" "}
+        FitLens AI fixes the two things that break nutrition coaching:{" "}
         <strong>clients stop logging</strong> because it&apos;s tedious, and{" "}
         <strong>trainers can&apos;t see the data</strong> without chasing it.
       </p>
@@ -90,7 +90,7 @@ export default function ForTrainersPage() {
           text description, or both. No weighing, no database searches.
         </li>
         <li>
-          <strong>AI breaks the meal down.</strong> FitLens estimates calories,
+          <strong>AI breaks the meal down.</strong> FitLens AI estimates calories,
           protein, carbs and fat ingredient by ingredient, with a confidence
           score, so clients and coaches can see exactly what was counted.
         </li>
@@ -134,7 +134,7 @@ export default function ForTrainersPage() {
         </li>
         <li>
           <strong>Targets per client.</strong> Set calorie and macro targets
-          that FitLens tracks against every day.
+          that FitLens AI tracks against every day.
         </li>
         <li>
           <strong>Your own squad and chat.</strong> A private group feed for
@@ -162,7 +162,7 @@ export default function ForTrainersPage() {
         <li>A squad that keeps them accountable, and a direct line to you.</li>
       </ul>
       <p>
-        Clients always use FitLens for free. The easier logging is, the more of
+        Clients always use FitLens AI for free. The easier logging is, the more of
         their week you actually see. For a coaching routine built around this,
         read{" "}
         <Link href="/guides/track-client-nutrition">
@@ -171,11 +171,11 @@ export default function ForTrainersPage() {
         .
       </p>
 
-      <h2>Is FitLens right for you?</h2>
+      <h2>Is FitLens AI right for you?</h2>
       <table>
         <thead>
           <tr>
-            <th>FitLens is a good fit if…</th>
+            <th>FitLens AI is a good fit if…</th>
             <th>Consider another tool if…</th>
           </tr>
         </thead>
@@ -202,7 +202,7 @@ export default function ForTrainersPage() {
           <tr>
             <td>You coach in person, online, or both</td>
             <td>
-              Your clients don&apos;t use iPhones (FitLens is iPhone-first)
+              Your clients don&apos;t use iPhones (FitLens AI is iPhone-first)
             </td>
           </tr>
         </tbody>
@@ -211,8 +211,8 @@ export default function ForTrainersPage() {
       <p>
         Photo-based nutrition estimates are best at everyday plated meals and at
         showing trends over a week. They are less reliable for hidden oils,
-        sauces and mixed dishes, which is why FitLens shows every ingredient it
-        counted and lets clients add a short note. FitLens provides estimates
+        sauces and mixed dishes, which is why FitLens AI shows every ingredient it
+        counted and lets clients add a short note. FitLens AI provides estimates
         for coaching and general wellness, not medical advice. More detail in{" "}
         <Link href="/guides/ai-calorie-counter-accuracy">
           how accurate AI calorie counters are
@@ -239,10 +239,10 @@ export default function ForTrainersPage() {
       <h2>Get started in three steps</h2>
       <ol>
         <li>
-          <strong>Join the pilot</strong> and set up your trainer profile in the FitLens app.
+          <strong>Join the pilot</strong> and set up your trainer profile in the FitLens AI app.
         </li>
         <li>
-          <strong>Share your trainer code.</strong> Clients download FitLens, enter the code, and appear in your roster
+          <strong>Share your trainer code.</strong> Clients download FitLens AI, enter the code, and appear in your roster
           and your squad.
         </li>
         <li>
@@ -253,7 +253,7 @@ export default function ForTrainersPage() {
 
       <h2>Common questions</h2>
       <h3>Do my clients need to pay?</h3>
-      <p>No. Clients always use FitLens for free.</p>
+      <p>No. Clients always use FitLens AI for free.</p>
       <h3>Can clients log without a photo?</h3>
       <p>
         Yes. A short text description (&ldquo;two eggs, toast with butter, black coffee&rdquo;) works too, and adding a
@@ -261,7 +261,7 @@ export default function ForTrainersPage() {
       </p>
       <h3>Can I review or correct what the AI estimated?</h3>
       <p>
-        Every meal shows the ingredients FitLens counted, so you and your client can see what was included. You can
+        Every meal shows the ingredients FitLens AI counted, so you and your client can see what was included. You can
         mark meals as verified from your dashboard.
       </p>
       <h3>Is my clients&apos; data private?</h3>

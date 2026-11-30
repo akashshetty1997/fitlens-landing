@@ -6,13 +6,13 @@ import { Mail, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how FitLens collects, uses, shares, and protects your information.",
+    "Learn how FitLens AI collects, uses, shares, and protects your information.",
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
     url: "/privacy-policy",
-    title: "Privacy Policy | FitLens",
+    title: "Privacy Policy | FitLens AI",
     description:
-      "Learn how FitLens collects, uses, shares, and protects your information.",
+      "Learn how FitLens AI collects, uses, shares, and protects your information.",
   },
 };
 
@@ -67,11 +67,11 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
             <section>
               <p>
-                FitLens (&quot;FitLens,&quot; &quot;we,&quot; &quot;us,&quot; or
+                FitLens AI (&quot;FitLens AI,&quot; &quot;we,&quot; &quot;us,&quot; or
                 &quot;our&quot;) provides nutrition tracking, workout and
                 coaching tools for clients and personal trainers. This Privacy Policy explains
                 how we collect, use, disclose, and protect information when you
-                use the FitLens mobile application, website, and related
+                use the FitLens AI mobile application, website, and related
                 services (collectively, the &quot;Services&quot;).
               </p>
               <p className="mt-4">
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
               <h2 className="mb-3 text-2xl font-semibold text-ink">
                 Information we collect
               </h2>
-              <p>Depending on how you use FitLens, we may collect:</p>
+              <p>Depending on how you use FitLens AI, we may collect:</p>
               <ul className="mt-4 list-disc space-y-2 pl-5">
                 <li>
                   <strong className="text-ink">
@@ -111,9 +111,9 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">
                     Steps and sleep from Apple Health or Health Connect:
                   </strong>{" "}
-                  if you turn on Health sync, FitLens reads your daily step
+                  if you turn on Health sync, FitLens AI reads your daily step
                   count and your sleep (time asleep, naps, and when you fell
-                  asleep and woke up). FitLens only reads this data; it never
+                  asleep and woke up). FitLens AI only reads this data; it never
                   writes to or changes your health data. See{" "}
                   <a
                     className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
@@ -125,7 +125,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">Calendar information:</strong>{" "}
-                  for trainers, the events you add to the FitLens calendar
+                  for trainers, the events you add to the FitLens AI calendar
                   (title, notes, start and end time, reminder, and the clients
                   a session is for); for clients, the sessions your trainer
                   adds you to. If you connect Google Calendar, we also
@@ -140,20 +140,20 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">Coaching profile:</strong> for
-                  each client, the notes their trainer keeps in FitLens:
+                  each client, the notes their trainer keeps in FitLens AI:
                   allergies, food preferences, injuries and limitations,
                   available equipment, training experience, and training days
                   per week.
                 </li>
                 <li>
                   <strong className="text-ink">Food preferences:</strong> if
-                  you use FitLens without a trainer, the diet, allergies and
+                  you use FitLens AI without a trainer, the diet, allergies and
                   foods you avoid that you choose to add in your Profile. They
                   are optional, and you can change or clear them at any time.
                 </li>
                 <li>
                   <strong className="text-ink">
-                    FitLens AI conversations (trainers):
+                    FitLens AI assistant conversations (trainers):
                   </strong>{" "}
                   the questions trainers ask the FitLens AI assistant, its
                   answers, the workout and meal plans it drafts, the sessions
@@ -180,7 +180,7 @@ export default function PrivacyPolicyPage() {
                     Camera, microphone, and photos:
                   </strong>{" "}
                   used only when you take or choose a photo, scan a barcode, or
-                  record or choose an exercise demo video. FitLens does not
+                  record or choose an exercise demo video. FitLens AI does not
                   access them in the background.
                 </li>
                 <li>
@@ -221,7 +221,7 @@ export default function PrivacyPolicyPage() {
                   logging a meal, finishing a workout, or sending a message (never
                   the meal, photo, food description, body measurements, or message
                   itself); error and crash reports; a random identifier created by
-                  the app; your FitLens user ID and role (trainer or client); for
+                  the app; your FitLens AI user ID and role (trainer or client); for
                   trainers, how many clients they have; and technical details such
                   as device model, operating system, app version, language, and
                   time zone. We do not record your screen or app sessions, we have
@@ -270,7 +270,7 @@ export default function PrivacyPolicyPage() {
                 <li>
                   run the trainer calendar: send session reminders to trainers
                   and the clients a session is for, and, for trainers who
-                  connect it, keep FitLens and Google Calendar in step;
+                  connect it, keep FitLens AI and Google Calendar in step;
                 </li>
                 <li>
                   connect trainers and clients, including sharing information
@@ -364,7 +364,7 @@ export default function PrivacyPolicyPage() {
                     For legal and safety reasons:
                   </strong>{" "}
                   when reasonably necessary to comply with law, respond to legal
-                  process, protect the rights and safety of users or FitLens, or
+                  process, protect the rights and safety of users or FitLens AI, or
                   investigate fraud or abuse.
                 </li>
                 <li>
@@ -387,7 +387,7 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>
                 Health sync is optional and off until you turn it on. With your
-                permission, FitLens reads your daily step count and sleep from
+                permission, FitLens AI reads your daily step count and sleep from
                 Apple Health on iPhone or Health Connect on Android. It does not
                 read any other health data, and it never writes to or changes
                 your health data.
@@ -395,7 +395,7 @@ export default function PrivacyPolicyPage() {
               <ul className="mt-4 list-disc space-y-2 pl-5">
                 <li>
                   We use this data only to show you your activity and
-                  recovery in FitLens and, if you turn on sharing, to show it
+                  recovery in FitLens AI and, if you turn on sharing, to show it
                   to your trainer. Your trainer sees nothing from Apple Health
                   or Health Connect unless you choose to share.
                 </li>
@@ -408,7 +408,7 @@ export default function PrivacyPolicyPage() {
                 <li>
                   You can stop syncing, stop sharing with your trainer, or
                   delete every synced day in the app&apos;s Health settings,
-                  and you can remove FitLens&apos;s access at any time in the
+                  and you can remove FitLens AI&apos;s access at any time in the
                   Health app on iPhone or in Health Connect on Android. When
                   you stop syncing, days already synced stay until you delete
                   them or your account.
@@ -422,45 +422,45 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>
                 Trainers can choose to connect their Google account to keep the
-                FitLens calendar and their primary Google calendar in step.
+                FitLens AI calendar and their primary Google calendar in step.
                 When you connect, we receive your Google account email address
                 and permission to see and edit events on your calendars, and
                 we store an encrypted access token so syncing can continue.
-                FitLens uses this access only on your primary calendar, to:
+                FitLens AI uses this access only on your primary calendar, to:
               </p>
               <ul className="mt-4 list-disc space-y-2 pl-5">
                 <li>
-                  add the events and client sessions you create in FitLens to
+                  add the events and client sessions you create in FitLens AI to
                   your Google calendar, and keep them updated;
                 </li>
                 <li>
                   follow changes you make in Google to those events (a moved
-                  or deleted session is moved or cancelled in FitLens, and the
+                  or deleted session is moved or cancelled in FitLens AI, and the
                   clients it is for are told); and
                 </li>
                 <li>
                   find Google events whose title or notes mention one of your
                   import keywords or a client&apos;s name, and offer them to
                   you. We keep the title, notes, and times of an offered event
-                  so you can review it; it is added to FitLens only if you
+                  so you can review it; it is added to FitLens AI only if you
                   choose. Other Google events are not stored.
                 </li>
               </ul>
               <p className="mt-4">
-                Clients can choose to add their plan to Google Calendar. FitLens
-                then creates a separate calendar named &quot;FitLens&quot; in
+                Clients can choose to add their plan to Google Calendar. FitLens AI
+                then creates a separate calendar named &quot;FitLens AI&quot; in
                 their Google account and adds all-day entries for the next two
                 weeks: the name of each day&apos;s workout and its number of
                 exercises, and the names and calories of that day&apos;s planned
                 meals. We receive their Google account email address and
-                permission to manage only calendars FitLens creates; we cannot
+                permission to manage only calendars FitLens AI creates; we cannot
                 see their other calendars or events, and we read nothing back
                 from Google. Removing the connection in the app deletes the
-                FitLens calendar from their Google account and revokes
-                FitLens&apos;s access.
+                FitLens AI calendar from their Google account and revokes
+                FitLens AI&apos;s access.
               </p>
               <p className="mt-4">
-                FitLens&apos;s use and transfer to any other app of information
+                FitLens AI&apos;s use and transfer to any other app of information
                 received from Google APIs will adhere to the{" "}
                 <a
                   className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
@@ -474,16 +474,16 @@ export default function PrivacyPolicyPage() {
                 Calendar data only to provide the sync features above. We do not
                 sell it, use it for advertising, or use it to train AI models,
                 and we do not send it to our analytics provider. People at
-                FitLens do not read it unless you ask us to (for example in a
+                FitLens AI do not read it unless you ask us to (for example in a
                 support request), it is needed for security or to comply with
                 law, or it has been aggregated and de-identified.
               </p>
               <p className="mt-4">
                 You can disconnect Google Calendar at any time in the app. When
-                you disconnect, we revoke FitLens&apos;s access to your Google
+                you disconnect, we revoke FitLens AI&apos;s access to your Google
                 account, delete the stored token and any events still waiting
                 for your review, and stop syncing; events already copied stay
-                in both calendars. You can also remove FitLens&apos;s access in
+                in both calendars. You can also remove FitLens AI&apos;s access in
                 your{" "}
                 <a
                   className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
@@ -502,7 +502,7 @@ export default function PrivacyPolicyPage() {
                 FitLens AI assistant
               </h2>
               <p>
-                FitLens AI is an assistant for trainers. A trainer can ask it
+                The FitLens AI assistant is for trainers. A trainer can ask it
                 about their clients (for example, how a client&apos;s week went
                 or who needs attention), ask it to draft a workout or meal
                 plan, and ask it to book a session. It cannot message clients
@@ -513,10 +513,10 @@ export default function PrivacyPolicyPage() {
               </p>
               <p className="mt-4">
                 <strong className="text-ink">
-                  FitLens AI chat for people without a trainer.
+                  The FitLens AI assistant for people without a trainer.
                 </strong>{" "}
-                If you use FitLens without a trainer, you can chat with
-                FitLens AI as a help buddy about your own meals, goals and
+                If you use FitLens AI without a trainer, you can chat with
+                the FitLens AI assistant as a help buddy about your own meals, goals and
                 weight. It is not a trainer. It only works after you agree in
                 the app, and it only reads your own data. To answer you, we
                 send your messages and the data needed to answer them: your
@@ -527,12 +527,12 @@ export default function PrivacyPolicyPage() {
                 is saved until you tap Confirm. Your email address, phone
                 number, password and photos are not sent. You can turn it off
                 in your Profile at any time; it then asks again before you
-                use it. If you later connect a trainer, FitLens AI chat is
+                use it. If you later connect a trainer, the FitLens AI assistant chat is
                 replaced by chat with your trainer, and your trainer cannot
-                see your FitLens AI chats.
+                see your FitLens AI assistant chats.
               </p>
               <p className="mt-4">
-                FitLens AI uses Claude, an AI model made by Anthropic, through
+                The FitLens AI assistant uses Claude, an AI model made by Anthropic, through
                 Anthropic&apos;s API. Anthropic processes these requests for us
                 as a service provider. Under its commercial terms, Anthropic
                 does not use them to train its models, and it deletes them
@@ -542,7 +542,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="mt-4 list-disc space-y-2 pl-5">
                 <li>
-                  <strong className="text-ink">Clients choose.</strong> FitLens
+                  <strong className="text-ink">Clients choose.</strong> FitLens AI
                   AI uses a client&apos;s data only after the client turns it
                   on in the app, and only for their current trainer. It is off
                   until they do, and it ends if they change trainers. Data from
@@ -562,25 +562,25 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">Turning it off.</strong> A
-                  client can turn FitLens AI off at any time in Settings. We
+                  client can turn the FitLens AI assistant off at any time in Settings. We
                   then stop using their data straight away, stop any answer
-                  being prepared that uses it, and delete every FitLens AI
+                  being prepared that uses it, and delete every FitLens AI assistant
                   message, answer, draft and proposal that used it. A request
                   already sent to Anthropic before then can&apos;t be recalled;
                   Anthropic deletes it as described above.
                 </li>
                 <li>
                   <strong className="text-ink">How long we keep it.</strong>{" "}
-                  FitLens deletes FitLens AI conversations, drafts and
+                  We delete FitLens AI assistant conversations, drafts and
                   proposals 90 days after they were created, and sooner when
-                  you delete a chat, a client turns FitLens AI off or an
+                  you delete a chat, a client turns the FitLens AI assistant off or an
                   account is deleted. Deleting a chat removes its messages,
                   answers, drafts and proposals; plans and sessions the trainer
                   already confirmed stay.
                 </li>
                 <li>
                   <strong className="text-ink">What we don&apos;t do.</strong>{" "}
-                  We do not use FitLens AI conversations for advertising, we do
+                  We do not use FitLens AI assistant conversations for advertising, we do
                   not sell them, and we do not use them to train AI models. Our
                   analytics provider only learns events such as a message being
                   sent, a proposal being confirmed or an answer being rated,
@@ -588,14 +588,14 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">Not medical advice.</strong>{" "}
-                  Answers can be wrong. FitLens AI does not diagnose or treat
+                  Answers can be wrong. The FitLens AI assistant does not diagnose or treat
                   anything. Trainers review its suggestions before acting on
                   them, and people without a trainer confirm every change
                   themselves.
                 </li>
               </ul>
               <p className="mt-4">
-                FitLens AI is separate from meal analysis, which uses OpenAI as
+                The FitLens AI assistant is separate from meal analysis, which uses OpenAI as
                 described above.
               </p>
             </section>
@@ -625,8 +625,8 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   You can turn AI meal analysis off, or back on, in your Profile
-                  at any time. Without a trainer, you can turn FitLens AI chat
-                  off in your Profile. You can delete a FitLens AI chat at any
+                  at any time. Without a trainer, you can turn the FitLens AI assistant
+                  off in your Profile. You can delete a FitLens AI assistant chat at any
                   time.
                 </li>
                 <li>
@@ -666,11 +666,11 @@ export default function PrivacyPolicyPage() {
               </p>
               <p className="mt-4">
                 Problem reports are kept only as long as we need them to
-                investigate and fix the problem. FitLens AI conversations are
+                investigate and fix the problem. FitLens AI assistant conversations are
                 deleted after 90 days. When you delete your account,
                 we delete your account data, including your logged workouts,
                 shared tasks, demo videos, synced steps and sleep, calendar
-                events, your Google Calendar connection, FitLens AI
+                events, your Google Calendar connection, FitLens AI assistant
                 conversations and coaching profiles, and problem reports,
                 as described on
                 our{" "}
@@ -692,7 +692,7 @@ export default function PrivacyPolicyPage() {
                 Children&apos;s privacy
               </h2>
               <p>
-                FitLens is not directed to children under 13, and we do not
+                FitLens AI is not directed to children under 13, and we do not
                 knowingly collect personal information from children under 13.
                 If you believe a child has provided us with personal
                 information, please contact us so we can take appropriate
@@ -721,7 +721,7 @@ export default function PrivacyPolicyPage() {
                     Questions or requests?
                   </h2>
                   <p>
-                    Contact FitLens at{" "}
+                    Contact FitLens AI at{" "}
                     <a
                       className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
                       href="mailto:contact@usefitlens.com"

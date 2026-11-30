@@ -230,10 +230,10 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2>Where FitLens fits</h2>
+      <h2>Where FitLens AI fits</h2>
       <p>
-        FitLens was built around this exact workflow. Clients log a meal by
-        snapping a photo or typing a short description, and FitLens estimates
+        FitLens AI was built around this exact workflow. Clients log a meal by
+        snapping a photo or typing a short description, and FitLens AI estimates
         the calories, protein, carbs and fat ingredient by ingredient. As a
         trainer you get a dashboard that shows every client&apos;s meals and
         adherence, plus a daily attention queue of clients who have stopped

@@ -152,9 +152,9 @@ export default function Page() {
         </li>
       </ol>
 
-      <h2>How FitLens approaches accuracy</h2>
+      <h2>How FitLens AI approaches accuracy</h2>
       <p>
-        FitLens lets clients log with a photo, a short text description, or
+        FitLens AI lets clients log with a photo, a short text description, or
         both. Instead of returning a single number, it breaks each meal down{" "}
         <strong>ingredient by ingredient</strong>, so you can see exactly what
         it counted and spot anything missing. Each analysis also comes with a{" "}
@@ -162,7 +162,7 @@ export default function Page() {
         meals from their dashboard.
       </p>
       <blockquote>
-        Like every photo-based tool, FitLens provides estimates for coaching and
+        Like every photo-based tool, FitLens AI provides estimates for coaching and
         general wellness. They are not medical advice. If you need precise
         intake for a medical condition, work with a doctor or registered
         dietitian.

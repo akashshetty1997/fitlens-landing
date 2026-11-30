@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guides" },
   openGraph: {
     url: "/guides",
-    title: "Nutrition Coaching Guides for Personal Trainers | FitLens",
+    title: "Nutrition Coaching Guides for Personal Trainers | FitLens AI",
     description,
   },
 };

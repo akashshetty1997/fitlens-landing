@@ -19,10 +19,11 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        // Other products share the name, so say plainly which FitLens this is
-        alternateName: "FitLens for personal trainers",
+        // Other products share the name, so say plainly which FitLens AI this is.
+        // "FitLens" was the site's short name until Nov 2026; keep it so old mentions match.
+        alternateName: ["FitLens", "FitLens AI for personal trainers"],
         description:
-          "FitLens is a coaching app for personal trainers: clients log meals by photo and follow workout plans set by set, and trainers see every client in one dashboard.",
+          "FitLens AI is a coaching app for personal trainers: clients log meals by photo and follow workout plans set by set, and trainers see every client in one dashboard.",
         url: SITE_URL,
         logo: `${SITE_URL}/icon.png`,
         email: SUPPORT_EMAIL,

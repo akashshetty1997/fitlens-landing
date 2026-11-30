@@ -77,7 +77,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-ink-2 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>© {new Date().getFullYear()} FitLens</span>
+          <span>© {new Date().getFullYear()} FitLens AI</span>
           <a
             href="https://repdb.co"
             target="_blank"

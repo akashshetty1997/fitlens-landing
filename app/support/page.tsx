@@ -5,12 +5,12 @@ import { ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Support",
-  description: "Get help with FitLens and contact the FitLens support team.",
+  description: "Get help with FitLens AI and contact the FitLens AI support team.",
   alternates: { canonical: "/support" },
   openGraph: {
     url: "/support",
-    title: "Support | FitLens",
-    description: "Get help with FitLens and contact the FitLens support team.",
+    title: "Support | FitLens AI",
+    description: "Get help with FitLens AI and contact the FitLens AI support team.",
   },
 };
 
@@ -38,7 +38,7 @@ export default function SupportPage() {
             <Mail className="mb-5 h-6 w-6 text-accent" />
             <h2 className="mb-2 text-lg font-semibold">Email support</h2>
             <p className="text-sm leading-6 text-ink-2">
-              Reach the FitLens team directly.
+              Reach the FitLens AI team directly.
             </p>
             <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-ink">
               Contact us <ArrowUpRight className="h-4 w-4" />
@@ -66,7 +66,7 @@ export default function SupportPage() {
             <MessageCircle className="mb-5 h-6 w-6 text-accent" />
             <h2 className="mb-2 text-lg font-semibold">Terms of service</h2>
             <p className="text-sm leading-6 text-ink-2">
-              Review the rules for using FitLens.
+              Review the rules for using FitLens AI.
             </p>
             <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-ink">
               Read the terms <ArrowUpRight className="h-4 w-4" />
@@ -83,7 +83,7 @@ export default function SupportPage() {
             >
               contact@usefitlens.com
             </a>
-            . Please include the email address associated with your FitLens
+            . Please include the email address associated with your FitLens AI
             account so we can verify your request.
           </p>
         </div>

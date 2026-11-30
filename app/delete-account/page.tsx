@@ -6,13 +6,13 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 
 // Google Play requires a web page where people can ask for their account to be deleted
 export const metadata: Metadata = {
-  title: "Delete your FitLens account",
+  title: "Delete your FitLens AI account",
   description:
     "How to delete your FitLens AI account and data, in the app or by email, and what is removed.",
   alternates: { canonical: "/delete-account" },
   openGraph: {
     url: "/delete-account",
-    title: "Delete your FitLens account | FitLens",
+    title: "Delete your FitLens AI account | FitLens AI",
     description:
       "How to delete your FitLens AI account and data, in the app or by email, and what is removed.",
   },
@@ -29,7 +29,7 @@ const deleted = [
   "Steps and sleep synced from Apple Health or Health Connect",
   "Calendar events and sessions you created, and your Google Calendar connection",
   "FitLens AI assistant conversations and workout drafts, and coaching profiles (the notes a trainer keeps about you, or that you kept as a trainer)",
-  "Anything FitLens AI kept from your data, if you were a client who turned it on",
+  "Anything the FitLens AI assistant kept from your data, if you were a client who turned it on",
   "Problem reports you sent, including their screenshots",
   "Your notification settings and device push tokens",
 ];
@@ -69,12 +69,12 @@ export default function DeleteAccountPage() {
               Can&apos;t open the app? Email{" "}
               <a
                 className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
-                href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Delete my FitLens account")}`}
+                href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Delete my FitLens AI account")}`}
               >
                 {SUPPORT_EMAIL}
               </a>{" "}
               from the email address on your account, with the subject
-              &ldquo;Delete my FitLens account&rdquo;. We confirm and delete it
+              &ldquo;Delete my FitLens AI account&rdquo;. We confirm and delete it
               within 7 days.
             </p>
           </div>

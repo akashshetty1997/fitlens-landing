@@ -33,9 +33,9 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
       .registerTool(
         {
           name: "join_trainer_pilot",
-          title: "Join the FitLens trainer pilot",
+          title: "Join the FitLens AI trainer pilot",
           description:
-            "Fills in a personal trainer's email address on the FitLens pilot sign-up form. Nothing is sent until the visitor checks it and presses Join.",
+            "Fills in a personal trainer's email address on the FitLens AI pilot sign-up form. Nothing is sent until the visitor checks it and presses Join.",
           inputSchema: {
             type: "object",
             properties: {

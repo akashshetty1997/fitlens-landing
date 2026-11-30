@@ -173,10 +173,10 @@ export default function Page() {
         for a simple weekly routine.
       </p>
 
-      <h2>Where FitLens fits</h2>
+      <h2>Where FitLens AI fits</h2>
       <p>
-        FitLens combines the low effort of photo logging with numbers you can
-        coach from. Clients log with a photo or a one-line description, FitLens
+        FitLens AI combines the low effort of photo logging with numbers you can
+        coach from. Clients log with a photo or a one-line description, FitLens AI
         estimates calories, protein, carbs and fat, and every meal lands on your
         trainer dashboard, along with a daily list of clients who need
         attention.

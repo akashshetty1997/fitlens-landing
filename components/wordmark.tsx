@@ -6,11 +6,11 @@ export function Wordmark() {
   return (
     <Link
       href="/"
-      aria-label="FitLens home"
+      aria-label="FitLens AI home"
       className="flex items-center gap-2 text-ink"
     >
       <LogoMark className="h-7 w-7" />
-      <span className="text-[17px] font-semibold tracking-tight">FitLens</span>
+      <span className="text-[17px] font-semibold tracking-tight">FitLens AI</span>
     </Link>
   );
 }

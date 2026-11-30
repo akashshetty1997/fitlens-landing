@@ -61,7 +61,7 @@ import { Phone, type Screen } from "@/components/phone";
 const screens = {
   dashboard: {
     src: "/screens/hd/trainer-dashboard.webp",
-    alt: "FitLens trainer dashboard showing active clients, clients at risk and a list of who needs attention today",
+    alt: "FitLens AI trainer dashboard showing active clients, clients at risk and a list of who needs attention today",
   },
   clientDetail: {
     src: "/screens/client-detail.webp",
@@ -135,7 +135,7 @@ const steps = [
   {
     icon: UserPlus,
     title: "Invite your clients",
-    body: "Share your trainer code. Clients download FitLens for free and land in your roster and your squad.",
+    body: "Share your trainer code. Clients download FitLens AI for free and land in your roster and your squad.",
   },
   {
     icon: ClipboardList,
@@ -151,8 +151,8 @@ const steps = [
 
 const pilotFacts = [
   ["Free for up to 10 clients", "Pilot trainers keep 10 free clients after launch. Coaching more? Email us and we'll add room."],
-  ["Clients always free", "Your clients never pay to use FitLens."],
-  ["iPhone first", "FitLens is on iPhone now, with Android in testing."],
+  ["Clients always free", "Your clients never pay to use FitLens AI."],
+  ["iPhone first", "FitLens AI is on iPhone now, with Android in testing."],
   ["Private by default", "No ads. Data is never sold, and clients can delete their account any time."],
 ];
 
@@ -165,7 +165,7 @@ const featureGroups = [
       { icon: LayoutDashboard, name: "Daily attention queue", body: "Clients who stop logging or miss targets, ranked by urgency." },
       { icon: UserRound, name: "Client snapshots", body: "Adherence, weight trend, targets and notes on one screen." },
       { icon: ClipboardCheck, name: "Meal review", body: "Check each meal's photo and breakdown, then verify it." },
-      { icon: Target, name: "Targets per client", body: "Calorie and macro goals FitLens tracks every day." },
+      { icon: Target, name: "Targets per client", body: "Calorie and macro goals FitLens AI tracks every day." },
       { icon: SlidersHorizontal, name: "Coaching style and rules", body: "Set how strict alerts are and what counts as off track." },
       { icon: ChartColumn, name: "Workout analytics", body: "Who's training consistently and how their strength is moving." },
       { icon: NotebookPen, name: "Private client notes", body: "Notes only you can see, kept with each client." },
@@ -189,7 +189,7 @@ const featureGroups = [
   {
     title: "Nutrition",
     features: [
-      { icon: Camera, name: "Photo meal logging", body: "Snap a plate; FitLens estimates calories and macros." },
+      { icon: Camera, name: "Photo meal logging", body: "Snap a plate; FitLens AI estimates calories and macros." },
       { icon: Type, name: "Describe a meal", body: "Type what you ate in one sentence instead." },
       { icon: ScanBarcode, name: "Barcode scanning", body: "Scan packaged food for its nutrition." },
       { icon: Mic, name: "Voice logging", body: "Say what you ate and it's written down for you." },
@@ -233,20 +233,20 @@ const heroStats = [
 
 const faqs = [
   {
-    q: "What is FitLens?",
-    a: "FitLens is a coaching app for personal trainers. Clients log meals with a photo or a short description and follow their trainer's workout plans set by set, and the trainer sees every client in one dashboard. It isn't related to the other apps called FitLens, such as posture or body-scan apps: this FitLens is made for trainers and their clients.",
+    q: "What is FitLens AI?",
+    a: "FitLens AI is a coaching app for personal trainers. Clients log meals with a photo or a short description and follow their trainer's workout plans set by set, and the trainer sees every client in one dashboard. It isn't related to the other apps called FitLens AI, such as posture or body-scan apps: this FitLens AI is made for trainers and their clients.",
   },
   {
-    q: "How does FitLens help me coach more clients?",
+    q: "How does FitLens AI help me coach more clients?",
     a: "It takes over the managing that limits how many clients one trainer can handle: chasing food diaries, rewriting the same plans, and working out who is slipping. Clients log meals and workouts themselves, you write each plan once, and a daily list tells you who needs you. That time goes back into coaching, or into taking on more clients.",
   },
   {
-    q: "How much does FitLens cost?",
-    a: "During the pilot, FitLens is free for trainers coaching up to 10 clients, and trainers who join the pilot keep 10 free clients after launch. Clients always use the app for free. Coaching more than 10? Email contact@usefitlens.com and we'll add room for more.",
+    q: "How much does FitLens AI cost?",
+    a: "During the pilot, FitLens AI is free for trainers coaching up to 10 clients, and trainers who join the pilot keep 10 free clients after launch. Clients always use the app for free. Coaching more than 10? Email contact@usefitlens.com and we'll add room for more.",
   },
   {
     q: "How accurate is the AI?",
-    a: "FitLens estimates each meal ingredient by ingredient and shows a confidence score, so clients can check what it found. It's built for coaching decisions, not medical advice, and you can review every meal from your dashboard.",
+    a: "FitLens AI estimates each meal ingredient by ingredient and shows a confidence score, so clients can check what it found. It's built for coaching decisions, not medical advice, and you can review every meal from your dashboard.",
   },
   {
     q: "Can I build workout plans too?",
@@ -254,11 +254,11 @@ const faqs = [
   },
   {
     q: "What do my clients need?",
-    a: "Just the FitLens iPhone app. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
+    a: "Just the FitLens AI iPhone app. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
   },
   {
     q: "Is there an Android app?",
-    a: "FitLens is on iPhone now, and the Android app is in testing. Leave your email and we'll let you know when it's on Google Play.",
+    a: "FitLens AI is on iPhone now, and the Android app is in testing. Leave your email and we'll let you know when it's on Google Play.",
   },
   {
     q: "What happens to my clients' data?",
@@ -386,10 +386,10 @@ function Hero() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-ink-2 sm:text-xl">
-            FitLens is the personal trainer app for coaching nutrition and
+            FitLens AI is the personal trainer app for coaching nutrition and
             training in one place. Clients log meals with a photo and follow your
             workouts set by set; you get one dashboard that shows who needs you
-            today. FitLens takes care of the managing, so you can coach more
+            today. FitLens AI takes care of the managing, so you can coach more
             clients and take on new ones.
           </p>
 
@@ -465,7 +465,7 @@ function Problem() {
 
         <div className="reveal mt-12 grid gap-4 lg:grid-cols-2">
           <div className="rounded-[var(--radius-card)] bg-paper p-6 sm:p-8">
-            <p className="text-sm font-semibold text-ink-2">Without FitLens</p>
+            <p className="text-sm font-semibold text-ink-2">Without FitLens AI</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {scattered.map(({ icon: Icon, label }) => (
                 <li
@@ -488,7 +488,7 @@ function Problem() {
           </div>
 
           <div className="rounded-[var(--radius-card)] bg-paper p-6 ring-2 ring-accent/60 sm:p-8">
-            <p className="text-sm font-semibold text-ink">With FitLens</p>
+            <p className="text-sm font-semibold text-ink">With FitLens AI</p>
             <p className="mt-5 text-2xl font-bold tracking-tight text-ink">
               One app for your clients&apos; meals, workouts and check-ins.
             </p>
@@ -583,7 +583,7 @@ function Workouts() {
             eyebrow="Workout plans"
             title="Workout plans,"
             accent="logged set by set."
-            intro="Build the plan once from more than 650 exercises and share it. Your clients follow it one set at a time, and every set lands in FitLens next to their meals."
+            intro="Build the plan once from more than 650 exercises and share it. Your clients follow it one set at a time, and every set lands in FitLens AI next to their meals."
           />
           <CheckList
             items={[
@@ -592,7 +592,7 @@ function Workouts() {
               ["Every session, logged", "See each set your client did against your targets, and how long it took."],
             ]}
           />
-          <TextLink href="/workout-plans">How workout plans work in FitLens</TextLink>
+          <TextLink href="/workout-plans">How workout plans work in FitLens AI</TextLink>
         </div>
         <div className="reveal flex items-end justify-center gap-5 pt-8">
           <Phone
@@ -632,7 +632,7 @@ function Nutrition() {
             eyebrow="Nutrition tracking"
             title="Nutrition tracking that shows"
             accent="what clients actually eat."
-            intro="Clients snap a photo of their plate or type what they ate. FitLens estimates calories, protein, carbs and fat ingredient by ingredient, and the meal lands on your dashboard for review."
+            intro="Clients snap a photo of their plate or type what they ate. FitLens AI estimates calories, protein, carbs and fat ingredient by ingredient, and the meal lands on your dashboard for review."
           />
           <CheckList
             items={[
@@ -658,7 +658,7 @@ function Clients() {
           eyebrow="For your clients"
           title="A client app"
           accent="they'll actually use."
-          intro="The easier it is for clients to log, the more of their week you actually see. FitLens makes it a photo, not a chore, and today's workout is waiting on their home screen."
+          intro="The easier it is for clients to log, the more of their week you actually see. FitLens AI makes it a photo, not a chore, and today's workout is waiting on their home screen."
         />
         {/* Three screens on larger displays; on phones just today's workout, at a readable size */}
         <div className="reveal mt-14 grid items-end gap-8 sm:grid-cols-3">
@@ -750,9 +750,9 @@ function Demo() {
       <div className={container}>
         <SectionHeading
           eyebrow="See it in action"
-          title="How does FitLens track"
+          title="How does FitLens AI track"
           accent="calories and macros?"
-          intro="Clients snap a photo of a meal or type a short description, and FitLens estimates calories, protein, carbs and fat, ingredient by ingredient. Below is a real analysis from the app: the meal a client described, the macros and every ingredient FitLens found."
+          intro="Clients snap a photo of a meal or type a short description, and FitLens AI estimates calories, protein, carbs and fat, ingredient by ingredient. Below is a real analysis from the app: the meal a client described, the macros and every ingredient FitLens AI found."
         />
         <div className="reveal mt-10">
           <AiDemo />
@@ -770,7 +770,7 @@ function Features() {
           eyebrow={`All ${featureCount} features`}
           title="Everything a personal trainer needs."
           accent="Nothing they don't."
-          intro="Everything in FitLens today, for you and for your clients."
+          intro="Everything in FitLens AI today, for you and for your clients."
         />
         <div className="mt-12 space-y-12">
           {featureGroups.map((group) => (
@@ -804,7 +804,7 @@ function Faq() {
   return (
     <section id="faq" className={`${section} bg-card`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
-        <SectionHeading eyebrow="FAQ" title="Questions trainers ask about FitLens." />
+        <SectionHeading eyebrow="FAQ" title="Questions trainers ask about FitLens AI." />
         <div className="divide-y divide-line rounded-[var(--radius-card)] bg-paper px-6">
           {faqs.map(({ q, a }) => (
             <details key={q} className="group py-4">
@@ -838,7 +838,7 @@ function FinalCta() {
           We&apos;re onboarding a small group of personal trainers first. Leave
           your email and we&apos;ll set you up, free for up to 10 clients,
           and you keep that after launch.
-          FitLens is on iPhone, and your clients always use it for free.
+          FitLens AI is on iPhone, and your clients always use it for free.
         </p>
         <div className="mt-9 flex justify-center">
           <PilotForm id="pilot-email" />
