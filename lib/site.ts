@@ -13,3 +13,6 @@ export const SITE_DESCRIPTION =
   "Take on more clients without the chasing: AI meal tracking, workout plans clients follow set by set, and a daily list of who needs you, in one app.";
 
 export const SUPPORT_EMAIL = "contact@usefitlens.com";
+
+// The Android app on Google Play (live since Nov 2026)
+export const PLAY_URL = "https://play.google.com/store/apps/details?id=app.fitlens.mobile";

@@ -51,6 +51,8 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-chrome";
 import { StructuredData } from "@/components/structured-data";
 import { PilotForm } from "@/components/pilot-form";
+import { PLAY_URL } from "@/lib/site";
+import { PlayBadge } from "@/components/play-badge";
 import { HeroVideo } from "@/components/hero-video";
 import { AiDemo } from "@/components/ai-demo";
 import { Phone, type Screen } from "@/components/phone";
@@ -152,7 +154,7 @@ const steps = [
 const pilotFacts = [
   ["Free for up to 10 clients", "Pilot trainers keep 10 free clients after launch. Coaching more? Email us and we'll add room."],
   ["Clients always free", "Your clients never pay to use FitLens AI."],
-  ["iPhone first", "FitLens AI is on iPhone now, with Android in testing."],
+  ["iPhone and Android", "FitLens AI is on iPhone, and on Android through Google Play."],
   ["Private by default", "No ads. Data is never sold, and clients can delete their account any time."],
 ];
 
@@ -254,11 +256,11 @@ const faqs = [
   },
   {
     q: "What do my clients need?",
-    a: "Just the FitLens AI iPhone app. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
+    a: "Just the FitLens AI app, on iPhone or Android. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
   },
   {
     q: "Is there an Android app?",
-    a: "FitLens AI is on iPhone now, and the Android app is in testing. Leave your email and we'll let you know when it's on Google Play.",
+    a: "Yes. FitLens AI is on Google Play for Android phones, and on iPhone. Your clients can use either.",
   },
   {
     q: "What happens to my clients' data?",
@@ -375,6 +377,16 @@ function Hero() {
       <div className="hero-dark relative isolate overflow-hidden rounded-[28px] bg-[#09090b] pb-40 pt-16 sm:pb-52 sm:pt-24">
         <HeroVideo />
         <div className={`${container} relative text-center`}>
+          <a
+            href={PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-8 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink transition-colors hover:border-ink-2"
+          >
+            <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-on-accent">New</span>
+            Now on Google Play
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </a>
           <h1 className="mx-auto max-w-4xl">
             <span className="block text-base font-semibold text-ink-2 sm:text-lg">
               Personal trainer app
@@ -395,6 +407,7 @@ function Hero() {
 
           <div className="mt-9 flex flex-col items-center gap-4">
             <PilotForm id="hero-email" agentTool />
+            <PlayBadge />
             <Link
               href="#how"
               className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
@@ -419,7 +432,11 @@ function Hero() {
             ))}
           </dl>
           <p className="mt-6 text-sm text-ink-2">
-            Clients always free · iPhone, with Android in testing ·{" "}
+            Clients always free · iPhone and Android ·{" "}
+            <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
+              Get it on Google Play
+            </a>{" "}
+            ·{" "}
             <Link href="#features" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
               See every feature
             </Link>
@@ -838,10 +855,11 @@ function FinalCta() {
           We&apos;re onboarding a small group of personal trainers first. Leave
           your email and we&apos;ll set you up, free for up to 10 clients,
           and you keep that after launch.
-          FitLens AI is on iPhone, and your clients always use it for free.
+          FitLens AI is on iPhone and Android, and your clients always use it for free.
         </p>
-        <div className="mt-9 flex justify-center">
+        <div className="mt-9 flex flex-col items-center gap-4">
           <PilotForm id="pilot-email" />
+          <PlayBadge />
         </div>
       </div>
     </section>

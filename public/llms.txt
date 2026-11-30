@@ -2,7 +2,7 @@
 
 > FitLens AI is a coaching app for personal trainers that helps them take on more clients without more admin. Clients photograph or describe each meal (FitLens AI estimates calories, protein, carbs and fat) and follow the trainer's workout plans set by set. Trainers see every client's meals, workouts and a daily list of who needs attention.
 
-FitLens AI is an iPhone app. It is free for trainers coaching up to 10 clients, and clients always use it for free. It also includes workout plans: trainers build them from 650+ exercises and clients follow them set by set.
+FitLens AI is an app for iPhone and Android (Google Play: https://play.google.com/store/apps/details?id=app.fitlens.mobile). It is free for trainers coaching up to 10 clients, and clients always use it for free. It also includes workout plans: trainers build them from 650+ exercises and clients follow them set by set.
 
 ## For trainers
 - Daily attention queue: clients who stop logging or miss targets, ranked by urgency

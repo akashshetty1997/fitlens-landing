@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { PLAY_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
 
@@ -77,7 +77,12 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-ink-2 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>© {new Date().getFullYear()} FitLens AI</span>
+          <span>
+            © {new Date().getFullYear()} FitLens AI ·{" "}
+            <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+              Get it on Google Play
+            </a>
+          </span>
           <a
             href="https://repdb.co"
             target="_blank"

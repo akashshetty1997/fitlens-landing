@@ -202,7 +202,7 @@ export default function ForTrainersPage() {
           <tr>
             <td>You coach in person, online, or both</td>
             <td>
-              Your clients don&apos;t use iPhones (FitLens AI is iPhone-first)
+              You need the app branded with your own logo and colours
             </td>
           </tr>
         </tbody>
