@@ -51,7 +51,6 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-chrome";
 import { StructuredData } from "@/components/structured-data";
 import { PilotForm } from "@/components/pilot-form";
-import { PLAY_URL } from "@/lib/site";
 import { StoreBadges } from "@/components/store-badges";
 import { HeroVideo } from "@/components/hero-video";
 import { AiDemo } from "@/components/ai-demo";
@@ -377,16 +376,6 @@ function Hero() {
       <div className="hero-dark relative isolate overflow-hidden rounded-[28px] bg-[#09090b] pb-40 pt-16 sm:pb-52 sm:pt-24">
         <HeroVideo />
         <div className={`${container} relative text-center`}>
-          <a
-            href={PLAY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mb-8 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink transition-colors hover:border-ink-2"
-          >
-            <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-on-accent">New</span>
-            Now on Google Play
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
           <h1 className="mx-auto max-w-4xl">
             <span className="block text-base font-semibold text-ink-2 sm:text-lg">
               Personal trainer app
