@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: November 21, 2026</p>
+            <p className="text-ink-2">Last updated: December 4, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -678,6 +678,15 @@ export default function PrivacyPolicyPage() {
                   account deletion page
                 </Link>
                 .
+              </p>
+              <p className="mt-4">
+                Messages are sent over encrypted connections. Chat messages
+                between you and your trainer, and FitLens AI assistant
+                conversations, are also stored encrypted in our database, and
+                our staff admin tools do not show chat content. This is not
+                end-to-end encryption: our servers can decrypt messages to
+                provide the Services, for example when your trainer asks the
+                FitLens AI assistant to search your chat.
               </p>
               <p className="mt-4">
                 We use administrative, technical, and organizational safeguards
