@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
-import { SocialLinks } from "@/components/social-links";
+import { FollowBand } from "@/components/social-links";
 import { PLAY_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
@@ -44,6 +44,7 @@ const FOOTER_GROUPS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
+      <FollowBand />
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <Wordmark />
@@ -57,7 +58,6 @@ export function SiteFooter() {
           >
             {SUPPORT_EMAIL}
           </a>
-          <SocialLinks className="mt-3" />
         </div>
         <div>
           <p className="text-sm font-semibold text-ink">Download</p>
