@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
+import { SocialLinks } from "@/components/social-links";
 import { PLAY_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
@@ -56,6 +57,7 @@ export function SiteFooter() {
           >
             {SUPPORT_EMAIL}
           </a>
+          <SocialLinks className="mt-3" />
         </div>
         <div>
           <p className="text-sm font-semibold text-ink">Download</p>

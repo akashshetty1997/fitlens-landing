@@ -16,3 +16,13 @@ export const SUPPORT_EMAIL = "contact@usefitlens.com";
 
 // The Android app on Google Play (live since Nov 2026)
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=app.fitlens.mobile";
+
+// FitLens AI's social accounts: the footer links and the Organization schema's sameAs
+export const SOCIAL_LINKS = [
+  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/fitlens_ai/" },
+  { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@fitlens_ai" },
+  { network: "youtube", label: "YouTube", href: "https://www.youtube.com/@usefitlens" },
+  { network: "facebook", label: "Facebook", href: "https://www.facebook.com/FitLensAI/" },
+] as const;
+
+export type SocialNetwork = (typeof SOCIAL_LINKS)[number]["network"];

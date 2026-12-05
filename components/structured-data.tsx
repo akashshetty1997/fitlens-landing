@@ -3,6 +3,7 @@ import {
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINKS,
   SUPPORT_EMAIL,
 } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
           "FitLens AI is a coaching app for personal trainers: clients log meals by photo and follow workout plans set by set, and trainers see every client in one dashboard.",
         url: SITE_URL,
         logo: `${SITE_URL}/icon.png`,
+        sameAs: SOCIAL_LINKS.map((link) => link.href),
         email: SUPPORT_EMAIL,
         contactPoint: {
           "@type": "ContactPoint",
