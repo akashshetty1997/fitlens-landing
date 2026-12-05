@@ -55,6 +55,7 @@ import { StoreBadges } from "@/components/store-badges";
 import { HeroVideo } from "@/components/hero-video";
 import { AiDemo } from "@/components/ai-demo";
 import { Phone, type Screen } from "@/components/phone";
+import { FeatureList } from "@/components/feature-list";
 
 // Server-rendered home page. The only client code is the navigation's mobile
 // menu and the two pilot signup forms.
@@ -225,11 +226,12 @@ const featureGroups = [
 ];
 const featureCount = featureGroups.reduce((total, group) => total + group.features.length, 0);
 
+// [before, number, after, label]: the text around the number is drawn in brand orange
 const heroStats = [
-  [String(featureCount), "features in one app"],
-  ["650+", "exercises for your plans"],
-  ["5 s", "for a client to log a meal"],
-  ["$0", "10 clients, for pilot trainers"],
+  ["", String(featureCount), "", "features in one app"],
+  ["", "650", "+", "exercises for your plans"],
+  ["", "5", "s", "for a client to log a meal"],
+  ["$", "0", "", "10 clients, for pilot trainers"],
 ];
 
 const faqs = [
@@ -286,13 +288,11 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function SectionHeading({
   eyebrow,
   title,
-  accent,
   intro,
   center = false,
 }: {
   eyebrow: string;
   title: string;
-  accent?: string;
   intro?: React.ReactNode;
   center?: boolean;
 }) {
@@ -301,12 +301,6 @@ function SectionHeading({
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl">
         {title}
-        {accent && (
-          <>
-            {" "}
-            <em>{accent}</em>
-          </>
-        )}
       </h2>
       {intro && <p className="mt-5 text-lg leading-8 text-ink-2">{intro}</p>}
     </div>
@@ -406,12 +400,14 @@ function Hero() {
           </div>
 
           <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-y-6 sm:grid-cols-4">
-            {heroStats.map(([value, label]) => (
+            {heroStats.map(([before, value, after, label]) => (
               <div key={label} className="px-3 sm:border-l sm:border-line sm:first:border-l-0">
                 <dt className="sr-only">{label}</dt>
                 <dd className="m-0">
-                  <span className="block text-3xl font-bold tracking-tight text-ink tabular-nums sm:text-4xl">
+                  <span className="block text-5xl font-extrabold tracking-tighter text-ink tabular-nums sm:text-6xl">
+                    {before && <span className="text-accent-text">{before}</span>}
                     {value}
+                    {after && <span className="ml-0.5 text-accent-text">{after}</span>}
                   </span>
                   <span className="mt-1 block text-sm text-ink-2" aria-hidden>
                     {label}
@@ -460,8 +456,7 @@ function Problem() {
       <div className={container}>
         <SectionHeading
           eyebrow="The problem"
-          title="Client coaching shouldn't live in"
-          accent="five apps."
+          title="Client coaching shouldn't live in five apps."
           intro="Most trainers juggle WhatsApp, spreadsheets, PDFs and screenshots to keep track of clients. It works for a few clients, then all the chasing decides how many more you can take on."
         />
 
@@ -524,8 +519,7 @@ function Dashboard() {
         <div className="order-1 lg:order-2">
           <SectionHeading
             eyebrow="The trainer dashboard"
-            title="What does the trainer dashboard"
-            accent="show you?"
+            title="What does the trainer dashboard show you?"
             intro="What every client ate, how they're trending, and who needs you today, ranked by urgency. No more chasing screenshots and food diaries."
           />
           <div className="mt-8 space-y-2.5">
@@ -583,8 +577,7 @@ function Workouts() {
         <div>
           <SectionHeading
             eyebrow="Workout plans"
-            title="Workout plans,"
-            accent="logged set by set."
+            title="Workout plans, logged set by set."
             intro="Build the plan once from more than 650 exercises and share it. Your clients follow it one set at a time, and every set lands in FitLens AI next to their meals."
           />
           <CheckList
@@ -598,12 +591,12 @@ function Workouts() {
         </div>
         <div className="reveal flex items-end justify-center gap-5 pt-8">
           <Phone
-            screen={screens.builder}
+            screen={{ ...screens.builder, darkSrc: "/screens/hd/dark/workout-builder.webp" }}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px]"
           />
           <Phone
-            screen={screens.player}
+            screen={{ ...screens.player, darkSrc: "/screens/hd/dark/workout-player.webp" }}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px] -translate-y-8"
           />
@@ -619,12 +612,12 @@ function Nutrition() {
       <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
         <div className="reveal order-2 flex items-end justify-center gap-5 pt-8 lg:order-1">
           <Phone
-            screen={screens.mealResult}
+            screen={{ ...screens.mealResult, darkSrc: "/screens/hd/dark/meal-result.webp" }}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px] -translate-y-8"
           />
           <Phone
-            screen={screens.mealPlans}
+            screen={{ ...screens.mealPlans, darkSrc: "/screens/hd/dark/meal-plans.webp" }}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px]"
           />
@@ -632,8 +625,7 @@ function Nutrition() {
         <div className="order-1 lg:order-2">
           <SectionHeading
             eyebrow="Nutrition tracking"
-            title="Nutrition tracking that shows"
-            accent="what clients actually eat."
+            title="Nutrition tracking that shows what clients actually eat."
             intro="Clients snap a photo of their plate or type what they ate. FitLens AI estimates calories, protein, carbs and fat ingredient by ingredient, and the meal lands on your dashboard for review."
           />
           <CheckList
@@ -658,8 +650,7 @@ function Clients() {
         <SectionHeading
           center
           eyebrow="For your clients"
-          title="A client app"
-          accent="they'll actually use."
+          title="A client app they'll actually use."
           intro="The easier it is for clients to log, the more of their week you actually see. FitLens AI makes it a photo, not a chore, and today's workout is waiting on their home screen."
         />
         {/* Three screens on larger displays; on phones just today's workout, at a readable size */}
@@ -703,7 +694,7 @@ function HowItWorks() {
   return (
     <section id="how" className={section}>
       <div className={container}>
-        <SectionHeading center eyebrow="How it works" title="Start coaching clients in" accent="three steps." />
+        <SectionHeading center eyebrow="How it works" title="Start coaching clients in three steps." />
         <ol className="mt-14 grid gap-4 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="reveal rounded-[var(--radius-card)] bg-card p-7">
@@ -729,8 +720,7 @@ function Pilot() {
       <div className={container}>
         <SectionHeading
           eyebrow="The pilot"
-          title="The free trainer pilot."
-          accent="Straightforward terms."
+          title="The free trainer pilot. Straightforward terms."
           intro="We're onboarding a small group of personal trainers first. Here is exactly what that means."
         />
         <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -752,8 +742,7 @@ function Demo() {
       <div className={container}>
         <SectionHeading
           eyebrow="See it in action"
-          title="How does FitLens AI track"
-          accent="calories and macros?"
+          title="How does FitLens AI track calories and macros?"
           intro="Clients snap a photo of a meal or type a short description, and FitLens AI estimates calories, protein, carbs and fat, ingredient by ingredient. Below is a real analysis from the app: the meal a client described, the macros and every ingredient FitLens AI found."
         />
         <div className="reveal mt-10">
@@ -770,8 +759,7 @@ function Features() {
       <div className={container}>
         <SectionHeading
           eyebrow={`All ${featureCount} features`}
-          title="Everything a personal trainer needs."
-          accent="Nothing they don't."
+          title="Everything a personal trainer needs. Nothing they don't."
           intro="Everything in FitLens AI today, for you and for your clients."
         />
         <div className="mt-12 space-y-12">
@@ -781,10 +769,10 @@ function Features() {
                 <h3 className="text-lg font-bold tracking-tight text-ink">{group.title}</h3>
                 <span className="text-lg font-medium text-ink-2">{group.features.length}</span>
               </div>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <FeatureList label={group.title} count={group.features.length}>
                 {group.features.map(({ icon: Icon, name, body }) => (
                   <li key={name} className="flex gap-3.5 rounded-[var(--radius-card)] bg-card p-4">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-accent text-on-accent">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-paper text-accent-text">
                       <Icon className="h-[18px] w-[18px]" aria-hidden />
                     </span>
                     <span>
@@ -793,7 +781,7 @@ function Features() {
                     </span>
                   </li>
                 ))}
-              </ul>
+              </FeatureList>
             </div>
           ))}
         </div>

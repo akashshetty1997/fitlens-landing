@@ -12,7 +12,7 @@ export function LaunchRibbon() {
           href={PLAY_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="whitespace-nowrap font-medium text-accent-text underline-offset-4 hover:underline"
+          className="whitespace-nowrap font-medium text-ink underline decoration-accent decoration-2 underline-offset-4"
         >
           Get the Android app ›
         </a>
