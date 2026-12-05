@@ -4,9 +4,9 @@ import { PageShell } from "@/components/page-shell";
 import { Phone } from "@/components/phone";
 
 const path = "/for-trainers";
-const title = "Nutrition Tracking App for Personal Trainers";
+const title = "Nutrition and Meal Plan App for Personal Trainers";
 const description =
-  "FitLens AI lets personal trainers see what clients actually eat. Clients snap a photo of each meal, AI estimates calories and macros, and you get a daily list of who needs you.";
+  "FitLens AI is a nutrition tracking and meal plan app for personal trainers and coaches. Clients snap a photo of each meal, AI estimates calories and macros, and you get a daily list of who needs you.";
 
 export const metadata: Metadata = {
   title,
@@ -44,12 +44,13 @@ export default function ForTrainersPage() {
       heading={
         <>
           Nutrition tracking for{" "}
-          <em className="not-italic text-accent-text">personal trainers.</em>
+          <em className="not-italic text-accent-text">personal trainers and coaches.</em>
         </>
       }
       intro={
         <p>
-          FitLens AI shows you what your clients actually eat. Clients snap a photo
+          FitLens AI is a nutrition tracking app for coaches and personal trainers
+          that shows you what your clients actually eat. Clients snap a photo
           of each meal or type a one-line description, FitLens AI estimates the
           calories, protein, carbs and fat, and every meal lands on your
           dashboard with a daily list of the clients who need you most.
@@ -101,6 +102,29 @@ export default function ForTrainersPage() {
         </li>
       </ol>
 
+      <h2>A meal plan app for trainers</h2>
+      <p>
+        Write a meal plan once and use it for every client it suits. Build a
+        single meal or a full day, set the calories, protein, carbs and fat,
+        and share it with as many clients as you like. Clients see your plan in
+        their app, follow it, and log what they actually ate with a photo, so
+        you can compare the plan with the plate without asking for screenshots.
+      </p>
+      <ul>
+        <li>
+          <strong>Reusable plans.</strong> One plan library for all your
+          clients, instead of rewriting the same PDF for each one.
+        </li>
+        <li>
+          <strong>Macros on every meal.</strong> Each meal and each day shows
+          its calories and macros, so a plan matches the targets you set.
+        </li>
+        <li>
+          <strong>Plan and reality side by side.</strong> Logged meals land on
+          your dashboard next to the client&apos;s targets.
+        </li>
+      </ul>
+
       <h2>What you get as the trainer</h2>
       <ul>
         <li>
@@ -115,10 +139,6 @@ export default function ForTrainersPage() {
         <li>
           <strong>Meal review.</strong> See each logged meal with its photo and
           breakdown, and mark it as verified.
-        </li>
-        <li>
-          <strong>Meal plans, written once.</strong> Build a single meal or a
-          full day with macros and share it with as many clients as you like.
         </li>
         <li>
           <strong>Workout plans.</strong> Build weekly or rotating plans from
@@ -229,6 +249,10 @@ export default function ForTrainersPage() {
         <li>
           <strong>Online coaches:</strong> replace weekly food-diary check-ins with a dashboard that updates as clients
           eat, and message clients the same day something slips.
+        </li>
+        <li>
+          <strong>Trainers who also coach nutrition:</strong> one app for training and nutrition, instead of a
+          workout app plus a separate food tracker your clients have to keep up with.
         </li>
         <li>
           <strong>Hybrid coaches:</strong> keep one view of every client&apos;s nutrition, whether you see them weekly or

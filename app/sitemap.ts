@@ -5,10 +5,12 @@ import { GUIDES } from "@/lib/guides";
 export default function sitemap(): MetadataRoute.Sitemap {
   // Every page was rebuilt in the site redesign; bump this when a page's content changes again
   const lastModified = new Date("2026-11-03");
+  // Home (social profiles, features) and /for-trainers (meal plan copy) changed on this date
+  const updated = new Date("2026-12-05");
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified,
+      lastModified: updated,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -32,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/for-trainers`,
-      lastModified,
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.9,
     },
