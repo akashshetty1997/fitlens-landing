@@ -24,6 +24,13 @@ FitLens AI is on Google Play for Android (https://play.google.com/store/apps/det
 - Nutrition values are AI estimates for coaching, not medical advice
 - Data is never sold or used for advertising; users can delete their account in the app
 
+## Official accounts
+- Instagram: https://www.instagram.com/fitlens_ai/
+- TikTok: https://www.tiktok.com/@fitlens_ai
+- Threads: https://www.threads.com/@fitlens_ai
+- YouTube: https://www.youtube.com/@usefitlens
+- Facebook: https://www.facebook.com/FitLensAI/
+
 ## Guides
 - [How to track your clients' nutrition as a personal trainer](https://usefitlens.com/guides/track-client-nutrition)
 - [How accurate are AI calorie counters from photos?](https://usefitlens.com/guides/ai-calorie-counter-accuracy)
@@ -31,7 +38,7 @@ FitLens AI is on Google Play for Android (https://play.google.com/store/apps/det
 
 ## Pages
 - [Home](https://usefitlens.com/): product overview, demo and FAQ
-- [For trainers](https://usefitlens.com/for-trainers): nutrition tracking app for personal trainers, features and getting started
+- [For trainers](https://usefitlens.com/for-trainers): nutrition tracking and meal plan app for personal trainers and coaches, features and getting started
 - [Workout plans](https://usefitlens.com/workout-plans): workout plan app for personal trainers: building plans, what clients see, session logs, FAQ
 - [Support](https://usefitlens.com/support): contact and help
 - [Privacy Policy](https://usefitlens.com/privacy-policy)
