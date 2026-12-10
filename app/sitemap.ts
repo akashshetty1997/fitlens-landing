@@ -2,65 +2,36 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { GUIDES } from "@/lib/guides";
 
+// lastmod = the date a page's content last changed. Google only trusts lastmod when it is
+// accurate, so update a page's date here when you change what it says (not for styling).
+// Guides take theirs from `updated` in lib/guides.ts.
+const guideDates = GUIDES.map((g) => g.updated ?? g.published);
+const newestGuide = guideDates.reduce((a, b) => (a > b ? a : b));
+
+const pages: { path: string; updated: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }[] = [
+  { path: "/", updated: "2026-12-05", changeFrequency: "weekly", priority: 1 },
+  { path: "/for-trainers", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/workout-plans", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/guides", updated: newestGuide, changeFrequency: "weekly", priority: 0.8 },
+  { path: "/support", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/delete-account", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/privacy-policy", updated: "2026-12-10", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", updated: "2026-11-30", changeFrequency: "yearly", priority: 0.3 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Every page was rebuilt in the site redesign; bump this when a page's content changes again
-  const lastModified = new Date("2026-11-03");
-  // Home (social profiles, features) and /for-trainers (meal plan copy) changed on this date
-  const updated = new Date("2026-12-05");
   return [
-    {
-      url: `${SITE_URL}/`,
-      lastModified: updated,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/workout-plans`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/support`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/delete-account`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/for-trainers`,
-      lastModified: updated,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/guides`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    ...GUIDES.map((g) => ({
+    ...pages.map((p) => ({
+      url: `${SITE_URL}${p.path}`,
+      lastModified: new Date(p.updated),
+      changeFrequency: p.changeFrequency,
+      priority: p.priority,
+    })),
+    ...GUIDES.map((g, i) => ({
       url: `${SITE_URL}/guides/${g.slug}`,
-      lastModified,
+      lastModified: new Date(guideDates[i]),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    {
-      url: `${SITE_URL}/privacy-policy`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/terms`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
   ];
 }
