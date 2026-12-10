@@ -16,9 +16,12 @@ function formatDate(iso: string) {
 export function GuideLayout({
   guide,
   children,
+  cta,
 }: {
   guide: Guide;
   children: React.ReactNode;
+  /** Replaces the standard "Join the pilot" box, so a page keeps one FitLens AI call to action */
+  cta?: React.ReactNode;
 }) {
   const url = `${SITE_URL}/guides/${guide.slug}`;
   const related = GUIDES.filter((g) => g.slug !== guide.slug);
@@ -100,6 +103,7 @@ export function GuideLayout({
 
         <div className="guide-prose mt-10">{children}</div>
 
+        {cta ?? (
         <aside className="mt-16 rounded-[20px] bg-card p-7">
           <p className="text-sm font-semibold text-ink">
             FitLens AI
@@ -119,6 +123,7 @@ export function GuideLayout({
             Join the pilot <ArrowRight className="h-4 w-4" />
           </Link>
         </aside>
+        )}
 
         <section className="mt-16">
           <h2 className="text-sm font-semibold text-ink">
