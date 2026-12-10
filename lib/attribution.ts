@@ -25,7 +25,21 @@ const SOCIAL_HOSTS = [
 ];
 // google.com, google.de, google.co.uk, google.com.au (not google.example.com)
 const GOOGLE = /(^|\.)google\.([a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/;
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+// Only these campaign tags are kept, and only if each value is a short slug: anything
+// else (an email address, a token, free text) is dropped, never forwarded.
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
+const SLUG = /^[a-z0-9][a-z0-9._-]{0,49}$/;
+const HOST = /^[a-z0-9.-]{1,100}$/;
+
+// The landing page as a plain site path, or "/other" if it doesn't look like one of
+// ours (long numbers, long tokens, odd characters): no query string ever leaves.
+export function safePath(pathname: string): string {
+  const segs = pathname.split("/").filter(Boolean);
+  const ok =
+    segs.length <= 3 &&
+    segs.every((s) => /^[a-z0-9-]{1,60}$/.test(s) && !/\d{6,}/.test(s) && !/[a-z0-9]{24,}/.test(s));
+  return ok ? `/${segs.join("/")}` : "/other";
+}
 
 const matches = (host: string, list: string[]) =>
   list.some((h) => host === h || host.endsWith(`.${h}`));
@@ -36,14 +50,15 @@ export function classify(referrerUrl: string, landingUrl: string, ownHost: strin
   const params = landing.searchParams;
   const utm: Record<string, string> = {};
   for (const k of UTM_KEYS) {
-    const v = params.get(k);
-    if (v) utm[k] = v.slice(0, 100);
+    const v = params.get(k)?.trim().toLowerCase();
+    if (v && SLUG.test(v)) utm[k] = v;
   }
 
   let referrer = "";
   try {
     // Android's Google app sends android-app://com.google.android.googlequicksearchbox/
-    referrer = referrerUrl ? new URL(referrerUrl).host.toLowerCase() : "";
+    referrer = referrerUrl ? new URL(referrerUrl).hostname.toLowerCase() : "";
+    if (!HOST.test(referrer)) referrer = "";
   } catch {
     referrer = "";
   }
@@ -61,7 +76,7 @@ export function classify(referrerUrl: string, landingUrl: string, ownHost: strin
   else if (matches(referrer, SOCIAL_HOSTS)) channel = "social";
   else channel = "referral";
 
-  return { channel, referrer: own ? "" : referrer, landing: landing.pathname.slice(0, 100), utm };
+  return { channel, referrer: own ? "" : referrer, landing: safePath(landing.pathname), utm };
 }
 
 // Adds the visit's source to a Play link that already carries a `referrer` (see playUrl).
@@ -73,7 +88,7 @@ export function withAttribution(playHref: string, a: Attribution): string {
   const ref = new URLSearchParams(url.searchParams.get("referrer") ?? "");
   ref.set("utm_term", a.channel);
   ref.set("utm_content", a.landing);
-  if (a.referrer) ref.set("ref", a.referrer.slice(0, 100));
+  if (a.referrer) ref.set("ref", a.referrer);
   for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
     if (a.utm[k]) ref.set(`orig_${k.slice(4)}`, a.utm[k]);
   }

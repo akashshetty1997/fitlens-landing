@@ -248,8 +248,10 @@ export default function PrivacyPolicyPage() {
                   tap a Google Play button, the link tells Google Play which
                   button it was, the first page you opened on our site, and the
                   kind of source that sent you (for example a Google search, an
-                  AI assistant or a social network) with that site&apos;s name,
-                  so we can count app installs by source. This is held only
+                  AI assistant or a social network) with that site&apos;s name
+                  and any campaign tag in the link you followed, so we can count
+                  app installs by source. It never includes your email address
+                  or anything you typed. This is held only
                   while the page is open and is not linked to you.
                 </li>
               </ul>

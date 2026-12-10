@@ -51,11 +51,17 @@ if (key) {
       (e) => {
         const link = (e.target as Element).closest?.("a[href^='http']");
         if (link instanceof HTMLAnchorElement && link.host !== location.host) {
+          // A click on a store button, not an install: installs come from Play Console,
+          // sign-ups from the app's own events.
           const a = getAttribution();
+          const placement = link.host === "play.google.com"
+            ? new URLSearchParams(new URL(link.href).searchParams.get("referrer") ?? "").get("utm_campaign")
+            : null;
           posthog.capture("Outbound click", {
             host: link.host,
             href: link.href,
-            ...(a && { channel: a.channel, landing_path: a.landing }),
+            ...(placement && { placement }),
+            ...(a && { channel: a.channel, landing_path: a.landing, referring_domain: a.referrer || "(none)" }),
           });
         }
       },
