@@ -58,26 +58,16 @@ export function SiteFooter() {
           >
             {SUPPORT_EMAIL}
           </a>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="https://www.producthunt.com/products/fitlens-ai-2?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-fitlens-ai-2"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <picture>
-                <source
-                  media="(prefers-color-scheme: dark)"
-                  srcSet="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1344334&theme=dark&t=1796928448376"
-                />
-                <img
-                  src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1344334&theme=light&t=1796928448376"
-                  alt="FitLens AI - The AI app that helps trainers coach more clients | Product Hunt"
-                  width={185}
-                  height={40}
-                />
-              </picture>
-            </a>
-          </div>
+          {/* Text link, not Product Hunt's badge image: the image loads from their server
+              and sets a cookie, and its live upvote count can't be copied as a static file */}
+          <a
+            href="https://www.producthunt.com/products/fitlens-ai-2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 block text-sm text-ink-2 transition-colors hover:text-ink"
+          >
+            FitLens AI on Product Hunt
+          </a>
         </div>
         <div>
           <p className="text-sm font-semibold text-ink">Download</p>
