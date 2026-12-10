@@ -195,7 +195,8 @@ export default function AiForPersonalTrainersPage() {
       <h3>Is it an AI coach for my clients?</h3>
       <p>
         No. This assistant works for you, the trainer. Your clients keep
-        talking to you.
+        talking to you. Only people who use FitLens AI without a trainer get a
+        separate helper for their own logs.
       </p>
       <h3>What if it gets something wrong?</h3>
       <p>
