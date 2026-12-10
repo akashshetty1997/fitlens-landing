@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
       },
       // Only /compare/trainerize-alternative exists; other old /compare links go to the trainer page
       {
+        source: "/compare",
+        destination: "/for-trainers",
+        permanent: true,
+      },
+      {
         source: "/compare/:path((?!trainerize-alternative$).*)",
         destination: "/for-trainers",
         permanent: true,
