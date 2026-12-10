@@ -387,6 +387,11 @@ export default function ForTrainersPage() {
       <p>
         No. During the pilot the FitLens AI assistant is part of the app for every trainer, with a daily message limit.
       </p>
+      <h3>Is FitLens AI on iPhone?</h3>
+      <p>
+        Not yet. FitLens AI is on Google Play for Android now, for trainers and clients. The iPhone app is coming to the
+        App Store.
+      </p>
       <h3>Is my clients&apos; data private?</h3>
       <p>
         Client data is never sold, used for advertising or used to train AI models, and clients can delete their account
