@@ -28,6 +28,17 @@ export default function Page() {
         they compare.
       </p>
 
+      <h2>What is a photo food diary?</h2>
+      <p>
+        A photo food diary is a food log made of pictures instead of written
+        entries: the client takes a photo of each meal or snack before eating,
+        often with a short note about anything the camera cannot show, such as
+        oil, sauce or a second helping. The photos are time-stamped, so the
+        diary also shows when and how often the client eats. Some photo food
+        diary apps only store the pictures; newer ones also estimate calories
+        and macros from each photo.
+      </p>
+
       <h2>The short version</h2>
       <table>
         <thead>
@@ -54,6 +65,14 @@ export default function Page() {
             <td>No</td>
             <td>Yes, detailed</td>
             <td>Yes, if the app estimates them</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Accuracy</strong>
+            </td>
+            <td>Low: written from memory, portions guessed</td>
+            <td>High, if food is weighed and entered carefully</td>
+            <td>Good for portions; misses hidden oils and sauces</td>
           </tr>
           <tr>
             <td>
@@ -140,6 +159,65 @@ export default function Page() {
         </li>
       </ul>
 
+      <h2>What the research says</h2>
+      <p>
+        Studies comparing photo food records with written diaries are small,
+        but they point the same way:
+      </p>
+      <ul>
+        <li>
+          <strong>Photos are more consistent.</strong> In a study where 30
+          adults ate the same meal on three different days, photographic food
+          records gave more repeatable energy estimates than written diet
+          diaries, and the authors concluded that photo records &ldquo;offer
+          superior precision to the diet diary&rdquo; (
+          <a
+            href="https://doi.org/10.3389/fnut.2020.00099"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fontana et al., Frontiers in Nutrition, 2020
+          </a>
+          ).
+        </li>
+        <li>
+          <strong>Photos plus a short note match a written diary, with less
+          effort.</strong> In 16 children aged 9 to 12, a diary of photos with
+          short written descriptions gave similar results to a paper diary for
+          all macronutrients, reduced the work for participants and
+          researchers, and the children preferred it (
+          <a
+            href="https://doi.org/10.3390/nu10020240"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Davison et al., Nutrients, 2018
+          </a>
+          ).
+        </li>
+        <li>
+          <strong>Taking the photo changes the choice.</strong> In a pilot
+          with 43 participants, photo food diaries were more likely than
+          written ones to change food choices, because the photo is taken at
+          the moment of deciding what to eat, not written up afterwards (
+          <a
+            href="https://doi.org/10.1111/j.1470-6431.2008.00725.x"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Zepeda and Deal, International Journal of Consumer Studies, 2008
+          </a>
+          ).
+        </li>
+      </ul>
+      <p>
+        None of this makes photo logging perfect. Photos still miss what the
+        camera cannot see, and a client who forgets to take the photo leaves a
+        gap just like a skipped diary entry. For coaching, though, a consistent
+        record you can actually see beats a precise one the client stops
+        keeping.
+      </p>
+
       <h2>Which should you use?</h2>
       <p>
         Match the method to the client and the goal, not the other way round:
@@ -171,6 +249,36 @@ export default function Page() {
           how to track your clients&apos; nutrition
         </Link>{" "}
         for a simple weekly routine.
+      </p>
+
+      <h2>Common questions</h2>
+      <h3>Is a photo food diary accurate?</h3>
+      <p>
+        Accurate enough for coaching. Photos record portions and what was
+        actually on the plate better than memory does, and research found
+        photo records more consistent than written diaries. Their blind spot is
+        hidden ingredients, so ask clients to add a few words for oils, sauces
+        and drinks.
+      </p>
+      <h3>Will clients stick with photo logging?</h3>
+      <p>
+        It takes seconds per meal, which helps, but the common failure is
+        forgetting the photo. Meal-time reminders and a coach who visibly
+        responds to the photos keep the habit going far better than the method
+        itself.
+      </p>
+      <h3>Can I combine a food diary with photos?</h3>
+      <p>
+        Yes, and it is often the best option: a photo of each meal plus a
+        one-line note. You get the plate and the context, without asking the
+        client to weigh or search for every food.
+      </p>
+      <h3>How often should I review a client&apos;s food log?</h3>
+      <p>
+        A quick daily glance to catch missed days and a proper weekly review
+        against their targets works for most clients. Reviewing everything
+        every day does not scale once you coach more than a handful of
+        people.
       </p>
 
       <h2>Where FitLens AI fits</h2>

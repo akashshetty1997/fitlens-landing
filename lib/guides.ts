@@ -31,9 +31,10 @@ export const GUIDES: Guide[] = [
     slug: "food-diary-vs-photo-logging",
     title: "Food Diaries vs. Photo Logging: What Works Better for Clients?",
     description:
-      "Written food diaries, calorie-counting apps and photo logging compared on effort, detail and trainer workload, plus when to use each.",
+      "Written food diaries, calorie-counting apps and photo food diaries compared on effort, accuracy and trainer workload, with what the research says and when to use each.",
     published: "2026-10-04",
-    readMinutes: 5,
+    updated: "2026-12-10",
+    readMinutes: 8,
   },
 ];
 

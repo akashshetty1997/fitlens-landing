@@ -183,8 +183,11 @@ export default function ForTrainersPage() {
       </ul>
       <p>
         Clients always use FitLens AI for free. The easier logging is, the more of
-        their week you actually see. For a coaching routine built around this,
-        read{" "}
+        their week you actually see. To pick a method, compare{" "}
+        <Link href="/guides/food-diary-vs-photo-logging">
+          food diaries and photo logging
+        </Link>
+        ; for a coaching routine built around it, read{" "}
         <Link href="/guides/track-client-nutrition">
           how to track your clients&apos; nutrition
         </Link>
