@@ -244,7 +244,13 @@ export default function PrivacyPolicyPage() {
                   are clicked (for example the Google Play button). Neither sets
                   cookies or stores anything on your device, PostHog does not keep
                   your IP address, and we do not use this to identify you, for
-                  advertising, or to track you across other websites.
+                  advertising, or to track you across other websites. When you
+                  tap a Google Play button, the link tells Google Play which
+                  button it was, the first page you opened on our site, and the
+                  kind of source that sent you (for example a Google search, an
+                  AI assistant or a social network) with that site&apos;s name,
+                  so we can count app installs by source. This is held only
+                  while the page is open and is not linked to you.
                 </li>
               </ul>
             </section>
