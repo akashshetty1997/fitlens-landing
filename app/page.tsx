@@ -46,6 +46,7 @@ import {
   Users,
   Utensils,
   Video,
+  Sparkles,
 } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-chrome";
@@ -164,9 +165,11 @@ const featureGroups = [
   {
     title: "Trainer tools",
     features: [
+      { icon: Sparkles, name: "FitLens AI assistant", body: "Ask how a client's week went, or get a plan draft you edit and assign." },
+      { icon: FileText, name: "PDF plan import", body: "Turn a PDF program or meal plan into an editable plan." },
       { icon: LayoutDashboard, name: "Daily attention queue", body: "Clients who stop logging or miss targets, ranked by urgency." },
       { icon: UserRound, name: "Client snapshots", body: "Adherence, weight trend, targets and notes on one screen." },
-      { icon: ClipboardCheck, name: "Meal review", body: "Check each meal's photo and breakdown, then verify it." },
+      { icon: ClipboardCheck, name: "Meal review", body: "Check each meal's photo and macros, correct them, then verify." },
       { icon: Target, name: "Targets per client", body: "Calorie and macro goals FitLens AI tracks every day." },
       { icon: SlidersHorizontal, name: "Coaching style and rules", body: "Set how strict alerts are and what counts as off track." },
       { icon: ChartColumn, name: "Workout analytics", body: "Who's training consistently and how their strength is moving." },
@@ -786,6 +789,7 @@ function Features() {
             </div>
           ))}
         </div>
+        <TextLink href="/ai-for-personal-trainers">What the FitLens AI assistant does for trainers</TextLink>
       </div>
     </section>
   );

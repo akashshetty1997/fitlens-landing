@@ -7,7 +7,7 @@ const PREVIEW = 3;
 
 /**
  * One group of feature cards. On phones only the first three show until
- * "Show all" is pressed, so the 37 features don't make the page endless;
+ * "Show all" is pressed, so the full feature list doesn't make the page endless;
  * from the sm breakpoint up every card always shows. The cards stay in the
  * HTML either way, so search engines see them all.
  */
