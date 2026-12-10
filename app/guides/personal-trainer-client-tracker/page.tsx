@@ -49,7 +49,10 @@ export default function Page() {
             When the spreadsheet can&apos;t keep up
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            FitLens AI fills in the nutrition and workout columns for you:
+            <Link href="/for-trainers" className="underline underline-offset-2">
+              FitLens AI
+            </Link>{" "}
+            fills in the nutrition and workout columns for you:
             clients log meals with a photo and workouts set by set, and a daily
             list shows who needs you, like the Dashboard tab without the typing.
             Free for up to 10 clients during the trainer pilot. On Android now;

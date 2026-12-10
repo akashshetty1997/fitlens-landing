@@ -178,6 +178,13 @@ export default function Page() {
         <li>One thing that went well and one thing to change next week</li>
       </ul>
       <p>
+        If you track clients in a spreadsheet today, the free{" "}
+        <Link href="/guides/personal-trainer-client-tracker">
+          personal trainer client tracker
+        </Link>{" "}
+        has these weekly columns and a dashboard that flags who needs you.
+      </p>
+      <p>
         In FitLens AI you can ask the{" "}
         <Link href="/ai-for-personal-trainers">AI assistant</Link> for this
         weekly summary per client: calories and protein against target, days

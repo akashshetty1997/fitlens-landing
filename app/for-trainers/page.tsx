@@ -326,6 +326,13 @@ export default function ForTrainersPage() {
           </tr>
         </tbody>
       </table>
+      <p>
+        Not ready to move clients to an app? Start with the free{" "}
+        <Link href="/guides/personal-trainer-client-tracker">
+          client tracker spreadsheet
+        </Link>{" "}
+        for Excel or Google Sheets.
+      </p>
       <h2>A note on accuracy</h2>
       <p>
         Photo-based nutrition estimates are best at everyday plated meals and at

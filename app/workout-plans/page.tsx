@@ -138,6 +138,12 @@ export default function WorkoutPlansPage() {
           / Legs and Upper / Lower are ready to copy and adjust, or duplicate any
           plan you have already written.
         </li>
+        <li>
+          <strong>Or start from a draft.</strong> Ask the{" "}
+          <Link href="/ai-for-personal-trainers">FitLens AI assistant</Link> for
+          a plan built from the client&apos;s goal, equipment and injuries, then
+          edit it and assign it yourself.
+        </li>
       </ul>
 
       <h2>What your clients see</h2>
