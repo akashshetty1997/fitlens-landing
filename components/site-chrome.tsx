@@ -58,6 +58,45 @@ export function SiteFooter() {
           >
             {SUPPORT_EMAIL}
           </a>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="https://www.producthunt.com/products/fitlens-ai-2?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-fitlens-ai-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <picture>
+                <source
+                  media="(prefers-color-scheme: dark)"
+                  srcSet="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1344334&theme=dark&t=1796928448376"
+                />
+                <img
+                  src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1344334&theme=light&t=1796928448376"
+                  alt="FitLens AI - The AI app that helps trainers coach more clients | Product Hunt"
+                  width={185}
+                  height={40}
+                />
+              </picture>
+            </a>
+            <a
+              href="https://launchbuff.com/products/fitlens-ai-c3gm64"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              title="Featured on LaunchBuff"
+            >
+              <picture>
+                <source
+                  media="(prefers-color-scheme: dark)"
+                  srcSet="https://launchbuff.com/badge-featured-dark.svg"
+                />
+                <img
+                  src="https://launchbuff.com/badge-featured-light.svg"
+                  alt="Featured on LaunchBuff"
+                  width={128}
+                  height={40}
+                />
+              </picture>
+            </a>
+          </div>
         </div>
         <div>
           <p className="text-sm font-semibold text-ink">Download</p>
