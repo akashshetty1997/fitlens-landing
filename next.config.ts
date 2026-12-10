@@ -26,9 +26,9 @@ const nextConfig: NextConfig = {
         destination: "/privacy-policy",
         permanent: true,
       },
-      // The Trainerize comparison page was removed; send old links and search results to the trainer page
+      // Only /compare/trainerize-alternative exists; other old /compare links go to the trainer page
       {
-        source: "/compare/:path*",
+        source: "/compare/:path((?!trainerize-alternative$).*)",
         destination: "/for-trainers",
         permanent: true,
       },

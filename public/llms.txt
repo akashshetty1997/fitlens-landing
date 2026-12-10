@@ -35,10 +35,12 @@ FitLens AI is on Google Play for Android (https://play.google.com/store/apps/det
 - [How to track your clients' nutrition as a personal trainer](https://usefitlens.com/guides/track-client-nutrition)
 - [How accurate are AI calorie counters from photos?](https://usefitlens.com/guides/ai-calorie-counter-accuracy)
 - [Food diaries vs. photo logging](https://usefitlens.com/guides/food-diary-vs-photo-logging)
+- [Free personal trainer client tracker](https://usefitlens.com/guides/personal-trainer-client-tracker): free Excel and Google Sheets tracker for clients, targets, check-ins and lifts, no sign-up
 
 ## Pages
 - [Home](https://usefitlens.com/): product overview, demo and FAQ
 - [For trainers](https://usefitlens.com/for-trainers): nutrition tracking and meal plan app for personal trainers and coaches, features and getting started
+- [Trainerize alternative](https://usefitlens.com/compare/trainerize-alternative): FitLens AI and ABC Trainerize compared from official pages (checked 2026-12-10): AI meal photos, the AI assistant, platforms, costs and who each suits
 - [AI assistant](https://usefitlens.com/ai-for-personal-trainers): the FitLens AI assistant for personal trainers: questions about client progress and nutrition, workout and meal plan drafts the coach reviews, PDF plan import, client consent
 - [Workout plans](https://usefitlens.com/workout-plans): workout plan app for personal trainers: building plans, what clients see, session logs, FAQ
 - [Support](https://usefitlens.com/support): contact and help

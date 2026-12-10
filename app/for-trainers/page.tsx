@@ -286,7 +286,8 @@ export default function ForTrainersPage() {
         Checked on December 10, 2026 on each company&apos;s own pages. Prices
         change, so check the links before you decide. Both are larger
         platforms with features FitLens AI doesn&apos;t have, such as
-        payments.
+        payments. See the full{" "}
+        <Link href="/compare/trainerize-alternative">FitLens AI and Trainerize comparison</Link>.
       </p>
 
       <h2>Is FitLens AI right for you?</h2>
