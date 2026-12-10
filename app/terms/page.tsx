@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
 import { FileText, Mail } from "lucide-react";
@@ -7,11 +8,11 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description: "The terms that apply when you use FitLens AI.",
   alternates: { canonical: "/terms" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     url: "/terms",
     title: "Terms of Service | FitLens AI",
     description: "The terms that apply when you use FitLens AI.",
-  },
+  }),
 };
 
 const sections = [
@@ -73,7 +74,7 @@ export default function TermsPage() {
               <p className="mt-4">
                 By creating an account, joining the waitlist, or using the
                 Services, you agree to these Terms and our{" "}
-                <Link className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80" href="/privacy">
+                <Link className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80" href="/privacy-policy">
                   Privacy Policy
                 </Link>
                 . If you do not agree, do not use the Services.
@@ -204,7 +205,7 @@ export default function TermsPage() {
                 and nothing is sent if you say no. You can turn each feature
                 off at any time in your Profile. Our providers don&apos;t use
                 this data to train AI models. Our{" "}
-                <Link className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80" href="/privacy">
+                <Link className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80" href="/privacy-policy">
                   Privacy Policy
                 </Link>{" "}
                 names them and explains what is sent and how long it is kept.

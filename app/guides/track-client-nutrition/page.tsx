@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guide-layout";
 import { getGuide } from "@/lib/guides";
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
   title: guide.title,
   description: guide.description,
   alternates: { canonical: `/guides/${guide.slug}` },
-  openGraph: {
+  openGraph: pageOpenGraph({
     type: "article",
     url: `/guides/${guide.slug}`,
     title: guide.title,
     description: guide.description,
-  },
+  }),
 };
 
 export default function Page() {
@@ -235,7 +236,8 @@ export default function Page() {
         FitLens AI was built around this exact workflow. Clients log a meal by
         snapping a photo or typing a short description, and FitLens AI estimates
         the calories, protein, carbs and fat ingredient by ingredient. As a
-        trainer you get a dashboard that shows every client&apos;s meals and
+        trainer you get a{" "}
+        <Link href="/for-trainers">dashboard</Link> that shows every client&apos;s meals and
         adherence, plus a daily attention queue of clients who have stopped
         logging or are missing targets. You can share meal plans with any number
         of clients, review meals, and message clients directly.

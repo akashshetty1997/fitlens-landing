@@ -17,6 +17,38 @@ export const SUPPORT_EMAIL = "contact@usefitlens.com";
 // The Android app on Google Play (live since Nov 2026)
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=app.fitlens.mobile";
 
+// Play link for a button on the site. Play hands `referrer` to the app on install and
+// reports installs by utm_source and utm_campaign, so each button is counted separately.
+// Structured data and llms.txt keep the plain PLAY_URL.
+export function playUrl(placement: string) {
+  const referrer = `utm_source=usefitlens.com&utm_medium=website&utm_campaign=${placement}`;
+  return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+}
+
+// A page that sets its own openGraph replaces the layout's (Next doesn't merge them),
+// so every page builds it here to keep the preview image, site name and locale.
+export function pageOpenGraph(page: {
+  url: string;
+  title: string;
+  description: string;
+  type?: "website" | "article";
+}) {
+  return {
+    siteName: SITE_NAME,
+    locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "FitLens AI: the personal trainer app to coach more clients",
+      },
+    ],
+    ...page,
+    type: page.type ?? "website",
+  };
+}
+
 // FitLens AI's social accounts: the Follow band above the footer and the Organization schema's sameAs
 export const SOCIAL_LINKS = [
   { network: "instagram", label: "Instagram", handle: "@fitlens_ai", href: "https://www.instagram.com/fitlens_ai/" },

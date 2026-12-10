@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
         destination: "https://usefitlens.com/:path*",
         permanent: true,
       },
+      // One address for the privacy policy, the one the app links to
+      {
+        source: "/privacy",
+        destination: "/privacy-policy",
+        permanent: true,
+      },
       // The Trainerize comparison page was removed; send old links and search results to the trainer page
       {
         source: "/compare/:path*",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guide-layout";
 import { getGuide } from "@/lib/guides";
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
   title: guide.title,
   description: guide.description,
   alternates: { canonical: `/guides/${guide.slug}` },
-  openGraph: {
+  openGraph: pageOpenGraph({
     type: "article",
     url: `/guides/${guide.slug}`,
     title: guide.title,
     description: guide.description,
-  },
+  }),
 };
 
 export default function Page() {
@@ -285,8 +286,8 @@ export default function Page() {
       <p>
         FitLens AI combines the low effort of photo logging with numbers you can
         coach from. Clients log with a photo or a one-line description, FitLens AI
-        estimates calories, protein, carbs and fat, and every meal lands on your
-        trainer dashboard, along with a daily list of clients who need
+        estimates calories, protein, carbs and fat, and every meal lands on your{" "}
+        <Link href="/for-trainers">trainer dashboard</Link>, along with a daily list of clients who need
         attention.
       </p>
     </GuideLayout>

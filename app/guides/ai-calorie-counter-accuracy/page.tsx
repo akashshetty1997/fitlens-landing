@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guide-layout";
 import { getGuide } from "@/lib/guides";
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
   title: guide.title,
   description: guide.description,
   alternates: { canonical: `/guides/${guide.slug}` },
-  openGraph: {
+  openGraph: pageOpenGraph({
     type: "article",
     url: `/guides/${guide.slug}`,
     title: guide.title,
     description: guide.description,
-  },
+  }),
 };
 
 export default function Page() {
@@ -159,7 +160,8 @@ export default function Page() {
         <strong>ingredient by ingredient</strong>, so you can see exactly what
         it counted and spot anything missing. Each analysis also comes with a{" "}
         <strong>confidence score</strong>, and trainers can review and verify
-        meals from their dashboard.
+        meals from their{" "}
+        <Link href="/for-trainers">trainer dashboard</Link>.
       </p>
       <blockquote>
         Like every photo-based tool, FitLens AI provides estimates for coaching and

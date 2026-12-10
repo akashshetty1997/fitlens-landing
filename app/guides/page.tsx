@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
@@ -11,11 +12,11 @@ export const metadata: Metadata = {
   title: "Nutrition Coaching Guides for Personal Trainers",
   description,
   alternates: { canonical: "/guides" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     url: "/guides",
     title: "Nutrition Coaching Guides for Personal Trainers | FitLens AI",
     description,
-  },
+  }),
 };
 
 export default function GuidesPage() {

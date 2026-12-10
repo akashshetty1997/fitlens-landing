@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
 import { ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
@@ -7,11 +8,11 @@ export const metadata: Metadata = {
   title: "Support",
   description: "Get help with FitLens AI and contact the FitLens AI support team.",
   alternates: { canonical: "/support" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     url: "/support",
     title: "Support | FitLens AI",
     description: "Get help with FitLens AI and contact the FitLens AI support team.",
-  },
+  }),
 };
 
 export default function SupportPage() {
@@ -46,7 +47,7 @@ export default function SupportPage() {
           </a>
 
           <Link
-            href="/privacy"
+            href="/privacy-policy"
             className="group rounded-3xl border border-ink/10 bg-ink/[0.03] p-6 transition-colors hover:border-accent/30"
           >
             <ShieldCheck className="mb-5 h-6 w-6 text-accent" />
