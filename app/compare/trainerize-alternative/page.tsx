@@ -192,8 +192,8 @@ export default function TrainerizeAlternativePage() {
           <tr>
             <td><strong>Food logging</strong></td>
             <td>
-              Photo, text, voice or barcode. AI estimates calories, protein,
-              carbs and fat with a confidence score.
+              Photo or a typed description. AI estimates calories, protein,
+              carbs and fat with a confidence score. No barcode scanning yet.
             </td>
             <td>
               USDA-verified food data, barcode scanning, macros and a photo food
@@ -374,7 +374,7 @@ export default function TrainerizeAlternativePage() {
       <ul>
         <li>
           <strong>AI nutrition you can correct, included.</strong> Clients log a
-          meal with a photo, a sentence, their voice or a barcode. You see the
+          meal with a photo or a sentence. You see the
           photo, the AI&apos;s confidence and the numbers, and you{" "}
           <Link href="/for-trainers">correct and verify each meal</Link>.
         </li>
