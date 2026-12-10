@@ -173,11 +173,29 @@ export default function AiForPersonalTrainersPage() {
         Not this one. It finds numbers, summarises them and writes first drafts.
         Deciding what a client needs, and keeping them motivated, stays with you.
       </p>
+      <h3>Can it change anything without my approval?</h3>
+      <p>
+        No. It can read your clients&apos; data and write drafts. Assigning a plan
+        to a client always waits for you to confirm it, and it doesn&apos;t message
+        clients.
+      </p>
       <h3>Does the AI assistant cost extra?</h3>
       <p>
         No. During the pilot it&apos;s part of FitLens AI for every trainer, with
-        a daily message limit. Trainers in the pilot get up to 10 clients free and
-        keep those 10 free clients after launch.
+        up to 20 messages a day. Trainers in the pilot get up to 10 clients free
+        and keep those 10 free clients after launch. Clients always use FitLens
+        AI for free.
+      </p>
+      <h3>How is it different from ChatGPT?</h3>
+      <p>
+        A general chatbot only knows what you paste into it. The FitLens AI
+        assistant reads what your clients have logged in FitLens AI, with their
+        consent, and its drafts become plans in the app that you can assign.
+      </p>
+      <h3>Is it an AI coach for my clients?</h3>
+      <p>
+        No. This assistant works for you, the trainer. Your clients keep
+        talking to you.
       </p>
       <h3>What if it gets something wrong?</h3>
       <p>

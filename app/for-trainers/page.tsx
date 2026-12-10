@@ -140,7 +140,11 @@ export default function ForTrainersPage() {
       </p>
       <p>
         Clients choose whether the assistant can use their data, and can
-        switch it off in their settings at any time.
+        switch it off in their settings at any time. See{" "}
+        <Link href="/ai-for-personal-trainers">
+          what the AI assistant does for personal trainers
+        </Link>
+        .
       </p>
 
       <h2>A meal plan app for trainers</h2>

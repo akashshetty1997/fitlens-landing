@@ -178,6 +178,12 @@ export default function Page() {
         <li>One thing that went well and one thing to change next week</li>
       </ul>
       <p>
+        In FitLens AI you can ask the{" "}
+        <Link href="/ai-for-personal-trainers">AI assistant</Link> for this
+        weekly summary per client: calories and protein against target, days
+        logged and the weight trend, with a 7-day chart.
+      </p>
+      <p>
         The point of the daily scan is triage. Clients who are on track get a
         quick acknowledgement; your real time goes to the ones who are slipping,
         while it is still easy to help.
