@@ -35,7 +35,7 @@ const tabs = [
 const sample = [
   ["Alex R.", "3", "82%", "100%", "−1.1", "Lose", "2,150", "170", "On track"],
   ["Priya K.", "3", "43%", "94%", "−0.2", "Gain", "2,100", "120", "Nutrition below target"],
-  ["Sam T.", "24", "57%", "50%", "+0.4", "Maintain", "2,400", "130", "Check-in overdue"],
+  ["Sam T.", "24", "57%", "50%", "0.4", "Maintain", "2,400", "130", "Check-in overdue"],
 ];
 
 export default function Page() {
@@ -72,7 +72,8 @@ export default function Page() {
       <p className="text-sm">
         For Google Sheets, upload the file to Google Drive and open it with
         Google Sheets. Three fictional sample clients show how it works; delete
-        them when you add your own.
+        their rows on every tab when you add your own. To add a client, type
+        their name on the next empty row of the Clients tab.
       </p>
 
       <h2>What&apos;s in the tracker</h2>

@@ -89,7 +89,8 @@ lines = [
     ("When a client's progress stalls for 2 to 3 weeks: change one thing, and add a new row to Targets with the reason.", BODY),
     ("", BODY),
     ("Before you start", H2),
-    ("The rows marked (sample) are fictional clients that show how it works. Delete them when you add your own.", BODY),
+    ("The rows marked (sample) are fictional clients that show how it works. Delete their rows on every tab when you add your own.", BODY),
+    ("To add a client, type their name on the next empty row of Clients (up to 50). The Dashboard picks them up; set Status to Active.", BODY),
     ("Use one unit for weight throughout (kg or lb). Client names must match exactly across tabs: pick them from the drop-down.", BODY),
     ("Adjust what counts as \"needs attention\" on the Settings tab.", BODY),
     ("Google Sheets: in Google Drive, choose New, then File upload, then open the file with Google Sheets.", BODY),
@@ -178,7 +179,7 @@ header(ci, ["Client", "Check-in date", "Average weight", "Days on calorie target
             "Sleep (1-5)", "Stress (1-5)", "Win this week", "Struggle this week", "Your action for next week",
             "Nutrition adherence", "Training adherence", "Weight change since last check-in"],
        [24, 13, 11, 13, 13, 10, 10, 9, 9, 9, 28, 28, 32, 12, 12, 14], calc_from=14)
-style_rows(ci, 16, ROWS, calc_from=14, fmt={2: "d mmm yyyy", 3: "0.0", 14: "0%", 15: "0%", 16: "+0.0;-0.0;0.0"})
+style_rows(ci, 16, ROWS, calc_from=14, fmt={2: "d mmm yyyy", 3: "0.0", 14: "0%", 15: "0%", 16: "0.0"})
 cisamples = [
     # Alex: on track
     ["Alex R. (sample)", day(3), 88.4, 5, 6, 3, 3, 4, 3, 2, "Hit protein 6 days", "Weekend takeaways", "Plan Saturday dinner ahead"],
@@ -252,12 +253,14 @@ header(db, ["Client", "Status", "Last check-in", "Days since check-in", "Nutriti
             "Calorie target", "Protein target (g)", "Needs attention?"],
        [24, 10, 13, 11, 13, 13, 10, 13, 10, 10, 10, 30], calc_from=1)
 style_rows(db, 12, CLIENT_ROWS, calc_from=1,
-           fmt={3: "d mmm yyyy", 5: "0%", 6: "0%", 7: "0.0", 8: "+0.0;-0.0;0.0", 10: "#,##0"})
+           fmt={3: "d mmm yyyy", 5: "0%", 6: "0%", 7: "0.0", 8: "0.0", 10: "#,##0"})
 CA, CB, CC, CF, CG, CN = (rng("'Check-ins'", x) for x in ("A", "B", "C", "F", "G", "N"))
 TA, TB, TC, TD = (rng("Targets", x) for x in ("A", "B", "C", "D"))
 for r in range(2, CLIENT_ROWS + 2):
-    db[f"A{r}"] = f'=IF(Clients!A{r}="","",Clients!A{r})'
-    db[f"B{r}"] = f'=IF(A{r}="","",Clients!B{r})'
+    # INDEX by position, so deleting or inserting rows on Clients never leaves #REF! here
+    n = r - 1
+    db[f"A{r}"] = f'=IFERROR(INDEX({CLIENTS},{n})&"","")'
+    db[f"B{r}"] = f'=IF(A{r}="","",IFERROR(INDEX(Clients!$B$2:$B${CLIENT_ROWS + 1},{n})&"",""))'
     db[f"C{r}"] = f'=IF(A{r}="","",IF(COUNTIFS({CA},A{r})=0,"",MAXIFS({CB},{CA},A{r})))'
     db[f"D{r}"] = f'=IF(OR(A{r}="",C{r}=""),"",TODAY()-C{r})'
     db[f"E{r}"] = f'=IF(A{r}="","",IFERROR(AVERAGEIFS({CN},{CA},A{r},{CB},">="&TODAY()-28),""))'
@@ -266,7 +269,7 @@ for r in range(2, CLIENT_ROWS + 2):
     db[f"G{r}"] = f'=IF(C{r}="","",SUMIFS({CC},{CA},A{r},{CB},C{r}))'
     db[f"H{r}"] = (f'=IF(C{r}="","",IF(COUNTIFS({CA},A{r},{CB},">="&TODAY()-35)=0,"",'
                    f'G{r}-SUMIFS({CC},{CA},A{r},{CB},MINIFS({CB},{CA},A{r},{CB},">="&TODAY()-35))))')
-    db[f"I{r}"] = f'=IF(A{r}="","",Clients!E{r})'
+    db[f"I{r}"] = f'=IF(A{r}="","",IFERROR(INDEX(Clients!$E$2:$E${CLIENT_ROWS + 1},{n})&"",""))'
     db[f"J{r}"] = f'=IF(A{r}="","",IF(COUNTIFS({TA},A{r})=0,"",SUMIFS({TC},{TA},A{r},{TB},MAXIFS({TB},{TA},A{r}))))'
     db[f"K{r}"] = f'=IF(A{r}="","",IF(COUNTIFS({TA},A{r})=0,"",SUMIFS({TD},{TA},A{r},{TB},MAXIFS({TB},{TA},A{r}))))'
     db[f"L{r}"] = (
@@ -287,4 +290,3 @@ for ws_ in wb.worksheets:
 wb.properties.title = "Personal trainer client tracker"
 wb.properties.creator = "FitLens AI"
 wb.save(OUT)
-print("wrote", OUT)
