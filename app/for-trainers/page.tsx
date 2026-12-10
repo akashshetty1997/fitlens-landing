@@ -3,11 +3,12 @@ import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { Phone } from "@/components/phone";
+import { StoreBadges } from "@/components/store-badges";
 
 const path = "/for-trainers";
-const title = "Nutrition and Meal Plan App for Personal Trainers";
+const title = "Nutrition Tracking App for Personal Trainers and Coaches";
 const description =
-  "FitLens AI is a nutrition tracking and meal plan app for personal trainers and coaches. Clients snap a photo of each meal, AI estimates calories and macros, and you get a daily list of who needs you.";
+  "A nutrition tracking app for personal trainers and online coaches. Clients photograph their meals, AI estimates calories and macros, and you check and correct the numbers. Free for up to 10 clients in the pilot.";
 
 export const metadata: Metadata = {
   title,
@@ -28,9 +29,14 @@ const screens = [
     caption: "AI meal breakdown",
   },
   {
-    src: "/screens/meal-plans.webp",
-    alt: "Meal plans shared with several clients",
-    caption: "Meal plans",
+    src: "/screens/hd/meal-review.webp",
+    alt: "Trainer's meal review: AI confidence, editable calories and macros, a note for the client and a Verify button",
+    caption: "Check and correct",
+  },
+  {
+    src: "/screens/ai-assistant.webp",
+    alt: "FitLens AI assistant answering how a sample client's calories went this week, with a 7-day chart against her target",
+    caption: "FitLens AI assistant",
   },
 ];
 
@@ -41,7 +47,7 @@ export default function ForTrainersPage() {
       title={title}
       description={description}
       crumbs={[{ name: "For trainers", path }]}
-      eyebrow="For personal trainers"
+      eyebrow="For personal trainers and online coaches"
       heading={
         <>
           Nutrition tracking for{" "}
@@ -49,16 +55,23 @@ export default function ForTrainersPage() {
         </>
       }
       intro={
-        <p>
-          FitLens AI is a nutrition tracking app for coaches and personal trainers
-          that shows you what your clients actually eat. Clients snap a photo
-          of each meal or type a one-line description, FitLens AI estimates the
-          calories, protein, carbs and fat, and every meal lands on your
-          dashboard with a daily list of the clients who need you most.
-        </p>
+        <>
+          <p>
+            FitLens AI is a nutrition tracking app for personal trainers and
+            online coaches that shows you what your clients actually eat.
+            Clients snap a photo of each meal or type a one-line description,
+            FitLens AI estimates the calories, protein, carbs and fat, and you
+            check the numbers. Every meal lands on your dashboard with a daily
+            list of the clients who need you most.
+          </p>
+          <p className="mt-4">
+            Free for up to 10 clients during the trainer pilot. On Android now.
+          </p>
+          <StoreBadges placement="for-trainers" className="mt-5 justify-start!" />
+        </>
       }
     >
-      <div className="not-prose grid grid-cols-3 gap-3 sm:gap-6">
+      <div className="not-prose grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
         {screens.map((screen) => (
           <figure key={screen.src} className="m-0">
             <div className="aspect-[1320/2868]">
@@ -83,6 +96,8 @@ export default function ForTrainersPage() {
         FitLens AI fixes the two things that break nutrition coaching:{" "}
         <strong>clients stop logging</strong> because it&apos;s tedious, and{" "}
         <strong>trainers can&apos;t see the data</strong> without chasing it.
+        Instead of opening each client&apos;s chat to ask what they ate, you
+        open one list of the clients who need a message today.
       </p>
 
       <h2>How it works</h2>
@@ -93,15 +108,40 @@ export default function ForTrainersPage() {
         </li>
         <li>
           <strong>AI breaks the meal down.</strong> FitLens AI estimates calories,
-          protein, carbs and fat ingredient by ingredient, with a confidence
-          score, so clients and coaches can see exactly what was counted.
+          protein, carbs and fat ingredient by ingredient and gives each
+          estimate a confidence score.
         </li>
         <li>
-          <strong>You see it on your dashboard.</strong> Every client&apos;s
+          <strong>You check it and coach from it.</strong> Every client&apos;s
           meals, targets and adherence in one place, plus a prioritised list of
-          who needs attention today.
+          who needs attention today. Correct any estimate the AI got wrong.
         </li>
       </ol>
+
+      <h2>AI nutrition tracking you can correct</h2>
+      <p>
+        An AI estimate is a starting point, so the final numbers are yours.
+        Open any meal from a client&apos;s profile to see the photo, the
+        calories and macros FitLens AI counted, and how confident it was. If
+        the portion looks bigger than the AI thought, edit the calories,
+        protein, carbs or fat, add a note for your client, and mark the meal
+        verified. Meals still waiting for your review show up in your
+        attention queue, so none slip past.
+      </p>
+
+      <h2>Ask the FitLens AI assistant about a client</h2>
+      <p>
+        Ask how a client&apos;s week went and get their calories and protein
+        against the targets you set, with a 7-day chart, plus their weight
+        trend and the workouts they did or skipped. The assistant also drafts
+        meal plans and workout plans from the client&apos;s profile, and turns
+        a PDF of a plan you already use into an editable plan. You edit every
+        draft, and nothing reaches a client until you assign it.
+      </p>
+      <p>
+        Clients choose whether the assistant can use their data, and can
+        switch it off in their settings at any time.
+      </p>
 
       <h2>A meal plan app for trainers</h2>
       <p>
@@ -138,8 +178,8 @@ export default function ForTrainersPage() {
           targets, notes and meals awaiting your review on one screen.
         </li>
         <li>
-          <strong>Meal review.</strong> See each logged meal with its photo and
-          breakdown, and mark it as verified.
+          <strong>Meal review.</strong> See each logged meal with its photo,
+          macros and AI confidence, correct the numbers, and mark it verified.
         </li>
         <li>
           <strong>Workout plans.</strong> Build weekly or rotating plans from
@@ -195,6 +235,56 @@ export default function ForTrainersPage() {
         .
       </p>
 
+      <h2>What AI meal photos cost on other coaching apps</h2>
+      <p>
+        Several coaching platforms now offer AI calorie and macro estimates
+        from a meal photo. How you pay for it differs:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>AI estimates from a meal photo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FitLens AI</td>
+            <td>
+              Included. Free for up to 10 clients during the trainer pilot,
+              and clients always use it free.
+            </td>
+          </tr>
+          <tr>
+            <td>ABC Trainerize</td>
+            <td>
+              Part of the{" "}
+              <a href="https://www.trainerize.com/fitmetrics/" rel="nofollow noopener" target="_blank">
+                FitMetrics add-on
+              </a>
+              : $149 a month plus $0.10 per AI action (analysing a meal photo
+              is one), added to a paid plan.
+            </td>
+          </tr>
+          <tr>
+            <td>Everfit</td>
+            <td>
+              <a href="https://help.everfit.io/en/articles/13557020-enable-macrosnap-for-your-clients" rel="nofollow noopener" target="_blank">
+                MacroSnap
+              </a>
+              : the coach buys a licence per client (price not published), or
+              the client pays $7.99 a month or $29.99 a year.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="text-sm">
+        Checked on December 10, 2026 on each company&apos;s own pages. Prices
+        change, so check the links before you decide. Both are larger
+        platforms with features FitLens AI doesn&apos;t have, such as
+        payments.
+      </p>
+
       <h2>Is FitLens AI right for you?</h2>
       <table>
         <thead>
@@ -235,8 +325,9 @@ export default function ForTrainersPage() {
       <p>
         Photo-based nutrition estimates are best at everyday plated meals and at
         showing trends over a week. They are less reliable for hidden oils,
-        sauces and mixed dishes, which is why FitLens AI shows every ingredient it
-        counted and lets clients add a short note. FitLens AI provides estimates
+        sauces and mixed dishes, which is why FitLens AI shows clients every
+        ingredient it counted, lets them add a short note, and lets you
+        correct the numbers. FitLens AI provides estimates
         for coaching and general wellness, not medical advice. More detail in{" "}
         <Link href="/guides/ai-calorie-counter-accuracy">
           how accurate AI calorie counters are
@@ -289,22 +380,29 @@ export default function ForTrainersPage() {
       </p>
       <h3>Can I review or correct what the AI estimated?</h3>
       <p>
-        Every meal shows the ingredients FitLens AI counted, so you and your client can see what was included. You can
-        mark meals as verified from your dashboard.
+        Yes. Each meal shows you the photo, the AI&apos;s calories and macros and its confidence score. Edit calories,
+        protein, carbs or fat, add a note for your client, and mark the meal verified.
+      </p>
+      <h3>Does the AI assistant cost extra?</h3>
+      <p>
+        No. During the pilot the FitLens AI assistant is part of the app for every trainer, with a daily message limit.
       </p>
       <h3>Is my clients&apos; data private?</h3>
       <p>
-        Client data is never sold or used for advertising, and clients can delete their account at any time. See the{" "}
+        Client data is never sold, used for advertising or used to train AI models, and clients can delete their account
+        at any time. See the{" "}
         <Link href="/privacy-policy">privacy policy</Link>.
       </p>
 
       <h2>Pricing</h2>
       <p>
         Trainers who join the pilot get <strong>up to 10 clients free</strong>,
-        and keep that after launch. Clients always use it for free. Coaching
-        more than 10? Email
-        contact@usefitlens.com and we&apos;ll add room for more.
+        and keep those 10 free clients after launch. Clients always use it for
+        free. Pricing for trainers who join after the pilot hasn&apos;t been
+        set yet. Coaching more than 10? Email contact@usefitlens.com and
+        we&apos;ll add room for more.
       </p>
+      <StoreBadges placement="for-trainers-pricing" className="justify-start!" />
     </PageShell>
   );
 }
