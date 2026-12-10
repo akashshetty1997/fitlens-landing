@@ -23,7 +23,7 @@ export const GUIDES: Guide[] = [
     description:
       "A practical system for tracking client nutrition: which method to use, what to measure, how to review it weekly without burning out, and how to give feedback that sticks.",
     published: "2026-10-04",
-    updated: "2026-11-13",
+    updated: "2026-12-10",
     readMinutes: 7,
   },
   {
