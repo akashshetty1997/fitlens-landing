@@ -12,6 +12,7 @@ const pages: { path: string; updated: string; changeFrequency: "weekly" | "month
   { path: "/", updated: "2026-12-10", changeFrequency: "weekly", priority: 1 },
   { path: "/for-trainers", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.9 },
   { path: "/ai-for-personal-trainers", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/compare/trainerize-alternative", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.8 },
   { path: "/workout-plans", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.9 },
   { path: "/guides", updated: newestGuide, changeFrequency: "weekly", priority: 0.8 },
   { path: "/support", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.6 },
