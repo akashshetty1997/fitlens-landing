@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { track } from "@vercel/analytics";
+import { track } from "@/lib/analytics";
 import { ArrowRight, Check } from "lucide-react";
 
 // Pilot signup: posts the email to Formspree (same endpoint and payload as

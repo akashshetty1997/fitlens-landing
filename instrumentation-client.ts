@@ -1,0 +1,41 @@
+// PostHog for the website. Shares the app's project: website events carry
+// platform "web" (the app sends "ios" / "android"). Only production has the key.
+const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+
+if (key) {
+  // Its own chunk, fetched in the background, so it never slows the first paint
+  import("posthog-js").then(({ default: posthog }) => {
+    posthog.init(key, {
+      api_host: "https://e.usefitlens.com",
+      ui_host: "https://us.posthog.com",
+      defaults: "2025-05-24",
+      // No cookies or storage, so no cookie banner. Needs cookieless mode ON in the project settings.
+      cookieless_mode: "always",
+      autocapture: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+      advanced_disable_flags: true,
+      capture_heatmaps: false,
+      capture_dead_clicks: false,
+      capture_performance: false,
+      before_send: (event) => {
+        // The staff dashboard is not tracked
+        if (!event || location.pathname.startsWith("/admin")) return null;
+        event.properties.platform = "web";
+        return event;
+      },
+    });
+
+    // Clicks that leave the site: Google Play, launch badges, socials
+    document.addEventListener(
+      "click",
+      (e) => {
+        const link = (e.target as Element).closest?.("a[href^='http']");
+        if (link instanceof HTMLAnchorElement && link.host !== location.host) {
+          posthog.capture("Outbound click", { host: link.host, href: link.href });
+        }
+      },
+      { capture: true },
+    );
+  });
+}

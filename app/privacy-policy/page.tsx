@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: December 4, 2026</p>
+            <p className="text-ink-2">Last updated: December 10, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -235,6 +235,15 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">Waitlist information:</strong> if
                   you join our website waitlist, we collect your email address
                   and any information you include with that submission.
+                </li>
+                <li>
+                  <strong className="text-ink">Website analytics:</strong> on
+                  usefitlens.com we use Vercel Web Analytics and PostHog to count
+                  page visits, see which site sent you to us, and see which links
+                  are clicked (for example the Google Play button). Neither sets
+                  cookies or stores anything on your device, PostHog does not keep
+                  your IP address, and we do not use this to identify you, for
+                  advertising, or to track you across other websites.
                 </li>
               </ul>
             </section>
