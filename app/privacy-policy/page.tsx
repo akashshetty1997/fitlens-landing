@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
 import { Mail, ShieldCheck } from "lucide-react";
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   description:
     "Learn how FitLens AI collects, uses, shares, and protects your information.",
   alternates: { canonical: "/privacy-policy" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     url: "/privacy-policy",
     title: "Privacy Policy | FitLens AI",
     description:
       "Learn how FitLens AI collects, uses, shares, and protects your information.",
-  },
+  }),
 };
 
 const sections = [

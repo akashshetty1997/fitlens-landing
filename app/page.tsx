@@ -390,7 +390,7 @@ function Hero() {
 
           <div className="mt-9 flex flex-col items-center gap-4">
             <PilotForm id="hero-email" agentTool />
-            <StoreBadges />
+            <StoreBadges placement="home-hero" />
             <Link
               href="#how"
               className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
@@ -748,6 +748,7 @@ function Demo() {
         <div className="reveal mt-10">
           <AiDemo />
         </div>
+        <TextLink href="/guides/ai-calorie-counter-accuracy">How accurate are AI calorie estimates?</TextLink>
       </div>
     </section>
   );
@@ -794,7 +795,10 @@ function Faq() {
   return (
     <section id="faq" className={`${section} bg-card`}>
       <div className={`${container} grid gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
-        <SectionHeading eyebrow="FAQ" title="Questions trainers ask about FitLens AI." />
+        <div>
+          <SectionHeading eyebrow="FAQ" title="Questions trainers ask about FitLens AI." />
+          <TextLink href="/guides">Guides for personal trainers</TextLink>
+        </div>
         <div className="divide-y divide-line rounded-[var(--radius-card)] bg-paper px-6">
           {faqs.map(({ q, a }) => (
             <details key={q} className="group py-4">
@@ -832,7 +836,7 @@ function FinalCta() {
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">
           <PilotForm id="pilot-email" />
-          <StoreBadges />
+          <StoreBadges placement="home-pilot" />
         </div>
       </div>
     </section>

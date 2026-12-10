@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/site-chrome";
 import { Mail, Smartphone, Trash2 } from "lucide-react";
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { SUPPORT_EMAIL, pageOpenGraph } from "@/lib/site";
 
 // Google Play requires a web page where people can ask for their account to be deleted
 export const metadata: Metadata = {
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description:
     "How to delete your FitLens AI account and data, in the app or by email, and what is removed.",
   alternates: { canonical: "/delete-account" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     url: "/delete-account",
     title: "Delete your FitLens AI account | FitLens AI",
     description:
       "How to delete your FitLens AI account and data, in the app or by email, and what is removed.",
-  },
+  }),
 };
 
 const deleted = [

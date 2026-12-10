@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { Phone } from "@/components/phone";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title: `${title} | FitLens AI`, description },
+  openGraph: pageOpenGraph({ url: path, title: `${title} | FitLens AI`, description }),
 };
 
 const screens = [

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Smartphone } from "lucide-react";
-import { PLAY_URL } from "@/lib/site";
+import { playUrl } from "@/lib/site";
 
 // The two store buttons, side by side at the same size.
 // Google Play: Google's official badge, unmodified (its transparent margin
@@ -8,11 +8,12 @@ import { PLAY_URL } from "@/lib/site";
 // only allows its badge for apps that are live there, so until then this is our
 // own "coming soon" button with no Apple artwork. When the App Store listing is
 // live, replace it with Apple's official badge and link.
-export function StoreBadges({ className = "" }: { className?: string }) {
+// `placement` names this button in the Play link, e.g. "home-hero" (see playUrl)
+export function StoreBadges({ placement, className = "" }: { placement: string; className?: string }) {
   return (
     <div className={`mt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 ${className}`}>
       <a
-        href={PLAY_URL}
+        href={playUrl(placement)}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-block rounded-[10px] transition-opacity hover:opacity-85"

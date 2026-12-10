@@ -31,11 +31,9 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
+  // No title or description here: every page would inherit the home page's.
+  // X falls back to each page's og:title, og:description and og:image.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

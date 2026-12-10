@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
 import { FollowBand } from "@/components/social-links";
-import { PLAY_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { SUPPORT_EMAIL, playUrl } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
 
@@ -77,25 +77,6 @@ export function SiteFooter() {
                 />
               </picture>
             </a>
-            <a
-              href="https://launchbuff.com/products/fitlens-ai-c3gm64"
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="Featured on LaunchBuff"
-            >
-              <picture>
-                <source
-                  media="(prefers-color-scheme: dark)"
-                  srcSet="https://launchbuff.com/badge-featured-dark.svg"
-                />
-                <img
-                  src="https://launchbuff.com/badge-featured-light.svg"
-                  alt="Featured on LaunchBuff"
-                  width={128}
-                  height={40}
-                />
-              </picture>
-            </a>
           </div>
         </div>
         <div>
@@ -103,7 +84,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-1">
             <li>
               <a
-                href={PLAY_URL}
+                href={playUrl("footer")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-9 items-center text-sm text-ink-2 transition-colors hover:text-ink"
