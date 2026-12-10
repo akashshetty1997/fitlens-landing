@@ -10,6 +10,14 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "personal-trainer-client-tracker",
+    title: "Free Personal Trainer Client Tracker (Excel and Google Sheets)",
+    description:
+      "A free spreadsheet for personal trainers: clients, calorie and macro targets, weekly check-ins, key lifts and a dashboard of who needs you this week. Works in Excel and Google Sheets, no sign-up.",
+    published: "2026-12-10",
+    readMinutes: 5,
+  },
+  {
     slug: "track-client-nutrition",
     title: "How to Track Your Clients' Nutrition as a Personal Trainer",
     description:
