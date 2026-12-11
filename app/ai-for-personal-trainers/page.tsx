@@ -164,7 +164,11 @@ export default function AiForPersonalTrainersPage() {
         <Link href="/for-trainers">you check the nutrition numbers</Link>, follow
         the <Link href="/workout-plans">workout plans</Link> you assign, and
         chat with you. The more your clients log, the more useful its answers
-        get.
+        get. Coming from Trainerize? Read the{" "}
+        <Link href="/compare/trainerize-alternative">
+          FitLens AI and Trainerize comparison
+        </Link>
+        .
       </p>
 
       <h2>Common questions</h2>
