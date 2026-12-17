@@ -55,6 +55,8 @@ import { HeroVideo } from "@/components/hero-video";
 import { AiDemo } from "@/components/ai-demo";
 import { Phone, type Screen } from "@/components/phone";
 import { FeatureList } from "@/components/feature-list";
+import Image from "next/image";
+import { FIT_PATH, HERO, ICONS, SCREENS, TEASER } from "@/lib/fit";
 
 // Server-rendered home page. The only client code is the navigation's mobile
 // menu and the two pilot signup forms.
@@ -352,6 +354,7 @@ export default function Home() {
       <Nutrition />
       <Demo />
       <Clients />
+      <FitTeaser />
       <HowItWorks />
       <Pilot />
       <Features />
@@ -684,6 +687,33 @@ function Clients() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+// A glimpse of FIT on a dark band, linking to the full /fit page
+function FitTeaser() {
+  return (
+    <section id="fit" className="scroll-mt-16 px-2 pt-2 sm:px-4 sm:pt-4">
+      <div className="hero-dark relative isolate overflow-hidden rounded-[28px] bg-[#09090b] py-20 sm:py-28">
+        <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
+          <div>
+            <Eyebrow>{HERO.eyebrow}</Eyebrow>
+            <h2 className="mt-3 text-[2rem] font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+              {HERO.lines[0]} <span className="block text-white/55">{HERO.lines[1]}</span>
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-ink-2">{HERO.lead}</p>
+            <CheckList items={TEASER.items} />
+            <TextLink href={FIT_PATH}>{TEASER.link}</TextLink>
+          </div>
+          <div className="reveal relative flex items-end justify-center gap-5 pt-8">
+            <Image src={ICONS.flame} alt="" width={480} height={480} className="fit-float absolute -left-3 -top-6 z-10 lg:-left-10 w-[72px] -rotate-10 sm:w-[110px]" />
+            <Image src={ICONS.trophy} alt="" width={480} height={480} className="fit-float fit-float-2 absolute -bottom-6 -right-3 z-10 lg:-right-8 w-[64px] rotate-8 sm:w-[96px]" />
+            <Phone screen={SCREENS.journey} sizes="(min-width: 1024px) 260px, 42vw" className="w-[42vw] max-w-[260px]" />
+            <Phone screen={SCREENS.celebration} sizes="(min-width: 1024px) 260px, 42vw" className="w-[42vw] max-w-[260px] -translate-y-8" />
+          </div>
+        </div>
       </div>
     </section>
   );
