@@ -208,3 +208,5 @@ export const FAQS: { q: string; a: string }[] = [
 ];
 
 export const FINAL = { heading: "Start building the habit." };
+
+export const DEMO_NOTE = "Screens are from a FitLens AI demo account.";

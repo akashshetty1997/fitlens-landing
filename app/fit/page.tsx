@@ -7,6 +7,7 @@ import {
   AVAILABILITY,
   BENEFITS,
   CTA,
+  DEMO_NOTE,
   FAQS,
   FINAL,
   FIT_DESCRIPTION,
@@ -278,7 +279,7 @@ export default function FitPage() {
           <ul className="mx-auto mt-14 grid max-w-[980px] gap-x-12 md:grid-cols-2">
             {PRINCIPLES.items.map(([lead, rest]) => (
               <li key={lead} className="border-t border-[#27272a] py-[22px] text-[clamp(22px,2.6vw,32px)] leading-tight tracking-[-0.03em]">
-                <b className="font-extrabold text-white">{lead}</b> <span className="font-semibold text-white/45">{rest}</span>
+                <b className="font-extrabold text-white">{lead}</b> <span className="font-semibold text-white/50">{rest}</span>
               </li>
             ))}
           </ul>
@@ -323,6 +324,8 @@ export default function FitPage() {
         <Cta placement="fit-final" className="mt-7" />
         <Platforms className="mt-3.5" />
       </section>
+
+      <p className="pb-8 text-center text-sm text-ink-2">{DEMO_NOTE}</p>
 
       <SiteFooter />
     </main>
