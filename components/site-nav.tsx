@@ -12,6 +12,7 @@ export const NAV_LINKS = [
   { href: "/#how", label: "How it works" },
   { href: "/workout-plans", label: "Workouts" },
   { href: "/for-trainers", label: "Nutrition" },
+  { href: "/fit", label: "FIT" },
   { href: "/guides", label: "Guides" },
   { href: "/#faq", label: "FAQ" },
 ];
