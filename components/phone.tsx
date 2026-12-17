@@ -6,12 +6,15 @@ export type Screen = {
   caption?: string;
   /** Same screen in the app's dark mode, shown when the visitor's device is dark */
   darkSrc?: string;
+  /** Pixel size when it isn't the iPhone 1320 x 2868 (e.g. Android 720 x 1600) */
+  width?: number;
+  height?: number;
 };
 
 /**
  * A real app screenshot in a simple phone outline. Screenshots are
- * 1320 x 2868 (iPhone 6.9"), so the frame keeps that ratio and never
- * shifts the layout while the image loads.
+ * 1320 x 2868 (iPhone 6.9") unless the screen gives its own size, so the
+ * frame keeps that ratio and never shifts the layout while the image loads.
  */
 export function Phone({
   screen,
@@ -29,8 +32,8 @@ export function Phone({
 }) {
   const image = {
     alt: screen.alt,
-    width: 1320,
-    height: 2868,
+    width: screen.width ?? 1320,
+    height: screen.height ?? 2868,
     sizes,
     priority,
     loading: eager && !priority ? ("eager" as const) : undefined,

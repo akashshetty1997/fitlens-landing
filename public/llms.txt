@@ -43,6 +43,7 @@ FitLens AI is on Google Play for Android (https://play.google.com/store/apps/det
 - [Trainerize alternative](https://usefitlens.com/compare/trainerize-alternative): FitLens AI and ABC Trainerize compared from official pages (checked 2026-12-10): AI meal photos, the AI assistant, platforms, costs and who each suits
 - [AI assistant](https://usefitlens.com/ai-for-personal-trainers): the FitLens AI assistant for personal trainers: questions about client progress and nutrition, workout and meal plan drafts the coach reviews, PDF plan import, client consent
 - [Workout plans](https://usefitlens.com/workout-plans): workout plan app for personal trainers: building plans, what clients see, session logs, FAQ
+- [FIT](https://usefitlens.com/fit): FIT (Fitness Intelligence & Trends) in FitLens AI: meal-logging streaks with an automatic Streak Freeze, milestones and personal records kept in a Journey, weekly and monthly recaps, what trainers see; future directions are listed separately and are not available yet
 - [Support](https://usefitlens.com/support): contact and help
 - [Privacy Policy](https://usefitlens.com/privacy-policy)
 - [Terms of Service](https://usefitlens.com/terms)

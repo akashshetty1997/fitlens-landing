@@ -20,6 +20,7 @@ const FOOTER_GROUPS = [
       { href: "/workout-plans", label: "Workout plans" },
       { href: "/for-trainers", label: "Nutrition tracking" },
       { href: "/ai-for-personal-trainers", label: "AI assistant" },
+      { href: "/fit", label: "FIT" },
       { href: "/#how", label: "How it works" },
       { href: "/#pilot", label: "Join the pilot" },
     ],

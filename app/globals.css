@@ -331,3 +331,31 @@ html {
   padding: 1rem 1.25rem;
   color: var(--ink);
 }
+
+/* /fit: floating 3D icons in the hero (still under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .fit-float {
+    animation: fit-bob 6s ease-in-out infinite;
+  }
+  .fit-float-2 {
+    animation-delay: -2s;
+  }
+  .fit-float-3 {
+    animation-delay: -4s;
+  }
+}
+@keyframes fit-bob {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* /fit: dashed future-direction cards, visible in both themes */
+.landing .fit-dash {
+  border-color: #d4d4d8;
+}
+@media (prefers-color-scheme: dark) {
+  .landing .fit-dash {
+    border-color: #3f3f46;
+  }
+}
