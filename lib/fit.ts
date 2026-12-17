@@ -210,3 +210,13 @@ export const FAQS: { q: string; a: string }[] = [
 export const FINAL = { heading: "Start building the habit." };
 
 export const DEMO_NOTE = "Screens are from a FitLens AI demo account.";
+
+// Homepage teaser: a glimpse of FIT that links to /fit. Titles get their full stop from CheckList.
+export const TEASER = {
+  items: [
+    ["Small efforts count", "One logged meal is enough to keep the streak going."],
+    ["A missed day doesn't erase your progress", "Streak Freeze covers one missed day automatically, then resets after a week."],
+    ["Congrats in one tap", "New milestones show up with a Congrats button."],
+  ],
+  link: "See how FIT works",
+};
