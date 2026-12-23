@@ -51,57 +51,33 @@ import { SiteFooter } from "@/components/site-chrome";
 import { StructuredData } from "@/components/structured-data";
 import { PilotForm } from "@/components/pilot-form";
 import { StoreBadges } from "@/components/store-badges";
-import { HeroVideo } from "@/components/hero-video";
+import { HeroScene, VideoScene } from "@/components/home-scenes";
+import { TearScene } from "@/components/tear-scene";
 import { AiDemo } from "@/components/ai-demo";
 import { Phone, type Screen } from "@/components/phone";
 import { FeatureList } from "@/components/feature-list";
 import Image from "next/image";
 import { FIT_PATH, HERO, ICONS, SCREENS, TEASER } from "@/lib/fit";
 
-// Server-rendered home page. The only client code is the navigation's mobile
-// menu and the two pilot signup forms.
+// Server-rendered home page. The client code is the navigation's mobile
+// menu, the two pilot signup forms and the video clips; scenes are CSS only.
+
+// Every phone on this page is an iPhone 17 screenshot in dark mode (1206 x 2622)
+const ios = (file: string, alt: string): Screen => ({ src: `/screens/ios/${file}.webp`, alt, width: 1206, height: 2622 });
 
 const screens = {
-  dashboard: {
-    src: "/screens/hd/trainer-dashboard.webp",
-    alt: "FitLens AI trainer dashboard showing active clients, clients at risk and a list of who needs attention today",
-  },
-  clientDetail: {
-    src: "/screens/client-detail.webp",
-    alt: "Client overview with weight, goal and today's nutrition",
-  },
-  mealReview: {
-    src: "/screens/hd/meal-review.webp",
-    alt: "Trainer reviewing a client's logged meal with its photo, calories and macros",
-  },
-  builder: {
-    src: "/screens/hd/workout-builder.webp",
-    alt: "Workout plan builder with sets, reps, weight and a demo video on each exercise",
-  },
-  player: {
-    src: "/screens/hd/workout-player.webp",
-    alt: "Client workout player showing the exercise, weight, reps and a tick for every set",
-  },
-  mealResult: {
-    src: "/screens/hd/meal-result.webp",
-    alt: "AI meal breakdown with calories, macros and ingredients",
-  },
-  mealPlans: {
-    src: "/screens/hd/meal-plans.webp",
-    alt: "Meal plan library with plans shared with clients",
-  },
-  clientHome: {
-    src: "/screens/hd/client-home.webp",
-    alt: "Client home with calorie ring, protein and water for the day",
-  },
-  today: {
-    src: "/screens/hd/workout-today.webp",
-    alt: "Client home with today's workout, tasks from the coach and logged meals",
-  },
-  describe: {
-    src: "/screens/hd/describe-meal.webp",
-    alt: "Client describing a meal in one sentence to log it",
-  },
+  dashboard: ios("dashboard", "FitLens AI trainer Summary: 3 clients need you today, who logged today and adherence this week"),
+  clientDetail: ios("client-detail", "Client page with meals to review, adherence, meals logged and weight change this week"),
+  mealReview: ios("meal-review", "Trainer reviewing a client's logged meal with its photo, calories and macros"),
+  builder: ios("workout-builder", "Workout plan editor with sets, reps, weight and rest for each exercise"),
+  player: ios("workout-player", "Client workout player showing the exercise, weight, reps and a tick for every set"),
+  mealResult: ios("meal-result", "Meal logged from a photo with calories, protein, carbs and fat"),
+  mealPlans: ios("meal-plans", "Meal plan library with plans shared with clients"),
+  clientHome: ios("client-home", "Client home with calorie, protein and water rings for the day"),
+  today: ios("workout-today", "Today's workout from the coach, with every exercise, set and rest time"),
+  describe: ios("describe-meal", "Client describing a meal in one sentence to log it"),
+  journey: ios("journey", SCREENS.journey.alt),
+  celebration: ios("celebration", SCREENS.celebration.alt),
 } satisfies Record<string, Screen>;
 
 const scattered = [
@@ -164,6 +140,7 @@ const pilotFacts = [
 const featureGroups = [
   {
     title: "Trainer tools",
+    chips: [{ src: "/screens/chips/assistant.webp", h: 358, alt: "FitLens AI assistant answering how is Maya doing this week" }, { src: "/screens/chips/needs-you.webp", h: 331, alt: "Summary card: 3 clients need you today" }, { src: "/screens/chips/snapshot.webp", h: 226, alt: "Client week: 68% adherence, 78 meals logged, weight down 1.2 lbs" }],
     features: [
       { icon: Sparkles, name: "FitLens AI assistant", body: "Ask how a client's week went, or get a plan draft you edit and assign." },
       { icon: FileText, name: "PDF plan import", body: "Turn a PDF program or meal plan into an editable plan." },
@@ -179,6 +156,7 @@ const featureGroups = [
   },
   {
     title: "Workouts",
+    chips: [{ src: "/screens/chips/sets.webp", h: 438, alt: "Workout player: 95 lb by 8 reps, set 1 ticked, set 2 now" }, { src: "/screens/chips/rest.webp", h: 525, alt: "Rest timer counting down from 1:58" }, { src: "/screens/chips/builder.webp", h: 226, alt: "Plan editor: Barbell Bench Press, 4 sets of 8, 2 min rest" }],
     features: [
       { icon: CalendarDays, name: "Workout plan builder", body: "Weekly days or a rotation, with sets, reps, weight and rest." },
       { icon: Library, name: "650+ exercise library", body: "Search by muscle or equipment, with illustrations." },
@@ -193,6 +171,7 @@ const featureGroups = [
   },
   {
     title: "Nutrition",
+    chips: [{ src: "/screens/chips/meal-result.webp", h: 575, alt: "Meal logged from a photo: 301 kcal with protein, carbs and fat" }, { src: "/screens/chips/rings.webp", h: 326, alt: "Calorie, protein and water rings for the day" }, { src: "/screens/chips/describe.webp", h: 226, alt: "A meal described in one sentence" }],
     features: [
       { icon: Camera, name: "Photo meal logging", body: "Snap a plate; FitLens AI estimates calories and macros." },
       { icon: Type, name: "Describe a meal", body: "Type what you ate in one sentence instead." },
@@ -350,6 +329,7 @@ export default function Home() {
       <Hero />
       <Problem />
       <Dashboard />
+      <VideoScene />
       <Workouts />
       <Nutrition />
       <Demo />
@@ -367,94 +347,67 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="px-2 pt-2 sm:px-4 sm:pt-4">
-      {/* Dark panel over the coaching video; the phones overlap its bottom edge */}
-      <div className="hero-dark relative isolate overflow-hidden rounded-[28px] bg-[#09090b] pb-40 pt-16 sm:pb-52 sm:pt-24">
-        <HeroVideo />
-        <div className={`${container} relative text-center`}>
-          <h1 className="mx-auto max-w-4xl">
-            <span className="block text-base font-semibold text-ink-2 sm:text-lg">
-              Personal trainer app
-            </span>{" "}
-            {/* the space keeps "app" and "More" separate words for search engines */}
-            <span className="mt-3 block text-[2.9rem] font-bold leading-[1.02] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
-              <span className="block">More clients.</span>{" "}
-              <em className="block">Less chasing.</em>
-            </span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-ink-2 sm:text-xl">
-            FitLens AI is the personal trainer app for coaching nutrition and
-            training in one place. Clients log meals with a photo and follow your
-            workouts set by set; you get one dashboard that shows who needs you
-            today. FitLens AI takes care of the managing, so you can coach more
-            clients and take on new ones.
-          </p>
-
-          <div className="mt-9 flex flex-col items-center gap-4">
-            <PilotForm id="hero-email" agentTool />
-            <StoreBadges placement="home-hero" />
-            <Link
-              href="#how"
-              className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-ink-2 transition-colors hover:text-ink"
-            >
-              See how it works <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+    <>
+      <HeroScene
+        dashboard={screens.dashboard}
+        card={
+          <div className={container}>
+            <h1 className="mx-auto max-w-4xl">
+              <span className="block text-[15px] font-bold text-accent-text">Personal trainer app</span>{" "}
+              {/* the space keeps "app" and "More" separate words for search engines */}
+              <span className="mt-3 block text-[3rem] font-extrabold leading-[0.95] sm:text-7xl lg:text-[6.5rem]">
+                <span className="block">More clients.</span> <em className="block not-italic">Less chasing.</em>
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-[17px] font-medium leading-7 text-ink-2">
+              FitLens AI is the personal trainer app for coaching nutrition and
+              training in one place. Clients log meals with a photo and follow your
+              workouts set by set; you get one dashboard that shows who needs you
+              today. FitLens AI takes care of the managing, so you can coach more
+              clients and take on new ones.
+            </p>
+            <div className="mt-7 flex flex-col items-center gap-4">
+              <PilotForm id="hero-email" agentTool />
+              <StoreBadges placement="home-hero" />
+              <Link href="#how" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink">
+                See how it works <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
           </div>
-
-          <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-y-6 sm:grid-cols-4">
-            {heroStats.map(([before, value, after, label]) => (
-              <div key={label} className="px-3 sm:border-l sm:border-line sm:first:border-l-0">
-                <dt className="sr-only">{label}</dt>
-                <dd className="m-0">
-                  <span className="block text-5xl font-extrabold tracking-tighter text-ink tabular-nums sm:text-6xl">
-                    {before && <span className="text-accent-text">{before}</span>}
-                    {value}
-                    {after && <span className="ml-0.5 text-accent-text">{after}</span>}
-                  </span>
-                  <span className="mt-1 block text-sm text-ink-2" aria-hidden>
-                    {label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-sm text-ink-2">
-            Clients always free · iPhone and Android ·{" "}
-            <Link href="#features" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
-              See every feature
-            </Link>
-          </p>
-        </div>
+        }
+      />
+      <div className={`${container} pt-28`}>
+        <dl className="mx-auto grid max-w-4xl grid-cols-2 gap-y-8 text-center sm:grid-cols-4">
+          {heroStats.map(([before, value, after, label]) => (
+            <div key={label} className="px-3 sm:border-l sm:border-line sm:first:border-l-0">
+              <dt className="sr-only">{label}</dt>
+              <dd className="m-0">
+                <span className="font-display block text-5xl font-extrabold text-ink tabular-nums sm:text-6xl">
+                  {before && <span className="text-accent">{before}</span>}
+                  {value}
+                  {after && <span className="ml-0.5 text-accent">{after}</span>}
+                </span>
+                <span className="mt-1 block text-sm text-ink-2" aria-hidden>
+                  {label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 text-center text-sm text-ink-2">
+          Clients always free · iPhone and Android ·{" "}
+          <Link href="#features" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
+            See every feature
+          </Link>
+        </p>
       </div>
-
-      {/* The real trainer dashboard, with the builder and a client's day either side */}
-      <div className={`${container} relative -mt-28 sm:-mt-36`}>
-        <div className="flex items-end justify-center gap-6 lg:gap-10">
-          <Phone
-            screen={screens.builder}
-            sizes="260px"
-            className="hidden w-[240px] translate-y-10 md:block lg:w-[260px]"
-          />
-          <Phone
-            screen={screens.dashboard}
-            eager
-            sizes="(min-width: 1024px) 330px, (min-width: 640px) 300px, 72vw"
-            className="w-[72vw] max-w-[300px] lg:max-w-[330px]"
-          />
-          <Phone
-            screen={screens.clientHome}
-            sizes="260px"
-            className="hidden w-[240px] translate-y-10 md:block lg:w-[260px]"
-          />
-        </div>
-      </div>
-    </section>
+    </>
   );
 }
 
 function Problem() {
   return (
-    <section id="problem" className={`${section} mt-10 bg-card`}>
+    <section id="problem" className={section}>
       <div className={container}>
         <SectionHeading
           eyebrow="The problem"
@@ -462,8 +415,11 @@ function Problem() {
           intro="Most trainers juggle WhatsApp, spreadsheets, PDFs and screenshots to keep track of clients. It works for a few clients, then all the chasing decides how many more you can take on."
         />
 
-        <div className="reveal mt-12 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-[var(--radius-card)] bg-paper p-6 sm:p-8">
+      </div>
+      <TearScene />
+      <div className={container}>
+        <div className="reveal mt-24 grid gap-4 lg:grid-cols-2">
+          <div className="rounded-[var(--radius-card)] bg-card p-6 sm:p-8">
             <p className="text-sm font-semibold text-ink-2">Without FitLens AI</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {scattered.map(({ icon: Icon, label }) => (
@@ -486,7 +442,7 @@ function Problem() {
             </ul>
           </div>
 
-          <div className="rounded-[var(--radius-card)] bg-paper p-6 ring-2 ring-accent/60 sm:p-8">
+          <div className="rounded-[var(--radius-card)] bg-card p-6 ring-2 ring-accent/60 sm:p-8">
             <p className="text-sm font-semibold text-ink">With FitLens AI</p>
             <p className="mt-5 text-2xl font-bold tracking-tight text-ink">
               One app for your clients&apos; meals, workouts and check-ins.
@@ -574,7 +530,7 @@ function Dashboard() {
 
 function Workouts() {
   return (
-    <section id="workouts" className={`${section} bg-card`}>
+    <section id="workouts" className={section}>
       <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
         <div>
           <SectionHeading
@@ -593,12 +549,12 @@ function Workouts() {
         </div>
         <div className="reveal flex items-end justify-center gap-5 pt-8">
           <Phone
-            screen={{ ...screens.builder, darkSrc: "/screens/hd/dark/workout-builder.webp" }}
+            screen={screens.builder}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px]"
           />
           <Phone
-            screen={{ ...screens.player, darkSrc: "/screens/hd/dark/workout-player.webp" }}
+            screen={screens.player}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px] -translate-y-8"
           />
@@ -614,12 +570,12 @@ function Nutrition() {
       <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
         <div className="reveal order-2 flex items-end justify-center gap-5 pt-8 lg:order-1">
           <Phone
-            screen={{ ...screens.mealResult, darkSrc: "/screens/hd/dark/meal-result.webp" }}
+            screen={screens.mealResult}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px] -translate-y-8"
           />
           <Phone
-            screen={{ ...screens.mealPlans, darkSrc: "/screens/hd/dark/meal-plans.webp" }}
+            screen={screens.mealPlans}
             sizes="(min-width: 1024px) 260px, 42vw"
             className="w-[42vw] max-w-[260px]"
           />
@@ -647,7 +603,7 @@ function Nutrition() {
 
 function Clients() {
   return (
-    <section id="clients" className={`${section} bg-card`}>
+    <section id="clients" className={section}>
       <div className={container}>
         <SectionHeading
           center
@@ -681,7 +637,7 @@ function Clients() {
             ["Plans from your coach", "Meals and workouts their trainer shares, ready to follow."],
             ["A squad that keeps them honest", "Share meals, cheer each other on, message their coach."],
           ].map(([title, body]) => (
-            <li key={title} className="rounded-[var(--radius-card)] bg-paper p-5">
+            <li key={title} className="rounded-[var(--radius-card)] bg-card p-5">
               <p className="text-[15px] font-semibold text-ink">{title}</p>
               <p className="mt-1.5 text-sm leading-6 text-ink-2">{body}</p>
             </li>
@@ -696,7 +652,7 @@ function Clients() {
 function FitTeaser() {
   return (
     <section id="fit" className="scroll-mt-16 px-2 pt-2 sm:px-4 sm:pt-4">
-      <div className="hero-dark relative isolate overflow-hidden rounded-[28px] bg-[#09090b] py-20 sm:py-28">
+      <div className="hero-dark relative isolate overflow-hidden rounded-[40px] bg-card py-20 sm:py-28">
         <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
           <div>
             <Eyebrow>{HERO.eyebrow}</Eyebrow>
@@ -710,8 +666,8 @@ function FitTeaser() {
           <div className="reveal relative flex items-end justify-center gap-5 pt-8">
             <Image src={ICONS.flame} alt="" width={480} height={480} className="fit-float absolute -left-3 -top-6 z-10 lg:-left-10 w-[72px] -rotate-10 sm:w-[110px]" />
             <Image src={ICONS.trophy} alt="" width={480} height={480} className="fit-float fit-float-2 absolute -bottom-6 -right-3 z-10 lg:-right-8 w-[64px] rotate-8 sm:w-[96px]" />
-            <Phone screen={SCREENS.journey} sizes="(min-width: 1024px) 260px, 42vw" className="w-[42vw] max-w-[260px]" />
-            <Phone screen={SCREENS.celebration} sizes="(min-width: 1024px) 260px, 42vw" className="w-[42vw] max-w-[260px] -translate-y-8" />
+            <Phone screen={screens.journey} sizes="(min-width: 1024px) 260px, 42vw" className="w-[42vw] max-w-[260px]" />
+            <Phone screen={screens.celebration} sizes="(min-width: 1024px) 260px, 42vw" className="w-[42vw] max-w-[260px] -translate-y-8" />
           </div>
         </div>
       </div>
@@ -745,7 +701,7 @@ function HowItWorks() {
 
 function Pilot() {
   return (
-    <section id="pilot-details" className={`${section} bg-card`}>
+    <section id="pilot-details" className={section}>
       <div className={container}>
         <SectionHeading
           eyebrow="The pilot"
@@ -754,7 +710,7 @@ function Pilot() {
         />
         <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pilotFacts.map(([term, detail]) => (
-            <div key={term} className="reveal rounded-[var(--radius-card)] bg-paper p-6">
+            <div key={term} className="reveal rounded-[var(--radius-card)] bg-card p-6">
               <dt className="text-lg font-bold tracking-tight text-ink">{term}</dt>
               <dd className="m-0 mt-2 text-[15px] leading-6 text-ink-2">{detail}</dd>
             </div>
@@ -794,15 +750,22 @@ function Features() {
         />
         <div className="mt-12 space-y-12">
           {featureGroups.map((group) => (
-            <div key={group.title}>
+            <div key={group.title} className={group.chips ? "fgroup" : undefined}>
               <div className="flex items-baseline gap-2">
                 <h3 className="text-lg font-bold tracking-tight text-ink">{group.title}</h3>
                 <span className="text-lg font-medium text-ink-2">{group.features.length}</span>
               </div>
+              {group.chips && (
+                <div className="fchips">
+                  {group.chips.map((chip) => (
+                    <Image key={chip.src} src={chip.src} alt={chip.alt} width={540} height={chip.h} sizes="260px" />
+                  ))}
+                </div>
+              )}
               <FeatureList label={group.title} count={group.features.length}>
                 {group.features.map(({ icon: Icon, name, body }) => (
                   <li key={name} className="flex gap-3.5 rounded-[var(--radius-card)] bg-card p-4">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-paper text-accent-text">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-white/[0.06] text-accent-text">
                       <Icon className="h-[18px] w-[18px]" aria-hidden />
                     </span>
                     <span>
@@ -823,19 +786,19 @@ function Features() {
 
 function Faq() {
   return (
-    <section id="faq" className={`${section} bg-card`}>
+    <section id="faq" className={section}>
       <div className={`${container} grid gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
         <div>
           <SectionHeading eyebrow="FAQ" title="Questions trainers ask about FitLens AI." />
           <TextLink href="/guides">Guides for personal trainers</TextLink>
         </div>
-        <div className="divide-y divide-line rounded-[var(--radius-card)] bg-paper px-6">
+        <div className="divide-y divide-line rounded-[var(--radius-card)] bg-card px-6">
           {faqs.map(({ q, a }) => (
             <details key={q} className="group py-4">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {q}
                 <span
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card text-lg text-ink-2 transition-transform group-open:rotate-45"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-lg text-ink-2 transition-transform group-open:rotate-45"
                   aria-hidden
                 >
                   +

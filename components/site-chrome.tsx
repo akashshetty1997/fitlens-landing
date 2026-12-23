@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
 import { FollowBand } from "@/components/social-links";
-import { APP_STORE_URL, SUPPORT_EMAIL, playUrl } from "@/lib/site";
+import { APP_STORE_URL, SOLO_PATH, SUPPORT_EMAIL, playUrl } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
 
@@ -17,11 +17,13 @@ const FOOTER_GROUPS = [
   {
     title: "Product",
     links: [
+      { href: "/for-trainers", label: "For trainers" },
+      { href: "/for-clients", label: "For clients" },
+      { href: SOLO_PATH, label: "FitLens AI for you" },
       { href: "/workout-plans", label: "Workout plans" },
-      { href: "/for-trainers", label: "Nutrition tracking" },
       { href: "/ai-for-personal-trainers", label: "AI assistant" },
       { href: "/fit", label: "FIT" },
-      { href: "/#how", label: "How it works" },
+      { href: "/compare/trainerize-alternative", label: "Trainerize alternative" },
       { href: "/#pilot", label: "Join the pilot" },
     ],
   },
@@ -117,6 +119,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-ink-2 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>© {new Date().getFullYear()} FitLens AI</span>
+          <span>Photos and video: Pexels</span>
           <a
             href="https://repdb.co"
             target="_blank"

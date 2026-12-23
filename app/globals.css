@@ -148,41 +148,32 @@ html {
 }
 
 .landing {
-  --paper: #ffffff; /* app background (light) */
-  --card: #f4f4f5; /* app muted: grouped cards on white */
-  --line: #e4e4e7; /* app border */
-  --ink: #09090b; /* app text */
-  /* app text at 66%: reads like the app's secondary grey (#71717a) but stays
-     above 4.5:1 on both white and the #f4f4f5 cards */
-  --ink-2: rgb(9 9 11 / 0.66);
-  --accent: #f97316; /* brand orange: fills, icons */
-  --accent-text: #ea580c; /* app light-mode readable orange (RING_COLORS.light.calories) */
-  --on-accent: #09090b; /* text on orange fills (AA contrast) */
-  --protein: #4cb80a;
-  --carbs: #ca8a04;
-  --fat: #af52de;
+  /* Always dark (2026-12 redesign): black page, zinc cards, brand orange */
+  --paper: #000000;
+  --card: #18181b;
+  --line: #27272a;
+  --ink: #fafafa;
+  --ink-2: #a1a1aa;
+  --accent: #f97316;
+  --accent-text: #fb923c;
+  --on-accent: #09090b;
+  --protein: #a6ff00;
+  --carbs: #ffd60a;
+  --fat: #bf5af2;
   background: var(--paper);
   color: var(--ink);
-  color-scheme: light;
+  color-scheme: dark;
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  .landing {
-    --paper: #09090b;
-    --card: #18181b;
-    --line: #27272a;
-    --ink: #fafafa;
-    --ink-2: #a1a1aa;
-    --accent: #f97316;
-    --accent-text: #f97316;
-    --on-accent: #09090b;
-    --protein: #a6ff00;
-    --carbs: #ffd60a;
-    --fat: #bf5af2;
-    color-scheme: dark;
-  }
+/* Display type: Inter Tight for headings */
+.landing h1,
+.landing h2,
+.landing h3,
+.landing .font-display {
+  font-family: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.035em;
 }
 
 /* Hero over the background video: dark in both themes. The video sits under
@@ -350,12 +341,366 @@ html {
   }
 }
 
-/* /fit: dashed future-direction cards, visible in both themes */
+/* /fit: dashed future-direction cards */
 .landing .fit-dash {
-  border-color: #d4d4d8;
+  border-color: #3f3f46;
 }
-@media (prefers-color-scheme: dark) {
-  .landing .fit-dash {
-    border-color: #3f3f46;
+
+/* ---------- 2026-12 redesign: shared pieces ---------- */
+
+.phone-frame {
+  position: relative;
+  /* Percent radii (width / height) so the corners scale with the phone:
+     a fixed radius clipped the tab bar and status bar on small phones. */
+  border-radius: 15% / 7%;
+  padding: 8px;
+  background: linear-gradient(150deg, #6b6b70, #1d1d1f 30%, #2c2c2e 65%, #0b0b0c);
+  box-shadow: 0 60px 120px -40px rgb(0 0 0 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+.phone-frame > img { border-radius: 13% / 6%; }
+
+/* Glowing orange rings behind phones */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgb(249 115 22 / 0.32);
+  box-shadow: 0 0 60px rgb(249 115 22 / 0.16), inset 0 0 60px rgb(249 115 22 / 0.1);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Floating UI label next to a phone */
+.chip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgb(24 24 27 / 0.94);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  font-size: 14px;
+  line-height: 1.35;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Orange gradient text */
+.text-gradient {
+  background: linear-gradient(100deg, #fdba74, #f97316 45%, #ea580c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bob {
+    animation: bob 5s ease-in-out infinite;
   }
+  .ring.pulse {
+    animation: ring-pulse 6s ease-in-out infinite;
+  }
+  @supports (animation-timeline: view()) {
+    /* Words that light up as they cross the middle of the screen */
+    .lit {
+      animation: lit linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 45%;
+    }
+    .lit img {
+      animation: icon-pop linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 40%;
+    }
+    .parallax-up {
+      animation: par-up linear both;
+      animation-timeline: view();
+    }
+    .parallax-down {
+      animation: par-down linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes bob { 50% { transform: translateY(-12px); } }
+@keyframes ring-pulse { 50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.55; } }
+@keyframes lit { from { opacity: 0.16; } }
+@keyframes icon-pop { from { transform: scale(0.3) rotate(-20deg); opacity: 0; } }
+@keyframes par-up { from { transform: translateY(120px); } to { transform: translateY(-120px); } }
+@keyframes par-down { from { transform: translateY(-60px); } to { transform: translateY(90px); } }
+
+/* ---------- Pinned scroll stories (components/scroll-story.tsx) ----------
+   One markup, two layouts. By default the steps stack like a normal page.
+   On wide desktop screens, with scroll-driven animation and motion allowed,
+   the section pins and the steps crossfade as you scroll. --n = steps, --i = step. */
+.st-stk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 9vw, 110px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 80px) 20px 0;
+}
+.st-step { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 56px); align-items: center; justify-content: center; }
+.st-step.rev { flex-direction: row-reverse; }
+.st-t { flex: 1 1 340px; max-width: 460px; }
+.st-p { position: relative; flex: 0 1 auto; max-width: 100%; }
+.st-rings, .st-bars, .st-c { display: none; }
+.st-c .chip { right: -210px; }
+.st-wide { display: block; width: 460px; max-width: 100%; border-radius: 28px; box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.9), 0 0 0 1px #27272a; }
+@property --count { syntax: "<integer>"; inherits: false; initial-value: 21; }
+.count { counter-reset: count var(--count); }
+.count::before { content: counter(count); }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1180px) and (min-height: 720px) and (max-height: 1300px) {
+  @supports (animation-timeline: view()) {
+    .st { height: calc(var(--n) * 100vh + 20vh); view-timeline-name: --st; }
+    .st .st-stk { position: sticky; top: 0; height: 100vh; max-width: none; padding: 0; display: block; overflow: hidden; }
+    .st-c { display: block; }
+    .st-p { max-width: none; }
+    .st-rings { display: block; position: absolute; left: 66%; top: 50%; width: 0; height: 0; }
+    .st-step { position: absolute; inset: 0; display: block; }
+    .st-t { position: absolute; top: 0; bottom: 0; left: max(32px, calc(50% - 620px)); width: 420px; max-width: none; display: flex; flex-direction: column; justify-content: center; }
+    .st-p { position: absolute; left: 66%; top: 52%; translate: -50% -50%; }
+    .st-step .st-t,
+    .st-step .st-p,
+    .st-bars i {
+      animation: st-mid linear both;
+      animation-timeline: --st;
+      animation-range: contain calc(var(--i) * 100% / var(--n)) contain calc((var(--i) + 1) * 100% / var(--n));
+    }
+    .st-step.first .st-t, .st-step.first .st-p { animation-name: st-first; }
+    .st-step.last .st-t, .st-step.last .st-p { animation-name: st-last; }
+    .st-bars { display: flex; gap: 6px; position: absolute; left: max(32px, calc(50% - 620px)); bottom: 56px; }
+    .st-bars span { width: 28px; height: 3px; border-radius: 2px; background: #27272a; overflow: hidden; }
+    .st-bars i { display: block; height: 100%; background: #f97316; transform-origin: left; animation-name: st-bar; }
+    .st .count { animation: count-up linear both; animation-timeline: --st; animation-range: contain 0% contain calc(70% / var(--n)); }
+  }
+}
+@keyframes st-mid { 0% { opacity: 0; transform: translateY(40px); } 20%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }
+@keyframes st-first { 0%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }
+@keyframes st-last { 0% { opacity: 0; transform: translateY(40px); } 20%, 100% { opacity: 1; transform: none; } }
+@keyframes st-bar { from { scale: 0 1; } }
+@keyframes count-up { from { --count: 1; } to { --count: 21; } }
+
+/* ---------- Home: hero hand-off scene and video scene ---------- */
+.landing .hero-orange {
+  --ink: #0c0a09;
+  --ink-2: rgb(12 10 9 / 0.8);
+  --line: rgb(12 10 9 / 0.25);
+  --paper: rgb(255 255 255 / 0.94);
+  --accent: #0c0a09;
+  --accent-text: #431407;
+  --on-accent: #ffffff;
+  color: var(--ink);
+}
+.hs-card {
+  position: relative;
+  border-radius: 40px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #fdba74 0%, #f97316 40%, #9a3412 85%, #431407 100%);
+  text-align: center;
+  padding: 96px 20px 300px;
+  margin: 12px 12px 0;
+}
+.hs-phone { position: relative; width: min(300px, 72vw); margin: -260px auto 0; z-index: 3; }
+.hs-rings { display: none; position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.hs-cap { max-width: 380px; }
+.hs-capA { display: none; }
+.hs-pieces { display: flex; flex-direction: column; gap: 10px; width: min(360px, 100%); }
+.hs-pieces img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.9); }
+.hs-after { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; padding: 120px 20px 0; }
+
+.vs { background: #fff; color: #0c0a09; }
+.vs-grid { flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.vcard { position: relative; margin: 0; border-radius: 48px; overflow: hidden; aspect-ratio: 5 / 4; background: #e4e4e7; box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.35); }
+.vcard video, .vcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vtxt, .vtabs { display: none; }
+/* round icon tabs; the active one sits in a soft orange circle */
+.vpill { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 9999px; color: #a1a1aa; }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1180px) and (min-height: 720px) and (max-height: 1300px) {
+  @supports (animation-timeline: view()) {
+    .hs { height: 560vh; view-timeline-name: --hs; }
+    .hs-stk { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .hs-card { position: absolute; inset: 12px 16px; margin: 0; padding-top: 120px; animation: hs-card linear both; animation-timeline: --hs; animation-range: contain 0% contain 20%; }
+    /* Phone and pieces scale with the window height and sit below the floating nav */
+    .hs { --pw: min(300px, calc((100vh - 150px) * 0.46)); }
+    .hs-phone { position: absolute; left: 50%; top: calc(50% + 35px); width: var(--pw); margin: calc(var(--pw) * -1.09) 0 0 calc(var(--pw) / -2); animation: hs-phone linear both; animation-timeline: --hs; animation-range: contain 0% contain 20%; }
+    .hs-rings { display: block; z-index: 1; animation: fade-in linear both; animation-timeline: --hs; animation-range: contain 12% contain 26%; }
+    .hs-capA { display: block; position: absolute; left: max(32px, calc(50% - 620px)); top: 50%; margin-top: -90px; animation: cap-a linear both; animation-timeline: --hs; animation-range: contain 18% contain 52%; }
+    .hs-after { position: absolute; inset: 0; padding: 0; display: block; pointer-events: none; }
+    .hs-capB { position: absolute; left: max(32px, calc(50% - 620px)); top: 50%; margin-top: -120px; animation: cap-b linear both; animation-timeline: --hs; animation-range: contain 50% contain 64%; }
+    .hs-pieces { position: absolute; right: max(32px, calc(50% - 620px)); top: calc(50% + 35px); width: min(360px, calc((100vh - 200px) / 2)); transform: translateY(-50%); }
+    .hs-pieces img { animation: piece linear both; animation-timeline: --hs; }
+    .hs-pieces img:nth-child(1) { animation-range: contain 50% contain 62%; }
+    .hs-pieces img:nth-child(2) { animation-range: contain 56% contain 68%; }
+    .hs-pieces img:nth-child(3) { animation-range: contain 61% contain 73%; }
+    .hs-pieces img:nth-child(4) { animation-range: contain 66% contain 78%; }
+    .hs-pieces img:nth-child(5) { animation-range: contain 71% contain 83%; }
+
+    .vs { height: 460vh; view-timeline-name: --vs; overflow: clip; }
+    .vs-stk { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+    .vs-stk > div { padding-top: 0 !important; padding-bottom: 0 !important; }
+    .vs-grid { display: block; position: relative; flex: 0 0 min(640px, 48vw, calc((100vh - 160px) * 1.25)); aspect-ratio: 5 / 4; }
+    .vtabs { display: flex; gap: 8px; margin: 36px 0 28px -12px; }
+    .vs-grid .vcard { position: absolute; inset: 0; aspect-ratio: auto; }
+    .vs-grid figcaption { display: none; }
+    .vcard.c1 { transform: rotate(-3deg); }
+    .vcard.c2 { animation: card-in linear both; animation-timeline: --vs; animation-range: contain 10% contain 26%; transform: rotate(4deg); }
+    .vcard.c3 { animation: card-in linear both; animation-timeline: --vs; animation-range: contain 42% contain 58%; transform: rotate(-2deg); }
+    .vcard.c4 { animation: card-in linear both; animation-timeline: --vs; animation-range: contain 74% contain 90%; transform: rotate(3deg); }
+    .vtxts { position: relative; height: 220px; }
+    .vtxt { display: block; position: absolute; inset: 0; opacity: 0; }
+    .vtxt.t1 { opacity: 1; animation: t-out linear both; animation-timeline: --vs; animation-range: contain 10% contain 17%; }
+    .vtxt.t2 { animation: t-mid linear both; animation-timeline: --vs; animation-range: contain 17% contain 49%; }
+    .vtxt.t3 { animation: t-mid linear both; animation-timeline: --vs; animation-range: contain 49% contain 81%; }
+    .vtxt.t4 { animation: t-in linear both; animation-timeline: --vs; animation-range: contain 81% contain 89%; }
+    .vpill.p1 { animation: p-out linear both; animation-timeline: --vs; animation-range: contain 10% contain 17%; }
+    .vpill.p2 { animation: p-mid linear both; animation-timeline: --vs; animation-range: contain 17% contain 49%; }
+    .vpill.p3 { animation: p-mid linear both; animation-timeline: --vs; animation-range: contain 49% contain 81%; }
+    .vpill.p4 { animation: p-in linear both; animation-timeline: --vs; animation-range: contain 81% contain 89%; }
+  }
+}
+@keyframes hs-card { to { transform: translateY(-70%) scale(0.9); opacity: 0; } }
+@keyframes hs-phone { from { transform: translateY(calc(50vh + 240px)) scale(1.04); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes cap-a { 0% { opacity: 0; transform: translateY(40px); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }
+@keyframes cap-b { from { opacity: 0; transform: translateY(40px); } }
+@keyframes piece { from { transform: translateX(calc(-50vw + 300px)) scale(0.62) rotate(-4deg); opacity: 0; } 30% { opacity: 1; } }
+@keyframes card-in { from { transform: translateY(105vh) rotate(16deg); } }
+@keyframes t-out { to { opacity: 0; transform: translateY(-30px); } }
+@keyframes t-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; } }
+@keyframes t-mid { 0% { opacity: 0; transform: translateY(30px); } 22%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-30px); } }
+@keyframes p-out { from { background: #ffedd5; color: #ea580c; } }
+@keyframes p-in { to { background: #ffedd5; color: #ea580c; } }
+@keyframes p-mid { 25%, 75% { background: #ffedd5; color: #ea580c; } }
+
+/* ---------- Home: feature groups with real-screen chips floating beside them ----------
+   Phones: a swipeable row under the group title. lg and up: a column to the
+   right of the cards, overlapping and gently bobbing. */
+.fchips { display: flex; gap: 12px; margin: 16px -20px 0; padding: 8px 20px 16px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+.fchips img { flex: none; width: 220px; height: auto; border-radius: 20px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 24px 48px -18px rgb(0 0 0 / 0.9); }
+@media (min-width: 1024px) {
+  .fgroup { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 56px; align-items: start; }
+  .fgroup > :not(.fchips) { grid-column: 1; }
+  .fgroup > .fchips { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; padding: 0; overflow: visible; }
+  .fchips img { width: 230px; rotate: -3deg; }
+  .fchips img + img { margin-top: -26px; }
+  .fchips img:nth-child(2) { margin-left: 50px; rotate: 3deg; }
+  .fchips img:nth-child(3) { margin-left: 14px; rotate: -1.5deg; }
+  .fchips img[src*="rest"] { width: 160px; } /* square crop: keep it from dwarfing the others */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fchips img { animation: fchip-float 5s ease-in-out infinite alternate; }
+  .fchips img:nth-child(2) { animation-delay: -1.7s; }
+  .fchips img:nth-child(3) { animation-delay: -3.4s; }
+}
+@keyframes fchip-float { from { translate: 0 0; } to { translate: 0 -10px; } }
+
+/* ---------- Home: tear scene (components/tear-scene.tsx) ----------
+   By default: the page stack, one phone whose screens swipe, then the
+   before/after list. In scene mode it pins; each page tears down the middle
+   and falls away, and as it does the phone's screen and that line of the
+   list change to what replaces it. Page i tears over contain (6 + 17i)% to
+   (20 + 17i)%; the screen and line swap over its second half. */
+.ts-stk { display: flex; flex-direction: column; align-items: center; gap: 56px; max-width: 1240px; margin: 0 auto; padding: 72px 20px 0; }
+.ts-text { order: 3; max-width: 560px; }
+.ts-old, .ts-new { display: block; }
+.ts-text li .ts-old { font-size: 0.6em; color: var(--ink-2); text-decoration: line-through; text-decoration-color: #f97316; }
+.ts-kick .ts-old { display: none; }
+.ts-stack { position: relative; width: min(440px, 88vw); aspect-ratio: 5 / 4; }
+.ts-page { position: absolute; inset: 0; rotate: var(--r); filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.55)); }
+.ts-page:nth-child(n + 2) { translate: calc(var(--i) * 6px) calc(var(--i) * 10px); }
+.ts-half { position: absolute; inset: 0; }
+.ts-paper { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; background: #fff; }
+.ts-phone { position: relative; width: min(260px, 70vw); }
+.ts-rings { display: none; }
+.ts-screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 13% / 6%; scrollbar-width: none; }
+.ts-screens img { flex: 0 0 100%; scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1180px) and (min-height: 720px) and (max-height: 1300px) {
+  @supports (animation-timeline: view()) {
+    .ts { height: 560vh; view-timeline-name: --ts; }
+    .ts-stk { position: sticky; top: 0; height: 100vh; max-width: none; padding: 0; display: block; overflow: hidden; }
+    .ts-text { position: absolute; left: max(32px, calc(50% - 620px)); top: calc(50% + 35px); width: 440px; max-width: none; transform: translateY(-50%); }
+    .ts-stack, .ts-phone { position: absolute; top: calc(50% + 35px); translate: -50% -50%; }
+    .ts-stack { left: 54%; width: 440px; }
+    .ts-phone { left: 82%; width: min(240px, calc((100vh - 150px) * 0.46)); }
+    .ts-rings { display: block; position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: -1; }
+    .ts-hint { display: none; }
+
+    /* the old and new text share one cell and swap */
+    .ts-text li, .ts-kick { display: grid; }
+    .ts-text li > span, .ts-kick > span { grid-area: 1 / 1; }
+    .ts-text li .ts-old { font-size: 1em; color: var(--ink); text-decoration: none; }
+    .ts-kick .ts-old { display: block; }
+    .ts-old, .ts-new, .ts-note, .ts-phone, .ts-screens img, .ts-half { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --ts; }
+    .ts-old { animation-name: ts-old; }
+    .ts-new { animation-name: ts-new; }
+    .ts-text li:nth-child(1) > span { animation-range: contain 12% contain 18%; }
+    .ts-text li:nth-child(2) > span { animation-range: contain 29% contain 35%; }
+    .ts-text li:nth-child(3) > span { animation-range: contain 46% contain 52%; }
+    .ts-text li:nth-child(4) > span { animation-range: contain 63% contain 69%; }
+    .ts-kick > span { animation-range: contain 70% contain 76%; }
+    .ts-note { animation-name: ts-new; animation-range: contain 80% contain 86%; }
+
+    .ts-l { animation-name: tear-l; }
+    .ts-r { animation-name: tear-r; }
+    .ts-page:nth-child(1) .ts-half { animation-range: contain 6% contain 20%; }
+    .ts-page:nth-child(2) .ts-half { animation-range: contain 23% contain 37%; }
+    .ts-page:nth-child(3) .ts-half { animation-range: contain 40% contain 54%; }
+    .ts-page:nth-child(4) .ts-half { animation-range: contain 57% contain 71%; }
+
+    /* the phone comes in with the first tear, then glides to the middle once the pages are gone */
+    .ts-phone { animation-name: ts-phone; animation-range: contain 10% contain 84%; }
+    .ts-screens { display: block; position: relative; overflow: hidden; }
+    .ts-screens img:not(:first-child) { position: absolute; inset: 0; animation-name: ts-new; }
+    .ts-screens img:nth-child(2) { animation-range: contain 29% contain 35%; }
+    .ts-screens img:nth-child(3) { animation-range: contain 46% contain 52%; }
+    .ts-screens img:nth-child(4) { animation-range: contain 63% contain 69%; }
+  }
+}
+@keyframes tear-l {
+  0% { transform: none; opacity: 1; }
+  25% { transform: translate(-10px, 4px) rotate(-2deg); }
+  80% { opacity: 1; }
+  100% { transform: translate(-30vw, 75vh) rotate(-30deg); opacity: 0; }
+}
+@keyframes tear-r {
+  0% { transform: none; opacity: 1; }
+  25% { transform: translate(10px, 6px) rotate(2deg); }
+  80% { opacity: 1; }
+  100% { transform: translate(24vw, 80vh) rotate(26deg); opacity: 0; }
+}
+@keyframes ts-old { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes ts-new { from { opacity: 0; transform: translateY(14px); } }
+/* range 10%..84%: fade in over the first ~10%, hold, then move left at the end */
+@keyframes ts-phone {
+  0% { opacity: 0; transform: translateY(60px) scale(0.92); }
+  12% { opacity: 1; transform: none; }
+  84% { transform: none; }
+  100% { transform: translateX(-20vw); }
+}
+
+/* Nav store buttons: round App Store and Google Play links with sparks drifting off them */
+.store-orb { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 9999px; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); transition: transform 0.3s, background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+.store-orb--apple, .store-orb--play:is(:hover, :focus-visible) { background: #f4f4f5; color: #000; box-shadow: 0 0 22px 2px rgb(255 255 255 / 0.22); }
+.store-orb:is(:hover, :focus-visible) { transform: scale(1.06); }
+.store-orb:focus-visible { outline: 2px solid var(--color-accent, #F97316); outline-offset: 3px; }
+.orb-sparks { position: absolute; inset: 0; pointer-events: none; }
+.orb-sparks i { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); border-radius: 9999px; background: #fff; box-shadow: 0 0 6px 1px rgb(255 255 255 / 0.8); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .store-orb--apple .orb-sparks i, .store-orb:is(:hover, :focus-visible) .orb-sparks i { animation: orb-spark 3.2s ease-out var(--d) infinite; }
+  .store-orb:is(:hover, :focus-visible) .orb-sparks i { animation-duration: 1.6s; }
+}
+@keyframes orb-spark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1); }
 }

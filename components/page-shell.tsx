@@ -7,7 +7,8 @@ type Crumb = { name: string; path: string };
 
 /**
  * Shell for marketing pages (use cases, comparisons): breadcrumbs,
- * WebPage + BreadcrumbList schema, a closing call to action and the footer.
+ * WebPage + BreadcrumbList schema, an optional scroll story, a closing call
+ * to action and the footer.
  */
 export function PageShell({
   path,
@@ -18,6 +19,7 @@ export function PageShell({
   heading,
   intro,
   updated,
+  story,
   children,
 }: {
   path: string;
@@ -28,6 +30,8 @@ export function PageShell({
   heading: React.ReactNode;
   intro: React.ReactNode;
   updated?: string;
+  /** A full-width ScrollStory between the intro and the page text */
+  story?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const url = `${SITE_URL}${path}`;
@@ -89,7 +93,11 @@ export function PageShell({
         <div className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70">
           {intro}
         </div>
+      </div>
 
+      {story}
+
+      <div className="mx-auto max-w-4xl px-5 pb-16 sm:px-8 lg:pb-24">
         <div className="guide-prose mt-12">{children}</div>
 
         <aside className="mt-16 rounded-[20px] bg-card p-7">

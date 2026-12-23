@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
 import { Phone } from "@/components/phone";
+import { FitStory } from "@/components/page-stories";
 import { SITE_URL, pageOpenGraph, playUrl } from "@/lib/site";
 import {
   AVAILABILITY,
@@ -147,6 +148,8 @@ export default function FitPage() {
       </section>
 
       {/* Why */}
+      <FitStory />
+
       <section className={`${container} pb-10 pt-[110px] text-center md:pt-[150px]`}>
         <p className="text-[15px] font-semibold text-accent-text">{WHY.kicker}</p>
         <h2 className="mx-auto mt-3 max-w-[16ch] text-[clamp(36px,5.2vw,64px)] font-extrabold leading-[1.04] tracking-[-0.045em]">{WHY.heading}</h2>

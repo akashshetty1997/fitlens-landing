@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SOLO_PATH } from "@/lib/site";
 import { GUIDES } from "@/lib/guides";
 
 // lastmod = the date a page's content last changed. Google only trusts lastmod when it is
@@ -13,6 +13,8 @@ const pages: { path: string; updated: string; changeFrequency: "weekly" | "month
   { path: "/for-trainers", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.9 },
   { path: "/ai-for-personal-trainers", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.9 },
   { path: "/compare/trainerize-alternative", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/for-clients", updated: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
+  { path: SOLO_PATH, updated: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
   { path: "/workout-plans", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.9 },
   { path: "/fit", updated: "2026-12-17", changeFrequency: "monthly", priority: 0.8 },
   { path: "/guides", updated: newestGuide, changeFrequency: "weekly", priority: 0.8 },

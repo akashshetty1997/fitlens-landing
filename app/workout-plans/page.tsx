@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
+import { WorkoutsStory } from "@/components/page-stories";
 import { Phone } from "@/components/phone";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 
@@ -72,6 +73,7 @@ export default function WorkoutPlansPage() {
 
   return (
     <PageShell
+      story={<WorkoutsStory />}
       path={path}
       title={title}
       description={description}

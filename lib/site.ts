@@ -12,6 +12,9 @@ export const SITE_TITLE =
 export const SITE_DESCRIPTION =
   "Take on more clients without the chasing: AI meal tracking, workout plans clients follow set by set, and a daily list of who needs you, in one app.";
 
+// The page for people using FitLens AI on their own (no trainer)
+export const SOLO_PATH = "/ai-calorie-counter";
+
 export const SUPPORT_EMAIL = "contact@usefitlens.com";
 
 // The Android app on Google Play (live since Nov 2026)

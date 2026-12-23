@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
+import { AiStory } from "@/components/page-stories";
 import { Phone } from "@/components/phone";
 import { StoreBadges } from "@/components/store-badges";
 import { pageOpenGraph } from "@/lib/site";
@@ -40,6 +41,7 @@ const screens = [
 export default function AiForPersonalTrainersPage() {
   return (
     <PageShell
+      story={<AiStory />}
       path={path}
       title={title}
       description={description}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
+import { TrainersStory } from "@/components/page-stories";
 import { Phone } from "@/components/phone";
 import { StoreBadges } from "@/components/store-badges";
 
@@ -17,32 +18,19 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({ url: path, title: `${title} | FitLens AI`, description }),
 };
 
+// iPhone dark-mode screens (1206 x 2622); the scroll story above shows the meal log and the Summary
+const ios = (file: string, alt: string, caption: string) => ({ src: `/screens/ios/${file}.webp`, alt, caption, width: 1206, height: 2622 });
 const screens = [
-  {
-    src: "/screens/trainer-dashboard.webp",
-    alt: "Trainer dashboard with a prioritised attention queue",
-    caption: "Attention queue",
-  },
-  {
-    src: "/screens/meal-result.webp",
-    alt: "AI breakdown of a client's meal with calories, macros and ingredients",
-    caption: "AI meal breakdown",
-  },
-  {
-    src: "/screens/hd/meal-review.webp",
-    alt: "Trainer's meal review: AI confidence, editable calories and macros, a note for the client and a Verify button",
-    caption: "Check and correct",
-  },
-  {
-    src: "/screens/ai-assistant.webp",
-    alt: "FitLens AI assistant answering how a sample client's calories went this week, with a 7-day chart against her target",
-    caption: "FitLens AI assistant",
-  },
+  ios("client-detail", "Client page with meals to review, adherence, meals logged and weight change this week", "Client snapshot"),
+  ios("meal-review", "Trainer's meal review: the client's meal photo with calories, protein, carbs and fat to check and edit", "Check and correct"),
+  ios("ai-assistant", "FitLens AI assistant answering how a client's week went, with training, nutrition and weight", "FitLens AI assistant"),
+  ios("meal-plans", "Meal plan library with full-day plans shared with clients", "Meal plans"),
 ];
 
 export default function ForTrainersPage() {
   return (
     <PageShell
+      story={<TrainersStory />}
       path={path}
       title={title}
       description={description}
@@ -71,12 +59,11 @@ export default function ForTrainersPage() {
         </>
       }
     >
-      <div className="not-prose grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+      {/* Phones: a swipeable row of full-size phones. sm and up: four in a row. */}
+      <div className="not-prose -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0">
         {screens.map((screen) => (
-          <figure key={screen.src} className="m-0">
-            <div className="aspect-[1320/2868]">
-              <Phone screen={screen} />
-            </div>
+          <figure key={screen.src} className="m-0 w-[62vw] max-w-[250px] shrink-0 snap-center sm:w-auto sm:max-w-none">
+            <Phone screen={screen} sizes="(min-width: 640px) 200px, 62vw" />
             <figcaption className="mt-3 text-center text-sm text-ink-2">
               {screen.caption}
             </figcaption>

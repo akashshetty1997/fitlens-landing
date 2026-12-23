@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
@@ -11,6 +11,14 @@ const inter = Inter({
   subsets: ["latin"],
   display: "optional",
   variable: "--font-inter",
+});
+
+// Headings (see .landing h1-h3 in globals.css)
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "optional",
+  variable: "--font-inter-tight",
 });
 
 export const metadata: Metadata = {
@@ -48,11 +56,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -61,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
       <body className={inter.className}>
         {children}
         <Analytics />
