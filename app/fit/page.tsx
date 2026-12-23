@@ -52,7 +52,7 @@ function Cta({ placement, className = "" }: { placement: string; className?: str
 function Platforms({ className = "" }: { className?: string }) {
   return (
     <p className={`text-sm text-ink-2 ${className}`}>
-      <b className="font-semibold text-ink">Android</b> on Google Play now · <b className="font-semibold text-ink">iPhone</b> coming soon
+      <b className="font-semibold text-ink">Android</b> on Google Play now · <b className="font-semibold text-ink">iPhone</b> in the next update
     </p>
   );
 }

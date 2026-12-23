@@ -61,7 +61,7 @@ export default function AiForPersonalTrainersPage() {
             to edit. Nothing reaches a client until you assign it.
           </p>
           <p className="mt-4">
-            Part of FitLens AI for every trainer in the free pilot. On Android now.
+            Part of FitLens AI for every trainer in the free pilot. On iPhone and Android.
           </p>
           <StoreBadges placement="ai-page" className="mt-5 justify-start!" />
         </>
@@ -210,8 +210,8 @@ export default function AiForPersonalTrainersPage() {
       </p>
       <h3>Is it on iPhone?</h3>
       <p>
-        FitLens AI is on Google Play for Android now. The iPhone app is coming to
-        the App Store.
+        Yes. FitLens AI is on the App Store for iPhone and on Google Play for
+        Android.
       </p>
     </PageShell>
   );

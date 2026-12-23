@@ -55,8 +55,8 @@ export default function Page() {
             fills in the nutrition and workout columns for you:
             clients log meals with a photo and workouts set by set, and a daily
             list shows who needs you, like the Dashboard tab without the typing.
-            Free for up to 10 clients during the trainer pilot. On Android now;
-            the iPhone app is coming soon.
+            Free for up to 10 clients during the trainer pilot. On iPhone and
+            Android.
           </p>
           <StoreBadges placement="tracker-guide" className="mt-5 justify-start!" />
         </aside>

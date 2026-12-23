@@ -73,7 +73,7 @@ const faqs = [
   },
   {
     q: "Is FitLens AI on iPhone?",
-    a: "Not yet. FitLens AI is on Google Play for Android now, and the iPhone app is coming to the App Store. Trainerize is on iPhone, Android and the web today.",
+    a: "Yes. FitLens AI is on the App Store for iPhone and on Google Play for Android. Trainerize is on iPhone, Android and the web.",
   },
   {
     q: "Can FitLens AI take client payments or bookings?",
@@ -132,7 +132,7 @@ export default function TrainerizeAlternativePage() {
             is worth a look.
           </p>
           <p className="mt-4">
-            Free for up to 10 clients during the trainer pilot. On Android now.
+            Free for up to 10 clients during the trainer pilot. On iPhone and Android.
           </p>
           <StoreBadges placement="trainerize-alt" className="mt-5 justify-start!" />
         </>
@@ -411,10 +411,6 @@ export default function TrainerizeAlternativePage() {
           <tr>
             <td>You want payments, booking and classes in the same app</td>
             <td>You handle payments elsewhere and want nutrition in view</td>
-          </tr>
-          <tr>
-            <td>Your clients are on iPhone and need the app now</td>
-            <td>Your clients are on Android, or you can wait for iPhone</td>
           </tr>
           <tr>
             <td>You run a studio or gym, or want your own branded app</td>

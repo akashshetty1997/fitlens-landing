@@ -1,4 +1,5 @@
 import {
+  APP_STORE_URL,
   PLAY_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -50,10 +51,9 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         "@type": "MobileApplication",
         "@id": `${SITE_URL}/#app`,
         name: "FitLens AI",
-        // Add "iOS" when the App Store listing is live
-        operatingSystem: "Android",
-        installUrl: PLAY_URL,
-        sameAs: [PLAY_URL],
+        operatingSystem: "iOS, Android",
+        installUrl: [APP_STORE_URL, PLAY_URL],
+        sameAs: [APP_STORE_URL, PLAY_URL],
         applicationCategory: "HealthApplication",
         description: SITE_DESCRIPTION,
         url: SITE_URL,

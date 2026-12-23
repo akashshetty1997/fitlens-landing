@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
 import { FollowBand } from "@/components/social-links";
-import { SUPPORT_EMAIL, playUrl } from "@/lib/site";
+import { APP_STORE_URL, SUPPORT_EMAIL, playUrl } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
 
@@ -85,9 +85,14 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <span className="inline-flex min-h-9 items-center text-sm text-ink-2">
-                App Store (coming soon)
-              </span>
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center text-sm text-ink-2 transition-colors hover:text-ink"
+              >
+                App Store
+              </a>
             </li>
           </ul>
         </div>

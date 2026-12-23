@@ -65,7 +65,7 @@ export default function ForTrainersPage() {
             list of the clients who need you most.
           </p>
           <p className="mt-4">
-            Free for up to 10 clients during the trainer pilot. On Android now.
+            Free for up to 10 clients during the trainer pilot. On iPhone and Android.
           </p>
           <StoreBadges placement="for-trainers" className="mt-5 justify-start!" />
         </>
@@ -401,8 +401,7 @@ export default function ForTrainersPage() {
       </p>
       <h3>Is FitLens AI on iPhone?</h3>
       <p>
-        Not yet. FitLens AI is on Google Play for Android now, for trainers and clients. The iPhone app is coming to the
-        App Store.
+        Yes. FitLens AI is on the App Store for iPhone and on Google Play for Android, for trainers and clients.
       </p>
       <h3>Is my clients&apos; data private?</h3>
       <p>

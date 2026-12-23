@@ -180,7 +180,7 @@ export const AVAILABILITY = {
   sub: "Free for clients. Trainers in the pilot coach up to 10 clients free.",
   platforms: [
     { name: "Android", status: "On Google Play now" },
-    { name: "iPhone", status: "Coming soon" },
+    { name: "iPhone", status: "In the next update" },
   ],
 };
 
@@ -204,7 +204,7 @@ export const FAQS: { q: string; a: string }[] = [
     q: "Where do milestones and recaps come from?",
     a: "From activity clients record: meals, workouts and, if they connect it, health data like steps. FIT counts what happened. It doesn't guess.",
   },
-  { q: "Is it on iPhone?", a: "FitLens AI is on Google Play now. The iPhone app is coming soon." },
+  { q: "Is it on iPhone?", a: "FitLens AI is on the App Store now. FIT comes to iPhone in the next update." },
 ];
 
 export const FINAL = { heading: "Start building the habit." };

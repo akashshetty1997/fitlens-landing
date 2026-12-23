@@ -155,7 +155,7 @@ const steps = [
 const pilotFacts = [
   ["Free for up to 10 clients", "Pilot trainers keep 10 free clients after launch. Coaching more? Email us and we'll add room."],
   ["Clients always free", "Your clients never pay to use FitLens AI."],
-  ["Android now, iPhone soon", "FitLens AI is on Google Play now. The iPhone app is coming to the App Store soon."],
+  ["iPhone and Android", "FitLens AI is on the App Store and Google Play now."],
   ["Private by default", "No ads. Data is never sold, and clients can delete their account any time."],
 ];
 
@@ -258,11 +258,11 @@ const faqs = [
   },
   {
     q: "What do my clients need?",
-    a: "Just the FitLens AI app, on Android from Google Play now, and on iPhone soon. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
+    a: "Just the FitLens AI app, on iPhone from the App Store or Android from Google Play. They sign up, enter your trainer code, and they're in your roster and your squad straight away.",
   },
   {
     q: "Is there an Android app?",
-    a: "Yes. FitLens AI is on Google Play for Android phones now. The iPhone app is coming to the App Store soon.",
+    a: "Yes. FitLens AI is on Google Play for Android phones, and on the App Store for iPhone.",
   },
   {
     q: "What happens to my clients' data?",
@@ -419,7 +419,7 @@ function Hero() {
             ))}
           </dl>
           <p className="mt-6 text-sm text-ink-2">
-            Clients always free · Android now, iPhone soon ·{" "}
+            Clients always free · iPhone and Android ·{" "}
             <Link href="#features" className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4">
               See every feature
             </Link>
@@ -862,7 +862,7 @@ function FinalCta() {
           We&apos;re onboarding a small group of personal trainers first. Leave
           your email and we&apos;ll set you up, free for up to 10 clients,
           and you keep that after launch.
-          FitLens AI is on Google Play now and coming to iPhone soon. Your clients always use it for free.
+          FitLens AI is on the App Store and Google Play now. Your clients always use it for free.
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">
           <PilotForm id="pilot-email" />

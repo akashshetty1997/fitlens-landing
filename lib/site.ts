@@ -17,6 +17,9 @@ export const SUPPORT_EMAIL = "contact@usefitlens.com";
 // The Android app on Google Play (live since Nov 2026)
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=app.fitlens.mobile";
 
+// The iPhone app on the App Store (live since Dec 2026); /app/ opens the visitor's own storefront
+export const APP_STORE_URL = "https://apps.apple.com/app/fitlens-ai/id6758564411";
+
 // Play link for a button on the site. Play hands `referrer` to the app on install and
 // reports installs by utm_source and utm_campaign, so each button is counted separately.
 // Structured data and llms.txt keep the plain PLAY_URL.
