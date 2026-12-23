@@ -24,6 +24,7 @@ const sections = [
   { id: "health-data", label: "Apple Health and Health Connect" },
   { id: "google-calendar", label: "Google Calendar" },
   { id: "fitlens-ai", label: "FitLens AI assistant" },
+  { id: "meal-plan-ai", label: "FitLens AI for meal plans" },
   { id: "your-choices", label: "Your choices and rights" },
   { id: "retention-and-security", label: "Retention and security" },
   { id: "children", label: "Children's privacy" },
@@ -62,7 +63,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: December 10, 2026</p>
+            <p className="text-ink-2">Last updated: December 22, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -351,6 +352,21 @@ export default function PrivacyPolicyPage() {
                   stay in your account.
                 </li>
                 <li>
+                  <strong className="text-ink">For meal plans:</strong> when a
+                  trainer uses FitLens AI to estimate a meal, write or tidy a
+                  recipe, or make a meal photo, and only after they agree in
+                  the app, we send that meal to Anthropic (recipes) or OpenAI
+                  (estimates and meal photos). Nothing about the trainer&apos;s
+                  clients is sent. See{" "}
+                  <a
+                    className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
+                    href="#meal-plan-ai"
+                  >
+                    FitLens AI for meal plans
+                  </a>
+                  .
+                </li>
+                <li>
                   <strong className="text-ink">For the FitLens AI assistant:</strong>{" "}
                   when a trainer uses it, we send their question and the data
                   needed to answer it, only from clients who have turned it on,
@@ -561,7 +577,7 @@ export default function PrivacyPolicyPage() {
               <ul className="mt-4 list-disc space-y-2 pl-5">
                 <li>
                   <strong className="text-ink">Clients choose.</strong> FitLens AI
-                  AI uses a client&apos;s data only after the client turns it
+                  uses a client&apos;s data only after the client turns it
                   on in the app, and only for their current trainer. It is off
                   until they do, and it ends if they change trainers. Data from
                   clients who haven&apos;t turned it on is never sent, including
@@ -614,8 +630,53 @@ export default function PrivacyPolicyPage() {
               </ul>
               <p className="mt-4">
                 The FitLens AI assistant is separate from meal analysis, which uses OpenAI as
-                described above.
+                described above, and from FitLens AI for meal plans, described below.
               </p>
+            </section>
+
+            <section id="meal-plan-ai" className="scroll-mt-8">
+              <h2 className="mb-3 text-2xl font-semibold text-ink">
+                FitLens AI for meal plans
+              </h2>
+              <p>
+                Trainers can use FitLens AI while building meal plans: to
+                estimate a meal&apos;s calories and nutrients, write a recipe
+                for a meal, tidy up a recipe they paste, and make a photo of
+                the meal. The first time, the app asks the trainer to agree
+                and names the AI providers. Nothing is sent before they agree,
+                and a trainer who doesn&apos;t can still fill in plans
+                themselves.
+              </p>
+              <ul className="mt-4 list-disc space-y-2 pl-5">
+                <li>
+                  <strong className="text-ink">What is sent.</strong> Only the
+                  meal itself: its name, ingredients, amounts and nutrition,
+                  and any recipe text the trainer pastes. We never send a
+                  client&apos;s name, allergies or diet, or the plan&apos;s
+                  name and description, which can name a client. Allergy
+                  checks run on our own servers.
+                </li>
+                <li>
+                  <strong className="text-ink">Who receives it.</strong>{" "}
+                  Anthropic, the company that makes Claude, writes recipes and
+                  tidies pasted recipes. OpenAI, the company that makes
+                  ChatGPT, estimates meals and makes meal photos. Both process
+                  these requests for us as service providers and do not use
+                  them to train their models.
+                </li>
+                <li>
+                  <strong className="text-ink">What we keep.</strong> The
+                  estimates, recipes and photos become part of the trainer&apos;s
+                  meal plan, and clients who are given the plan see them.
+                </li>
+                <li>
+                  <strong className="text-ink">Without a trainer.</strong> If
+                  FitLens AI writes recipes for your own meal plan, the recipe
+                  text goes to Anthropic under the FitLens AI assistant terms
+                  you agreed to, and a meal photo is made by OpenAI only if you
+                  turned on AI meal analysis.
+                </li>
+              </ul>
             </section>
 
             <section id="your-choices" className="scroll-mt-8">
@@ -640,6 +701,17 @@ export default function PrivacyPolicyPage() {
                 <li>
                   Clients can turn the FitLens AI assistant on or off for their
                   trainer in Settings at any time.
+                </li>
+                <li>
+                  Trainers who agreed to FitLens AI for meal plans and want to
+                  withdraw can email us at{" "}
+                  <a
+                    className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
+                    href="mailto:contact@usefitlens.com"
+                  >
+                    contact@usefitlens.com
+                  </a>
+                  , and we will stop sending their meals.
                 </li>
                 <li>
                   You can turn AI meal analysis off, or back on, in your Profile
