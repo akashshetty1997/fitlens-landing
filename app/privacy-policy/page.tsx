@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: December 22, 2026</p>
+            <p className="text-ink-2">Last updated: December 27, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -191,7 +191,8 @@ export default function PrivacyPolicyPage() {
                   send a report, we receive your note, a screenshot of the
                   screen you were on if you keep it attached (it may show any
                   information that was on that screen), the app&apos;s recent
-                  activity log with passwords and sign-in tokens removed, the
+                  activity log (including which screens you opened) with
+                  passwords and sign-in tokens removed, the
                   screen you were on, the app version, and your device model and
                   operating system version. If you are signed out, we also
                   receive the email address you enter so we can reply.
@@ -332,7 +333,8 @@ export default function PrivacyPolicyPage() {
                   members of a squad when you use those features. Your trainer
                   can see the meals and workouts you log and the tasks you
                   share. If you turn on sharing in Health settings, your
-                  trainer can also see your daily steps and sleep. A
+                  trainer can also see your daily steps and how long you slept,
+                  but not when you fell asleep or woke up. A
                   trainer&apos;s demo videos and custom exercises are visible to
                   the clients they share plans with, and clients see the
                   calendar sessions their trainer adds them to (title, notes,
@@ -340,10 +342,25 @@ export default function PrivacyPolicyPage() {
                   shared with that squad.
                 </li>
                 <li>
+                  <strong className="text-ink">Your squad profile:</strong>{" "}
+                  if you are a client in a squad, its other members can open
+                  your profile. They see your name, photo and squad posts and,
+                  unless you make your profile private, your awards, your
+                  streak, which of the last seven days you logged a meal, how
+                  many workouts you finished in those days, and your place on
+                  the squad leaderboard. Profiles are not private until you
+                  change it, which you can do in the app at any time. Your
+                  weight, targets, the meals you don&apos;t post, and your
+                  steps and sleep are never part of it. Your trainer still
+                  sees a private profile.
+                </li>
+                <li>
                   <strong className="text-ink">For meal analysis:</strong> when
                   you use photo or text meal logging, and only after you agree
                   in the app, we send the meal photo or description you add to
-                  OpenAI to estimate calories and nutrients. Nothing else from
+                  OpenAI to estimate calories and nutrients, to make a picture of
+                  a meal you described, and to find where each food is in the
+                  picture. Nothing else from
                   your account is sent with it, and OpenAI does not use it to
                   train its models. You can turn AI meal analysis off at any
                   time in your Profile. We then stop sending your meal photos
@@ -431,17 +448,23 @@ export default function PrivacyPolicyPage() {
                   We use this data only to show you your activity and
                   recovery in FitLens AI and, if you turn on sharing, to show it
                   to your trainer. Your trainer sees nothing from Apple Health
-                  or Health Connect unless you choose to share.
+                  or Health Connect unless you choose to share, and never the
+                  times you fell asleep or woke up.
                 </li>
                 <li>
                   We do not use it for advertising or marketing, we do not
                   sell it, we do not send it to our analytics provider, and we
                   do not use it to train AI models. We do not share it with
-                  anyone else except as required by law.
+                  anyone else, except as required by law and in one case you
+                  control: if you share steps and sleep with your trainer and
+                  also turn on the FitLens AI assistant for them, the
+                  assistant can use your daily steps and how long you slept
+                  to answer your trainer (see FitLens AI assistant below).
                 </li>
                 <li>
                   You can stop syncing, stop sharing with your trainer, or
-                  delete every synced day in the app&apos;s Health settings,
+                  delete every synced day in the app&apos;s Health settings
+                  (deleting also turns sharing off),
                   and you can remove FitLens AI&apos;s access at any time in the
                   Health app on iPhone or in Health Connect on Android. When
                   you stop syncing, days already synced stay until you delete
@@ -556,7 +579,8 @@ export default function PrivacyPolicyPage() {
                 send your messages and the data needed to answer them: your
                 profile, goals and targets, your food preferences (diet,
                 allergies and foods you avoid, if you added them), the meals
-                you log with their nutrition, and your weight. It can suggest a meal plan, a goal
+                you log with their nutrition, the water you log, your weight,
+                and your workouts and records. It can suggest a meal plan, a goal
                 weight, a weigh-in to log or a weigh-in reminder, but nothing
                 is saved until you tap Confirm. Your email address, phone
                 number, password and photos are not sent. You can turn it off
@@ -588,11 +612,14 @@ export default function PrivacyPolicyPage() {
                   trainer&apos;s question and, for clients who have turned it
                   on, the data needed to answer it: their profile and goals,
                   the coaching profile their trainer keeps, the meals they log
-                  with their nutrition, their workouts, weight and progress,
+                  with their nutrition, the water they log, their workouts, weight and progress,
                   and their messages with their trainer, past and future.
                   Steps and sleep are included only if the client shares them
                   with their trainer in Health settings. Email addresses, phone
-                  numbers, passwords and photos are not sent.
+                  numbers, passwords and photos are not sent. If a trainer
+                  attaches a PDF (for example a plan to turn into a draft),
+                  the PDF is sent too, and we delete it once it has been
+                  read.
                 </li>
                 <li>
                   <strong className="text-ink">Turning it off.</strong> A
