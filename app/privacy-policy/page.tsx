@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: December 28, 2026</p>
+            <p className="text-ink-2">Last updated: December 29, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -104,7 +104,8 @@ export default function PrivacyPolicyPage() {
                   age, gender, height, weight, target weight, activity level,
                   nutrition goals, meals, ingredients, portions, calories,
                   macronutrients, hydration, weight history, and progress
-                  information; workout plans you create or are given, and the
+                  information; workout plans you create or are given; a photo
+                  a trainer adds as the cover of a plan; and the
                   workouts you log (exercises, any exercise you swap in, sets,
                   repetitions, weights, rest, and how long each set took); and
                   shared tasks and habits and when they are completed.
@@ -344,8 +345,8 @@ export default function PrivacyPolicyPage() {
                   share. If you turn on sharing in Health settings, your
                   trainer can also see your daily steps and how long you slept,
                   but not when you fell asleep or woke up. A
-                  trainer&apos;s demo videos and custom exercises are visible to
-                  the clients they share plans with, and clients see the
+                  trainer&apos;s demo videos, custom exercises and plan cover
+                  photos are visible to the clients they share plans with, and clients see the
                   calendar sessions their trainer adds them to (title, notes,
                   and time). Content you post to a squad should be treated as
                   shared with that squad.
@@ -685,8 +686,9 @@ export default function PrivacyPolicyPage() {
               <p>
                 Trainers can use FitLens AI while building meal plans: to
                 estimate a meal&apos;s calories and nutrients, write a recipe
-                for a meal, tidy up a recipe they paste, and make a photo of
-                the meal. The first time, the app asks the trainer to agree
+                for a meal, tidy up a recipe they paste, make a photo of
+                the meal, and make a cover picture for a meal plan or a
+                workout plan. The first time, the app asks the trainer to agree
                 and names the AI providers. Nothing is sent before they agree,
                 and a trainer who doesn&apos;t can still fill in plans
                 themselves.
@@ -695,7 +697,9 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong className="text-ink">What is sent.</strong> Only the
                   meal itself: its name, ingredients, amounts and nutrition,
-                  and any recipe text the trainer pastes. We never send a
+                  and any recipe text the trainer pastes. For a cover, up to
+                  three meals of the plan, or the kinds of equipment a workout
+                  plan uses. We never send a
                   client&apos;s name, allergies or diet, or the plan&apos;s
                   name and description, which can name a client. Allergy
                   checks run on our own servers.
@@ -704,7 +708,8 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">Who receives it.</strong>{" "}
                   Anthropic, the company that makes Claude, writes recipes and
                   tidies pasted recipes. OpenAI, the company that makes
-                  ChatGPT, estimates meals and makes meal photos. Both process
+                  ChatGPT, estimates meals and makes meal photos and plan
+                  covers. Both process
                   these requests for us as service providers and do not use
                   them to train their models.
                 </li>
@@ -712,8 +717,9 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">What we keep.</strong> The
                   estimates, recipes and photos become part of the trainer&apos;s
                   meal plan, and clients who are given the plan see them.
-                  A photo made for a meal that is never saved is deleted after
-                  30 days.
+                  A picture made for a meal or a cover that is never saved is
+                  deleted after 30 days. A cover that is replaced or removed is
+                  deleted once no plan uses it.
                 </li>
                 <li>
                   <strong className="text-ink">Without a trainer.</strong> If
