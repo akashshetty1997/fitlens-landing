@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: December 27, 2026</p>
+            <p className="text-ink-2">Last updated: December 28, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -178,11 +178,20 @@ export default function PrivacyPolicyPage() {
                   names, instructions, and photos.
                 </li>
                 <li>
+                  <strong className="text-ink">Your plan:</strong> if you make
+                  a pass, the short plan on it: what would feel good, what
+                  you&apos;d do, the time of day, what gets in the way, and
+                  what you&apos;d do on a day like that. Only you see it unless
+                  you choose to let your trainer see it. You can change or
+                  remove it in Profile.
+                </li>
+                <li>
                   <strong className="text-ink">
                     Camera, microphone, and photos:
                   </strong>{" "}
                   used only when you take or choose a photo, scan a barcode, or
-                  record or choose an exercise demo video. FitLens AI does not
+                  record or choose a video for your squad or an exercise demo.
+                  FitLens AI does not
                   access them in the background.
                 </li>
                 <li>
@@ -340,6 +349,14 @@ export default function PrivacyPolicyPage() {
                   calendar sessions their trainer adds them to (title, notes,
                   and time). Content you post to a squad should be treated as
                   shared with that squad.
+                </li>
+                <li>
+                  <strong className="text-ink">Your trainer profile:</strong> if
+                  you are a trainer, your clients can open a page with your
+                  name, photo, what you help with, certifications, years of
+                  experience and what you write about yourself. The price you
+                  charge is shown only if you turn that on. You can change your
+                  answers in Edit profile.
                 </li>
                 <li>
                   <strong className="text-ink">Your squad profile:</strong>{" "}
@@ -617,9 +634,9 @@ export default function PrivacyPolicyPage() {
                   Steps and sleep are included only if the client shares them
                   with their trainer in Health settings. Email addresses, phone
                   numbers, passwords and photos are not sent. If a trainer
-                  attaches a PDF (for example a plan to turn into a draft),
-                  the PDF is sent too, and we delete it once it has been
-                  read.
+                  attaches a file (for example a PDF, spreadsheet or text file
+                  of a plan to turn into a draft), what is in it is sent too,
+                  and we delete it once it has been read.
                 </li>
                 <li>
                   <strong className="text-ink">Turning it off.</strong> A
