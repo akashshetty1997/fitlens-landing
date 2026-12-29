@@ -712,6 +712,8 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">What we keep.</strong> The
                   estimates, recipes and photos become part of the trainer&apos;s
                   meal plan, and clients who are given the plan see them.
+                  A photo made for a meal that is never saved is deleted after
+                  30 days.
                 </li>
                 <li>
                   <strong className="text-ink">Without a trainer.</strong> If
