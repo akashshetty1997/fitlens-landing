@@ -387,6 +387,15 @@ export default function PrivacyPolicyPage() {
                   stay in your account.
                 </li>
                 <li>
+                  <strong className="text-ink">For barcodes:</strong> when you
+                  scan a food packet, our server looks its barcode number up in
+                  Open Food Facts, a public list of food products. Only that
+                  number is sent: nothing about you or your account, and not
+                  your phone&apos;s address. No picture from the camera leaves
+                  your phone unless you take a photo of the packet, which is
+                  then handled like any other meal photo.
+                </li>
+                <li>
                   <strong className="text-ink">For meal plans:</strong> when a
                   trainer uses FitLens AI to estimate a meal, write or tidy a
                   recipe, or make a meal photo, and only after they agree in
