@@ -750,7 +750,7 @@ function Pilot() {
         <SectionHeading
           eyebrow="The pilot"
           title="The free trainer pilot. Straightforward terms."
-          intro="We're onboarding a small group of personal trainers first. Here is exactly what that means."
+          intro="Download the app and start today. Here is exactly what you get."
         />
         <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pilotFacts.map(([term, detail]) => (
@@ -859,14 +859,13 @@ function FinalCta() {
           Grow your <em>client list.</em>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-ink-2">
-          We&apos;re onboarding a small group of personal trainers first. Leave
-          your email and we&apos;ll set you up, free for up to 10 clients,
-          and you keep that after launch.
-          FitLens AI is on the App Store and Google Play now. Your clients always use it for free.
+          Download FitLens AI and start today, free for up to 10 clients, and
+          you keep that after launch. Your clients always use it for free. Want
+          help getting started? Leave your email.
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">
-          <PilotForm id="pilot-email" />
           <StoreBadges placement="home-pilot" />
+          <PilotForm id="pilot-email" />
         </div>
       </div>
     </section>

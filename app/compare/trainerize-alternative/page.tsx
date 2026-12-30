@@ -10,7 +10,7 @@ const title = "Trainerize Alternative for Personal Trainers and Coaches";
 const description =
   "FitLens AI and ABC Trainerize compared for personal trainers: AI meal photos, the AI assistant, workouts, platforms and what each costs, from official pages checked December 10, 2026.";
 // Trainerize facts: docs/marketing/research/trainerize-2026-12-10.md (official pages only)
-const updated = "2026-12-10";
+const updated = "2026-12-30";
 const checked = "December 10, 2026";
 
 export const metadata: Metadata = {
@@ -126,8 +126,8 @@ export default function TrainerizeAlternativePage() {
             payments, scheduling and branded apps on iPhone, Android and the
             web. FitLens AI is a smaller, phone-only coaching app built around
             what clients eat and train between sessions. AI meal estimates and
-            an AI assistant are included. If you need payments, booking or
-            iPhone today, Trainerize fits better. If you want to see and correct
+            an AI assistant are included. If you need payments, booking or a
+            web dashboard, Trainerize fits better. If you want to see and correct
             your clients&apos; nutrition without paying for add-ons, FitLens AI
             is worth a look.
           </p>
@@ -172,8 +172,8 @@ export default function TrainerizeAlternativePage() {
           <tr>
             <td><strong>Platforms</strong></td>
             <td>
-              Android (Google Play). iPhone coming. No web dashboard: trainers
-              and clients use the phone app.
+              iPhone (App Store) and Android (Google Play). No web dashboard:
+              trainers and clients use the phone app.
             </td>
             <td>
               iPhone, Android and web, plus an Apple Watch app (
@@ -253,7 +253,7 @@ export default function TrainerizeAlternativePage() {
           </tr>
           <tr>
             <td><strong>Wearables</strong></td>
-            <td>Steps and sleep from Health Connect (Android)</td>
+            <td>Steps and sleep from Apple Health and Health Connect</td>
             <td>
               Apple Health, Health Connect, Apple Watch, Garmin, Fitbit,
               Withings (<Src href={src.integrations}>integrations</Src>)
@@ -347,13 +347,13 @@ export default function TrainerizeAlternativePage() {
           add-on.
         </li>
         <li>
-          <strong>Every platform, today.</strong> iPhone, Android, web and Apple
-          Watch. FitLens AI is Android-only until the iPhone app ships.
+          <strong>More platforms.</strong> iPhone, Android, web and Apple Watch.
+          FitLens AI is on iPhone and Android only.
         </li>
         <li>
-          <strong>Wearables and food apps.</strong> Garmin, Fitbit, Withings,
-          Apple Health and a MyFitnessPal sync, where FitLens AI reads steps and
-          sleep from Health Connect.
+          <strong>Wearables and food apps.</strong> Garmin, Fitbit, Withings
+          and a MyFitnessPal sync, where FitLens AI only reads steps and sleep
+          from Apple Health and Health Connect.
         </li>
         <li>
           <strong>Your own app.</strong> A branded app with your logo, from a
@@ -429,9 +429,12 @@ export default function TrainerizeAlternativePage() {
 
       <h2>Limits of FitLens AI to know about</h2>
       <ul>
-        <li>Android only for now, and no web dashboard.</li>
+        <li>iPhone and Android only, with no web dashboard.</li>
         <li>No payments, booking, classes or branded app.</li>
-        <li>Steps and sleep from Health Connect only; no MyFitnessPal or Garmin.</li>
+        <li>
+          Steps and sleep from Apple Health and Health Connect only; no
+          MyFitnessPal or Garmin.
+        </li>
         <li>
           Calorie and macro figures from a photo are estimates. That&apos;s why
           you can correct them, and why{" "}
@@ -440,7 +443,14 @@ export default function TrainerizeAlternativePage() {
           </Link>
           .
         </li>
-        <li>Pricing after the pilot hasn&apos;t been set.</li>
+        <li>
+          Pricing after the pilot hasn&apos;t been set. See how the pilot
+          compares with{" "}
+          <Link href="/free-app-for-personal-trainers">
+            other free apps for personal trainers
+          </Link>
+          .
+        </li>
       </ul>
 
       <h2>Trying FitLens AI next to Trainerize</h2>

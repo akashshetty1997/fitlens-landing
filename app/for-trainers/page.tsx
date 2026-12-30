@@ -370,7 +370,7 @@ export default function ForTrainersPage() {
       <h2>Get started in three steps</h2>
       <ol>
         <li>
-          <strong>Join the pilot</strong> and set up your trainer profile in the FitLens AI app.
+          <strong>Download FitLens AI</strong> and create a trainer account. That puts you in the free pilot.
         </li>
         <li>
           <strong>Share your trainer code.</strong> Clients download FitLens AI, enter the code, and appear in your roster
@@ -416,7 +416,11 @@ export default function ForTrainersPage() {
         and keep those 10 free clients after launch. Clients always use it for
         free. Pricing for trainers who join after the pilot hasn&apos;t been
         set yet. Coaching more than 10? Email contact@usefitlens.com and
-        we&apos;ll add room for more.
+        we&apos;ll add room for more. See how this{" "}
+        <Link href="/free-app-for-personal-trainers">
+          compares with other free apps for personal trainers
+        </Link>
+        .
       </p>
       <StoreBadges placement="for-trainers-pricing" className="justify-start!" />
     </PageShell>

@@ -21,6 +21,7 @@ const FOOTER_GROUPS = [
       { href: "/for-trainers", label: "Nutrition tracking" },
       { href: "/ai-for-personal-trainers", label: "AI assistant" },
       { href: "/fit", label: "FIT" },
+      { href: "/free-app-for-personal-trainers", label: "Free for trainers" },
       { href: "/#how", label: "How it works" },
       { href: "/#pilot", label: "Join the pilot" },
     ],
