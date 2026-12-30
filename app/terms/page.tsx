@@ -59,7 +59,7 @@ export default function TermsPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Terms of Service
             </h1>
-            <p className="text-ink-2">Last updated: November 21, 2026</p>
+            <p className="text-ink-2">Last updated: December 30, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -157,9 +157,13 @@ export default function TermsPage() {
                 within the Services; you may not copy or redistribute them.
               </p>
               <p className="mt-4">
-                The Services may be available at no charge during the current
-                pilot or waitlist period. If we introduce paid features, we will
-                show applicable prices and terms before you purchase. App Store
+                Clients use the Services at no charge. If you create a trainer
+                account during the trainer pilot, you can coach up to 10 clients
+                at no charge during the pilot, and you keep up to 10 clients at
+                no charge after it ends, for as long as we offer the Services
+                and you keep your account in line with these Terms. If we
+                introduce paid features, we will show applicable prices and
+                terms before you purchase. App Store
                 purchases may also be subject to Apple&apos;s or Google&apos;s
                 terms and billing rules.
               </p>
