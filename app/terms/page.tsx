@@ -157,12 +157,12 @@ export default function TermsPage() {
                 within the Services; you may not copy or redistribute them.
               </p>
               <p className="mt-4">
-                Clients use the Services at no charge. If you create a trainer
-                account during the trainer pilot, you can coach up to 10 clients
-                at no charge during the pilot, and you keep up to 10 clients at
-                no charge after it ends, for as long as we offer the Services
-                and you keep your account in line with these Terms. If we
-                introduce paid features, we will show applicable prices and
+                Clients use the Services at no charge. New trainer
+                accounts can currently coach up to 5 clients at no charge. We
+                may change this number for new trainer accounts at any time. A
+                change does not lower the number of free clients your account
+                already has while we offer the Services and you keep your account
+                in line with these Terms. If we introduce paid features, we will show applicable prices and
                 terms before you purchase. App Store
                 purchases may also be subject to Apple&apos;s or Google&apos;s
                 terms and billing rules.

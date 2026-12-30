@@ -177,7 +177,7 @@ export const PRINCIPLES: { heading: string; items: [string, string][] } = {
 
 export const AVAILABILITY = {
   heading: "FIT comes with FitLens AI.",
-  sub: "Free for clients. Trainers in the pilot coach up to 10 clients free.",
+  sub: "Free for clients. Trainers coach up to 5 clients free.",
   platforms: [
     { name: "Android", status: "On Google Play now" },
     { name: "iPhone", status: "In the next update" },

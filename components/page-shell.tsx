@@ -94,15 +94,14 @@ export function PageShell({
 
         <aside className="mt-16 rounded-[20px] bg-card p-7">
           <p className="text-sm font-semibold text-ink">
-            The free trainer pilot
+            Free for up to 5 clients
           </p>
           <p className="mt-3 text-2xl font-bold tracking-tight">
             Coach with proof, not guesswork.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            Download FitLens AI and start today. Pilot trainers get up to 10
-            clients free, and keep that after launch. Clients always use it
-            free.
+            Download FitLens AI and start today. Trainers coach up to 5
+            clients free, and clients always use it free.
           </p>
           <StoreBadges placement="page-end" className="mt-6 justify-start!" />
         </aside>

@@ -5,9 +5,9 @@ import { StoreBadges } from "@/components/store-badges";
 import { SITE_URL, SUPPORT_EMAIL, pageOpenGraph } from "@/lib/site";
 
 const path = "/free-app-for-personal-trainers";
-const title = "Free App for Personal Trainers: Meals and Workouts, 10 Clients";
+const title = "Free App for Personal Trainers: Track Meals and Workouts";
 const description =
-  "Coach up to 10 clients free with FitLens AI: client meal tracking and workout plans in one app. See how it compares with five other free plans for trainers.";
+  "Coach up to 5 clients free with FitLens AI: client meal tracking and workout plans in one app. See how it compares with five other free plans for trainers.";
 const updated = "2026-12-30";
 const checked = "December 30, 2026";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const plans = [
   {
     name: "FitLens AI",
-    clients: "10 during the pilot, kept after launch",
+    clients: "5",
     food: "Included. Photo or typed description, with AI estimates of calories, protein, carbs and fat",
     workouts: "Included. Weekly or rotating plans, logged set by set",
     platforms: "iPhone and Android",
@@ -73,19 +73,19 @@ const plans = [
 const faqs = [
   {
     q: "Is there a free app for personal trainers to track client meals and workouts?",
-    a: "Yes. FitLens AI is free for trainers coaching up to 10 clients during the trainer pilot. Clients log meals with a photo or a typed description and follow your workout plans set by set. It runs on iPhone and Android.",
+    a: "Yes. FitLens AI is free for trainers coaching up to 5 clients. Clients log meals with a photo or a typed description and follow your workout plans set by set. It runs on iPhone and Android.",
   },
   {
-    q: "Will my 10 clients stay free?",
-    a: "Yes, if you join during the pilot. Pilot trainers keep up to 10 free clients after launch. Pricing for trainers who join after the pilot hasn't been set yet.",
+    q: "I joined early with 10 free clients. Do I keep them?",
+    a: "Yes. Early trainers who were given 10 free clients keep them. New trainers currently start with 5.",
   },
   {
     q: "Do my clients pay?",
     a: "No. Clients always use FitLens AI for free.",
   },
   {
-    q: "What if I coach more than 10 clients?",
-    a: `Email ${SUPPORT_EMAIL} and we'll add room for more during the pilot. If you already coach more than 10 and need a published price today, another app on this page may suit you better.`,
+    q: "What if I coach more than 5 clients?",
+    a: `Email ${SUPPORT_EMAIL} and we'll add room for more. If you need a published price above 5 clients today, another app on this page may suit you better.`,
   },
   {
     q: "Is there a waitlist?",
@@ -119,15 +119,14 @@ export default function FreeAppForPersonalTrainersPage() {
       heading={
         <>
           A free app for personal trainers with{" "}
-          <em className="not-italic text-accent-text">up to 10 clients.</em>
+          <em className="not-italic text-accent-text">up to 5 clients.</em>
         </>
       }
       intro={
         <>
           <p>
             <strong>The short answer:</strong> FitLens AI is free for trainers
-            coaching up to 10 clients during the trainer pilot, and pilot
-            trainers keep those 10 free clients after launch. Clients log meals
+            coaching up to 5 clients. Clients log meals
             with a photo or a typed description, follow your workout plans set
             by set, and never pay. It runs on iPhone and Android.
           </p>
@@ -211,11 +210,11 @@ export default function FreeAppForPersonalTrainersPage() {
       <h2>Which one fits you</h2>
       <ul>
         <li>
-          <strong>Up to 10 clients, meals and workouts together:</strong>{" "}
+          <strong>Up to 5 clients, meals and workouts together:</strong>{" "}
           FitLens AI.
         </li>
         <li>
-          <strong>11 to 20 clients, mostly workouts:</strong> QuickCoach gives
+          <strong>6 to 20 clients, mostly workouts:</strong> QuickCoach gives
           you more free clients. Food logging is on its paid plan.
         </li>
         <li>
@@ -230,7 +229,8 @@ export default function FreeAppForPersonalTrainersPage() {
 
       <h2>Limits to know about</h2>
       <ul>
-        <li>The 10 free clients are pilot terms. Later pricing hasn&apos;t been set.</li>
+        <li>Free for up to 5 clients today. This number can change for new
+          trainers, and paid plans haven&apos;t been announced yet.</li>
         <li>No web dashboard, client payments or booking.</li>
         <li>
           Calories and macros from a photo are estimates.{" "}

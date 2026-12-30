@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "Is FitLens AI free?",
-    a: "Trainers who join the pilot coach up to 10 clients free and keep those 10 free clients after launch. Clients always use FitLens AI for free. Pricing for trainers who join after the pilot hasn't been set yet.",
+    a: "Yes, for trainers coaching up to 5 clients. Clients always use FitLens AI for free. Early trainers who were given 10 free clients keep them. Paid plans haven't been announced yet.",
   },
   {
     q: "Does Trainerize have AI meal photo tracking?",
@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     q: "Is FitLens AI cheaper than Trainerize?",
-    a: "For up to 10 clients during the pilot, FitLens AI costs nothing, AI meal photos included. Beyond the pilot terms, FitLens AI pricing isn't public yet, so a fair comparison at 20 or 50 clients isn't possible today.",
+    a: "For up to 5 clients, FitLens AI costs nothing, AI meal photos included. Pricing above 5 clients isn't public yet, so a fair comparison at 20 or 50 clients isn't possible today.",
   },
 ];
 
@@ -132,7 +132,7 @@ export default function TrainerizeAlternativePage() {
             is worth a look.
           </p>
           <p className="mt-4">
-            Free for up to 10 clients during the trainer pilot. On iPhone and Android.
+            Free for up to 5 clients. On iPhone and Android.
           </p>
           <StoreBadges placement="trainerize-alt" className="mt-5 justify-start!" />
         </>
@@ -183,7 +183,7 @@ export default function TrainerizeAlternativePage() {
           </tr>
           <tr>
             <td><strong>Free option</strong></td>
-            <td>Up to 10 clients free during the pilot, kept after launch</td>
+            <td>Up to 5 clients free</td>
             <td>
               1 client free, forever; 30-day trial with unlimited clients (
               <Src href={src.pricing}>pricing</Src>)
@@ -309,12 +309,12 @@ export default function TrainerizeAlternativePage() {
           <tr>
             <td>5</td>
             <td>$70 a month</td>
-            <td>$0 during the pilot</td>
+            <td>$0</td>
           </tr>
           <tr>
             <td>20</td>
             <td>$149 a month</td>
-            <td>Not public yet: the pilot covers 10 clients</td>
+            <td>Not public yet: the free plan covers 5 clients</td>
           </tr>
           <tr>
             <td>50</td>
@@ -327,16 +327,16 @@ export default function TrainerizeAlternativePage() {
         AI meal photo estimates on Trainerize come on top, through FitMetrics:
         $149 a month plus $0.10 per AI action, and analysing a meal photo is one
         action (<Src href={src.fitmetrics}>FitMetrics</Src>). As an example
-        with those published rates, 10 clients who each photograph 3 meals a
-        day make about 900 photos a month: $90 in AI actions plus the $149 base.
+        with those published rates, 5 clients who each photograph 3 meals a
+        day make about 450 photos a month: $45 in AI actions plus the $149 base.
         On FitLens AI, meal photo estimates are part of the app, with no
         per-photo charge.
       </p>
       <p>
-        Trainers who join the FitLens AI pilot get up to 10 clients free and
-        keep those 10 after launch. Clients always use it for free. Pricing for
-        trainers who join after the pilot hasn&apos;t been set yet, so we
-        don&apos;t compare prices above 10 clients.
+        Trainers coach up to 5 clients free on FitLens AI, and clients always
+        use it for free. Early trainers who were given 10 free clients keep them.
+        Paid plans haven&apos;t been announced yet, so we don&apos;t compare
+        prices above 5 clients.
       </p>
 
       <h2>Where Trainerize is stronger</h2>
@@ -394,7 +394,7 @@ export default function TrainerizeAlternativePage() {
           logging or missed their targets, ranked, on your dashboard.
         </li>
         <li>
-          <strong>Free for 10 clients during the pilot</strong>, with AI meal
+          <strong>Free for up to 5 clients</strong>, with AI meal
           estimates and the assistant (up to 20 messages a day) included.
         </li>
       </ul>
@@ -444,7 +444,7 @@ export default function TrainerizeAlternativePage() {
           .
         </li>
         <li>
-          Pricing after the pilot hasn&apos;t been set. See how the pilot
+          Pricing above 5 clients hasn&apos;t been set. See how the free plan
           compares with{" "}
           <Link href="/free-app-for-personal-trainers">
             other free apps for personal trainers

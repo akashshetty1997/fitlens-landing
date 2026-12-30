@@ -113,8 +113,8 @@ export function GuideLayout({
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
             Clients snap a photo of each meal, FitLens AI estimates the calories
-            and macros, and you get a daily list of who needs you. Pilot
-            trainers get up to 10 clients free.
+            and macros, and you get a daily list of who needs you. Trainers
+            coach up to 5 clients free.
           </p>
           <Link
             href="/#pilot"

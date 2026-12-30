@@ -8,7 +8,7 @@ import { StoreBadges } from "@/components/store-badges";
 const path = "/for-trainers";
 const title = "Nutrition Tracking App for Personal Trainers and Coaches";
 const description =
-  "A nutrition tracking app for personal trainers and online coaches. Clients photograph their meals, AI estimates calories and macros, and you check and correct the numbers. Free for up to 10 clients in the pilot.";
+  "A nutrition tracking app for personal trainers and online coaches. Clients photograph their meals, AI estimates calories and macros, and you check and correct the numbers. Free for up to 5 clients.";
 
 export const metadata: Metadata = {
   title,
@@ -65,7 +65,7 @@ export default function ForTrainersPage() {
             list of the clients who need you most.
           </p>
           <p className="mt-4">
-            Free for up to 10 clients during the trainer pilot. On iPhone and Android.
+            Free for up to 5 clients. On iPhone and Android.
           </p>
           <StoreBadges placement="for-trainers" className="mt-5 justify-start!" />
         </>
@@ -255,8 +255,8 @@ export default function ForTrainersPage() {
           <tr>
             <td>FitLens AI</td>
             <td>
-              Included. Free for up to 10 clients during the trainer pilot,
-              and clients always use it free.
+              Included. Free for up to 5 clients, and clients always
+              use it free.
             </td>
           </tr>
           <tr>
@@ -412,10 +412,9 @@ export default function ForTrainersPage() {
 
       <h2>Pricing</h2>
       <p>
-        Trainers who join the pilot get <strong>up to 10 clients free</strong>,
-        and keep those 10 free clients after launch. Clients always use it for
-        free. Pricing for trainers who join after the pilot hasn&apos;t been
-        set yet. Coaching more than 10? Email contact@usefitlens.com and
+        Trainers coach <strong>up to 5 clients free</strong>, and clients always
+        use it for free. Early trainers who were given 10 free clients keep them.
+        Paid plans haven&apos;t been announced yet. Coaching more than 5? Email contact@usefitlens.com and
         we&apos;ll add room for more. See how this{" "}
         <Link href="/free-app-for-personal-trainers">
           compares with other free apps for personal trainers

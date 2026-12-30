@@ -153,7 +153,7 @@ const steps = [
 ];
 
 const pilotFacts = [
-  ["Free for up to 10 clients", "Pilot trainers keep 10 free clients after launch. Coaching more? Email us and we'll add room."],
+  ["Free for up to 5 clients", "Early trainers who were given 10 free clients keep them. Coaching more? Email us and we'll add room."],
   ["Clients always free", "Your clients never pay to use FitLens AI."],
   ["iPhone and Android", "FitLens AI is on the App Store and Google Play now."],
   ["Private by default", "No ads. Data is never sold, and clients can delete their account any time."],
@@ -232,7 +232,7 @@ const heroStats = [
   ["", String(featureCount), "", "features in one app"],
   ["", "650", "+", "exercises for your plans"],
   ["", "5", "s", "for a client to log a meal"],
-  ["$", "0", "", "10 clients, for pilot trainers"],
+  ["$", "0", "", "for up to 5 clients"],
 ];
 
 const faqs = [
@@ -246,7 +246,7 @@ const faqs = [
   },
   {
     q: "How much does FitLens AI cost?",
-    a: "During the pilot, FitLens AI is free for trainers coaching up to 10 clients, and trainers who join the pilot keep 10 free clients after launch. Clients always use the app for free. Coaching more than 10? Email contact@usefitlens.com and we'll add room for more.",
+    a: "FitLens AI is free for trainers coaching up to 5 clients, and clients always use the app for free. Early trainers who were given 10 free clients keep them. Paid plans haven't been announced yet. Coaching more than 5? Email contact@usefitlens.com and we'll add room for more.",
   },
   {
     q: "How accurate is the AI?",
@@ -859,8 +859,8 @@ function FinalCta() {
           Grow your <em>client list.</em>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-ink-2">
-          Download FitLens AI and start today, free for up to 10 clients, and
-          you keep that after launch. Your clients always use it for free. Want
+          Download FitLens AI and start today, free for up to 5 clients. Your
+          clients always use it for free. Want
           help getting started? Leave your email.
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">
