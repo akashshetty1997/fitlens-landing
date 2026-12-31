@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
+import { StoreBadges } from "@/components/store-badges";
 import { SITE_URL } from "@/lib/site";
 
 type Crumb = { name: string; path: string };
@@ -102,22 +102,16 @@ export function PageShell({
 
         <aside className="mt-16 rounded-[20px] bg-card p-7">
           <p className="text-sm font-semibold text-ink">
-            Join the pilot
+            Free for up to 5 clients
           </p>
           <p className="mt-3 text-2xl font-bold tracking-tight">
             Coach with proof, not guesswork.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            Pilot trainers get up to 10 clients free, and keep that after
-            launch. Clients always use it free. Leave your email and we&apos;ll
-            set you up.
+            Download FitLens AI and start today. Trainers coach up to 5
+            clients free, and clients always use it free.
           </p>
-          <Link
-            href="/#pilot"
-            className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-on-accent hover:opacity-90"
-          >
-            Join the pilot <ArrowRight className="h-4 w-4" />
-          </Link>
+          <StoreBadges placement="page-end" className="mt-6 justify-start!" />
         </aside>
 
         {updated && (

@@ -91,7 +91,7 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
         className="inline-flex items-center gap-2 rounded-full bg-green/10 px-5 py-3 text-sm font-medium text-ink"
       >
         <Check className="h-4 w-4 text-green" aria-hidden />
-        You&apos;re on the list. We&apos;ll be in touch soon.
+        Thanks. We&apos;ll email you. You can download the app and start now.
       </p>
     );
   }

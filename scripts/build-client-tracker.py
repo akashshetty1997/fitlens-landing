@@ -99,7 +99,7 @@ lines = [
     ("This file holds personal information about your clients. Keep it in your own private storage, share it with no one else, and don't record medical details here.", BODY),
     ("", BODY),
     ("When the spreadsheet gets too much", H2),
-    ("FitLens AI fills in the nutrition and workout columns for you: clients log meals with a photo and workouts set by set, and its daily list of who needs you does this Dashboard's job. Free for up to 10 clients during the trainer pilot: usefitlens.com", BODY),
+    ("FitLens AI fills in the nutrition and workout columns for you: clients log meals with a photo and workouts set by set, and its daily list of who needs you does this Dashboard's job. Free for up to 5 clients: usefitlens.com", BODY),
 ]
 for i, (text, font) in enumerate(lines, start=2):
     c = ws.cell(row=i, column=2, value=text)

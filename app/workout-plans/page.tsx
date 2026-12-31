@@ -9,7 +9,7 @@ const path = "/workout-plans";
 const title = "Workout Plan App for Personal Trainers";
 const description =
   "Build workout plans from 650+ exercises, share them with clients and see every set they log. FitLens AI puts training and nutrition coaching in one app.";
-const updated = "2026-10-26";
+const updated = "2026-12-30";
 
 export const metadata: Metadata = {
   title,
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: "Do clients have to pay for workouts?",
-    a: "No. Clients always use FitLens AI for free, including workout plans. Trainers in the pilot coach up to 10 clients free too, and keep that after launch.",
+    a: "No. Clients always use FitLens AI for free, including workout plans. Trainers coach up to 5 clients free too.",
   },
 ];
 
@@ -198,9 +198,9 @@ export default function WorkoutPlansPage() {
 
       <h2>Pricing</h2>
       <p>
-        Workout plans are included in FitLens AI at no extra cost. Trainers who
-        join the pilot get <strong>up to 10 clients free</strong>, and keep that
-        after launch. Clients always use it for free.
+        Workout plans are included in FitLens AI at no extra cost. Trainers
+        coach <strong>up to 5 clients free</strong>, and clients always use it for
+        free.
       </p>
       <p className="text-sm text-ink-2">
         Exercise data by{" "}

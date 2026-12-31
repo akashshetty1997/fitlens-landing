@@ -10,7 +10,7 @@ const title = "Trainerize Alternative for Personal Trainers and Coaches";
 const description =
   "FitLens AI and ABC Trainerize compared for personal trainers: AI meal photos, the AI assistant, workouts, platforms and what each costs, from official pages checked December 10, 2026.";
 // Trainerize facts: docs/marketing/research/trainerize-2026-12-10.md (official pages only)
-const updated = "2026-12-10";
+const updated = "2026-12-30";
 const checked = "December 10, 2026";
 
 export const metadata: Metadata = {
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "Is FitLens AI free?",
-    a: "Trainers who join the pilot coach up to 10 clients free and keep those 10 free clients after launch. Clients always use FitLens AI for free. Pricing for trainers who join after the pilot hasn't been set yet.",
+    a: "Yes, for trainers coaching up to 5 clients. Clients always use FitLens AI for free. Early trainers who were given 10 free clients keep them. Paid plans haven't been announced yet.",
   },
   {
     q: "Does Trainerize have AI meal photo tracking?",
@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     q: "Is FitLens AI cheaper than Trainerize?",
-    a: "For up to 10 clients during the pilot, FitLens AI costs nothing, AI meal photos included. Beyond the pilot terms, FitLens AI pricing isn't public yet, so a fair comparison at 20 or 50 clients isn't possible today.",
+    a: "For up to 5 clients, FitLens AI costs nothing, AI meal photos included. Pricing above 5 clients isn't public yet, so a fair comparison at 20 or 50 clients isn't possible today.",
   },
 ];
 
@@ -126,13 +126,13 @@ export default function TrainerizeAlternativePage() {
             payments, scheduling and branded apps on iPhone, Android and the
             web. FitLens AI is a smaller, phone-only coaching app built around
             what clients eat and train between sessions. AI meal estimates and
-            an AI assistant are included. If you need payments, booking or
-            iPhone today, Trainerize fits better. If you want to see and correct
+            an AI assistant are included. If you need payments, booking or a
+            web dashboard, Trainerize fits better. If you want to see and correct
             your clients&apos; nutrition without paying for add-ons, FitLens AI
             is worth a look.
           </p>
           <p className="mt-4">
-            Free for up to 10 clients during the trainer pilot. On iPhone and Android.
+            Free for up to 5 clients. On iPhone and Android.
           </p>
           <StoreBadges placement="trainerize-alt" className="mt-5 justify-start!" />
         </>
@@ -172,8 +172,8 @@ export default function TrainerizeAlternativePage() {
           <tr>
             <td><strong>Platforms</strong></td>
             <td>
-              Android (Google Play). iPhone coming. No web dashboard: trainers
-              and clients use the phone app.
+              iPhone (App Store) and Android (Google Play). No web dashboard:
+              trainers and clients use the phone app.
             </td>
             <td>
               iPhone, Android and web, plus an Apple Watch app (
@@ -183,7 +183,7 @@ export default function TrainerizeAlternativePage() {
           </tr>
           <tr>
             <td><strong>Free option</strong></td>
-            <td>Up to 10 clients free during the pilot, kept after launch</td>
+            <td>Up to 5 clients free</td>
             <td>
               1 client free, forever; 30-day trial with unlimited clients (
               <Src href={src.pricing}>pricing</Src>)
@@ -253,7 +253,7 @@ export default function TrainerizeAlternativePage() {
           </tr>
           <tr>
             <td><strong>Wearables</strong></td>
-            <td>Steps and sleep from Health Connect (Android)</td>
+            <td>Steps and sleep from Apple Health and Health Connect</td>
             <td>
               Apple Health, Health Connect, Apple Watch, Garmin, Fitbit,
               Withings (<Src href={src.integrations}>integrations</Src>)
@@ -309,12 +309,12 @@ export default function TrainerizeAlternativePage() {
           <tr>
             <td>5</td>
             <td>$70 a month</td>
-            <td>$0 during the pilot</td>
+            <td>$0</td>
           </tr>
           <tr>
             <td>20</td>
             <td>$149 a month</td>
-            <td>Not public yet: the pilot covers 10 clients</td>
+            <td>Not public yet: the free plan covers 5 clients</td>
           </tr>
           <tr>
             <td>50</td>
@@ -327,16 +327,16 @@ export default function TrainerizeAlternativePage() {
         AI meal photo estimates on Trainerize come on top, through FitMetrics:
         $149 a month plus $0.10 per AI action, and analysing a meal photo is one
         action (<Src href={src.fitmetrics}>FitMetrics</Src>). As an example
-        with those published rates, 10 clients who each photograph 3 meals a
-        day make about 900 photos a month: $90 in AI actions plus the $149 base.
+        with those published rates, 5 clients who each photograph 3 meals a
+        day make about 450 photos a month: $45 in AI actions plus the $149 base.
         On FitLens AI, meal photo estimates are part of the app, with no
         per-photo charge.
       </p>
       <p>
-        Trainers who join the FitLens AI pilot get up to 10 clients free and
-        keep those 10 after launch. Clients always use it for free. Pricing for
-        trainers who join after the pilot hasn&apos;t been set yet, so we
-        don&apos;t compare prices above 10 clients.
+        Trainers coach up to 5 clients free on FitLens AI, and clients always
+        use it for free. Early trainers who were given 10 free clients keep them.
+        Paid plans haven&apos;t been announced yet, so we don&apos;t compare
+        prices above 5 clients.
       </p>
 
       <h2>Where Trainerize is stronger</h2>
@@ -347,13 +347,13 @@ export default function TrainerizeAlternativePage() {
           add-on.
         </li>
         <li>
-          <strong>Every platform, today.</strong> iPhone, Android, web and Apple
-          Watch. FitLens AI is Android-only until the iPhone app ships.
+          <strong>More platforms.</strong> iPhone, Android, web and Apple Watch.
+          FitLens AI is on iPhone and Android only.
         </li>
         <li>
-          <strong>Wearables and food apps.</strong> Garmin, Fitbit, Withings,
-          Apple Health and a MyFitnessPal sync, where FitLens AI reads steps and
-          sleep from Health Connect.
+          <strong>Wearables and food apps.</strong> Garmin, Fitbit, Withings
+          and a MyFitnessPal sync, where FitLens AI only reads steps and sleep
+          from Apple Health and Health Connect.
         </li>
         <li>
           <strong>Your own app.</strong> A branded app with your logo, from a
@@ -394,7 +394,7 @@ export default function TrainerizeAlternativePage() {
           logging or missed their targets, ranked, on your dashboard.
         </li>
         <li>
-          <strong>Free for 10 clients during the pilot</strong>, with AI meal
+          <strong>Free for up to 5 clients</strong>, with AI meal
           estimates and the assistant (up to 20 messages a day) included.
         </li>
       </ul>
@@ -429,9 +429,12 @@ export default function TrainerizeAlternativePage() {
 
       <h2>Limits of FitLens AI to know about</h2>
       <ul>
-        <li>Android only for now, and no web dashboard.</li>
+        <li>iPhone and Android only, with no web dashboard.</li>
         <li>No payments, booking, classes or branded app.</li>
-        <li>Steps and sleep from Health Connect only; no MyFitnessPal or Garmin.</li>
+        <li>
+          Steps and sleep from Apple Health and Health Connect only; no
+          MyFitnessPal or Garmin.
+        </li>
         <li>
           Calorie and macro figures from a photo are estimates. That&apos;s why
           you can correct them, and why{" "}
@@ -440,7 +443,14 @@ export default function TrainerizeAlternativePage() {
           </Link>
           .
         </li>
-        <li>Pricing after the pilot hasn&apos;t been set.</li>
+        <li>
+          Pricing above 5 clients hasn&apos;t been set. See how the free plan
+          compares with{" "}
+          <Link href="/free-app-for-personal-trainers">
+            other free apps for personal trainers
+          </Link>
+          .
+        </li>
       </ul>
 
       <h2>Trying FitLens AI next to Trainerize</h2>

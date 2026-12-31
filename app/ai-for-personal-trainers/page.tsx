@@ -10,7 +10,7 @@ const path = "/ai-for-personal-trainers";
 const title = "AI Assistant for Personal Trainers";
 const description =
   "Ask the FitLens AI assistant how a client's week went, draft workout and meal plans, and turn PDF plans into editable ones. You review every draft before a client sees it.";
-const updated = "2026-12-10";
+const updated = "2026-12-30";
 
 export const metadata: Metadata = {
   title,
@@ -188,9 +188,8 @@ export default function AiForPersonalTrainersPage() {
       <h3>Does the AI assistant cost extra?</h3>
       <p>
         No. During the pilot it&apos;s part of FitLens AI for every trainer, with
-        up to 20 messages a day. Trainers in the pilot get up to 10 clients free
-        and keep those 10 free clients after launch. Clients always use FitLens
-        AI for free.
+        up to 20 messages a day. Trainers coach up to 5 clients
+        free, and clients always use FitLens AI for free.
       </p>
       <h3>How is it different from ChatGPT?</h3>
       <p>
