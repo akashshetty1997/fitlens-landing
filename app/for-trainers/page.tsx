@@ -55,7 +55,7 @@ export default function ForTrainersPage() {
           <p className="mt-4">
             Free for up to 5 clients. On iPhone and Android.
           </p>
-          <StoreBadges placement="for-trainers" className="mt-5 justify-start!" />
+          <StoreBadges trainers placement="for-trainers" className="mt-5 justify-start!" />
         </>
       }
     >
@@ -408,7 +408,7 @@ export default function ForTrainersPage() {
         </Link>
         .
       </p>
-      <StoreBadges placement="for-trainers-pricing" className="justify-start!" />
+      <StoreBadges trainers placement="for-trainers-pricing" className="justify-start!" />
     </PageShell>
   );
 }

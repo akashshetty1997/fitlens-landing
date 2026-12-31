@@ -130,7 +130,7 @@ export default function FreeAppForPersonalTrainersPage() {
             with a photo or a typed description, follow your workout plans set
             by set, and never pay. It runs on iPhone and Android.
           </p>
-          <StoreBadges placement="free-app" className="mt-5 justify-start!" />
+          <StoreBadges trainers placement="free-app" className="mt-5 justify-start!" />
         </>
       }
     >

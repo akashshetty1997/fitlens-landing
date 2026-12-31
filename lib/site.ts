@@ -7,10 +7,10 @@ export const SITE_URL = (
 export const SITE_NAME = "FitLens AI";
 
 export const SITE_TITLE =
-  "FitLens AI: Personal Trainer App to Coach More Clients";
+  "FitLens AI: All-in-One Fitness App";
 
 export const SITE_DESCRIPTION =
-  "Take on more clients without the chasing: AI meal tracking, workout plans clients follow set by set, and a daily list of who needs you, in one app.";
+  "Fitness, simplified: your meals, workouts, steps, sleep and weight in one app. Use FitLens AI on your own or with your personal trainer. Free on iPhone and Android.";
 
 // The page for people using FitLens AI on their own (no trainer)
 export const SOLO_PATH = "/ai-calorie-counter";
@@ -23,12 +23,23 @@ export const PLAY_URL = "https://play.google.com/store/apps/details?id=app.fitle
 // The iPhone app on the App Store (live since Dec 2026); /app/ opens the visitor's own storefront
 export const APP_STORE_URL = "https://apps.apple.com/app/fitlens-ai/id6758564411";
 
-// Play link for a button on the site. Play hands `referrer` to the app on install and
+// Pages written for personal trainers. Their Google Play buttons open the trainer store page.
+const TRAINER_PATHS = [
+  "/for-trainers",
+  "/free-app-for-personal-trainers",
+  "/ai-for-personal-trainers",
+  "/workout-plans",
+  "/compare/",
+  "/guides",
+];
+export const isTrainerPage = (path: string) => TRAINER_PATHS.some((p) => path.startsWith(p));
+
+// Play link for a button on the site. `trainers` opens "FitLens AI for Trainers" instead of the main store page. Play hands `referrer` to the app on install and
 // reports installs by utm_source and utm_campaign, so each button is counted separately.
 // Structured data and llms.txt keep the plain PLAY_URL.
-export function playUrl(placement: string) {
+export function playUrl(placement: string, trainers = false) {
   const referrer = `utm_source=usefitlens.com&utm_medium=website&utm_campaign=${placement}`;
-  return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+  return `${PLAY_URL}${trainers ? "&listing=trainers" : ""}&referrer=${encodeURIComponent(referrer)}`;
 }
 
 // A page that sets its own openGraph replaces the layout's (Next doesn't merge them),
@@ -47,7 +58,7 @@ export function pageOpenGraph(page: {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "FitLens AI: the personal trainer app to coach more clients",
+        alt: "FitLens AI. Fitness, simplified: meals, workouts, steps and sleep in one app",
       },
     ],
     ...page,

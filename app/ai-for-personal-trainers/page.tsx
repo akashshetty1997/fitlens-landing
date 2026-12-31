@@ -65,7 +65,7 @@ export default function AiForPersonalTrainersPage() {
           <p className="mt-4">
             Part of FitLens AI for every trainer in the free pilot. On iPhone and Android.
           </p>
-          <StoreBadges placement="ai-page" className="mt-5 justify-start!" />
+          <StoreBadges trainers placement="ai-page" className="mt-5 justify-start!" />
         </>
       }
       updated={updated}

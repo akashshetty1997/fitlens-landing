@@ -7,42 +7,41 @@ import { ClipVideo } from "@/components/clip-video";
 // The home page's two pinned scenes. Motion is CSS only (globals.css, "Home:
 // hero hand-off scene and video scene"); elsewhere they read as normal sections.
 
-// Parts of the Summary below the fold of the phone above, so each one adds detail
+// Cards from further down the Summary and the widget, so each one adds detail
 const PIECES = [
-  { src: "/screens/pieces/inbox.webp", w: 720, h: 272, alt: "Inbox: unread messages and tasks waiting" },
-  { src: "/screens/pieces/review.webp", w: 720, h: 238, alt: "12 meals to review and the next session, with Maya Chen" },
-  { src: "/screens/pieces/needs-list.webp", w: 720, h: 522, alt: "Needs you: three clients with protein under target and days since their last log" },
-  { src: "/screens/pieces/trends.webp", w: 720, h: 357, alt: "Trends week on week: 2 clients improving, 5 declining" },
-  { src: "/screens/pieces/recap.webp", w: 720, h: 136, alt: "November recap: what your clients earned" },
+  { src: "/screens/home/piece-insight.webp", w: 720, h: 296, alt: "FitLens AI: something is clicking on your Barbell Bench Press, you've beaten your best 3 times in four weeks" },
+  { src: "/screens/home/piece-steps-sleep.webp", w: 720, h: 348, alt: "9,240 steps today and 7 hours 42 minutes of sleep last night" },
+  { src: "/screens/home/piece-weight.webp", w: 720, h: 484, alt: "Weight trend from 152 to 147 lb since December 1" },
+  { src: "/screens/home/piece-dinner.webp", w: 720, h: 338, alt: "Home screen widget: had dinner? Usually 6:52 PM" },
 ];
 
-/** Hero card that hands off to the trainer Summary, then the Summary flies apart */
-export function HeroScene({ card, dashboard }: { card: ReactNode; dashboard: Screen }) {
+/** Hero that hands off to the Summary, then its cards fly out */
+export function HeroScene({ card, screen }: { card: ReactNode; screen: Screen }) {
   return (
-    <section className="hs" aria-label="FitLens AI personal trainer app">
+    <section className="hs" aria-label="FitLens AI: fitness, simplified">
       <div className="hs-stk">
         <div className="hs-card hero-lit">{card}</div>
         <div className="hs-rings" aria-hidden>
           <Rings sizes={[560, 860, 1160, 1460]} pulse />
         </div>
         <div className="hs-phone">
-          <Phone screen={dashboard} eager sizes="300px" className="w-full" />
+          <Phone screen={screen} eager sizes="300px" className="w-full" />
         </div>
         <div className="hs-cap hs-capA">
-          <p className="text-sm font-bold text-accent-text">One dashboard</p>
-          <p className="font-display mt-3 text-[46px] font-bold leading-[1.02]">Your whole roster. One screen.</p>
+          <p className="text-sm font-bold text-accent-text">One app</p>
+          <p className="font-display mt-3 text-[46px] font-bold leading-[1.02]">Your whole day. One screen.</p>
           <p className="mt-3.5 text-[17px] leading-[1.65] text-ink-2">
-            Every meal and every set your clients log lands here. No more chasing screenshots.
+            Calories, protein and water at a glance. Tap any number to see what made it.
           </p>
         </div>
         <div className="hs-after">
           <div className="hs-cap hs-capB">
-            <p className="text-sm font-bold text-accent-text">Daily attention queue</p>
+            <p className="text-sm font-bold text-accent-text">All together</p>
             <p className="font-display mt-3 text-[46px] font-bold leading-[1.02]">
-              Who needs you today, <span className="text-accent">ranked.</span>
+              Eat. Move. Sleep. <span className="block text-accent">It all adds up.</span>
             </p>
             <p className="mt-3.5 text-[17px] leading-[1.65] text-ink-2">
-              Clients who stop logging or miss targets rise to the top. Spot a slipping client the day it happens.
+              Your steps, sleep and weight sit next to your meals and workouts, and FitLens AI notices what is going well.
             </p>
           </div>
           <div className="hs-pieces">
@@ -58,24 +57,24 @@ export function HeroScene({ card, dashboard }: { card: ReactNode; dashboard: Scr
 }
 
 const CLIPS = [
-  { key: "session", Icon: Users, title: "In your sessions", body: "Their week is on your phone before they walk in. Coach from what they actually did." },
-  { key: "gym", Icon: Dumbbell, title: "Every set, ticked", body: "Your plan, one set at a time, with the weight to beat and a rest timer." },
-  { key: "home", Icon: House, title: "No gym? No problem", body: "Home workouts and meals log the same way, so nothing drops off your radar." },
-  { key: "outdoor", Icon: Trees, title: "Wherever they move", body: "Steps and sleep from their phone's health app, next to meals and workouts." },
+  { key: "gym", Icon: Dumbbell, title: "At the gym", body: "Your plan, one set at a time, with your weights and a rest timer." },
+  { key: "home", Icon: House, title: "At home", body: "No equipment? Pick an at-home plan and follow it day by day." },
+  { key: "outdoor", Icon: Trees, title: "Out and about", body: "Steps come in from Apple Health or Health Connect, with nothing to type." },
+  { key: "session", Icon: Users, title: "With your trainer", body: "They see your meals and workouts, and leave notes that help." },
 ];
 
 /** White section: four video cards stack as you scroll, the text changes with each */
 export function VideoScene() {
   return (
-    <section className="vs" aria-label="Coach clients wherever they train">
+    <section className="vs" aria-label="FitLens AI wherever you train">
       <div className="vs-stk">
         <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-16 px-5 py-28 sm:px-8">
           <div className="flex-[1_1_420px]">
-            <p className="text-sm font-bold text-[#c2410c]">Wherever they train</p>
+            <p className="text-sm font-bold text-[#c2410c]">Wherever you are</p>
             <h2 className="mt-3 text-[2.75rem] font-extrabold leading-[0.98] text-[#0c0a09] sm:text-7xl">
-              Coach them{" "}
+              Fits your{" "}
               <br />
-              everywhere.
+              real day.
             </h2>
             <div className="vtabs" aria-hidden>
               {CLIPS.map(({ key, Icon }, i) => (

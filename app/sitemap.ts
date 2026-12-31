@@ -9,7 +9,7 @@ const guideDates = GUIDES.map((g) => g.updated ?? g.published);
 const newestGuide = guideDates.reduce((a, b) => (a > b ? a : b));
 
 const pages: { path: string; updated: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }[] = [
-  { path: "/", updated: "2026-12-30", changeFrequency: "weekly", priority: 1 },
+  { path: "/", updated: "2026-12-31", changeFrequency: "weekly", priority: 1 },
   { path: "/for-trainers", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
   { path: "/free-app-for-personal-trainers", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
   { path: "/ai-for-personal-trainers", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },

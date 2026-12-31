@@ -1,27 +1,37 @@
 # FitLens AI
 
-> FitLens AI is a coaching app for personal trainers that helps them take on more clients without more admin. Clients photograph or describe each meal (FitLens AI estimates calories, protein, carbs and fat) and follow the trainer's workout plans set by set. Trainers see every client's meals, workouts and a daily list of who needs attention.
+> Fitness, simplified. FitLens AI is an all-in-one fitness app for iPhone and Android. It keeps meals, workouts, steps, sleep and weight in one app, and people use it on their own or with their personal trainer. Personal trainers use the same app to see every client's meals and workouts and who needs them today.
 
-FitLens AI is on the App Store for iPhone (https://apps.apple.com/app/fitlens-ai/id6758564411) and on Google Play for Android (https://play.google.com/store/apps/details?id=app.fitlens.mobile). It is free for trainers coaching up to 5 clients, and clients always use it for free. Early trainers who were given 10 free clients keep them. There is no waitlist: trainers download the app and create an account. It also includes workout plans: trainers build them from 650+ exercises and clients follow them set by set.
+FitLens AI is on the App Store for iPhone (https://apps.apple.com/app/fitlens-ai/id6758564411) and on Google Play for Android (https://play.google.com/store/apps/details?id=app.fitlens.mobile). Personal trainers have their own Google Play page, FitLens AI for Trainers (https://play.google.com/store/apps/details?id=app.fitlens.mobile&listing=trainers); it is the same app. It is free to use on your own or as a trainer's client, and free for trainers coaching up to 5 clients. Early trainers who were given 10 free clients keep them. There is no waitlist: download the app and create an account.
 
-## For trainers
+## For everyone
+- Log a meal from a photo or a short text description; FitLens AI estimates calories, protein, carbs and fat, and you can fix a food or an amount before you log it
+- Daily targets for calories and macros, plus water and weight tracking with trends
+- Steps and sleep from Apple Health on iPhone or Health Connect on Android, read-only and only if you connect them
+- Guided workouts: one set at a time, a rest countdown, set times and exercise swaps
+- Streaks, milestones and weekly and monthly recaps
+
+## On your own, without a trainer
+- Ready-made workout plans to pick and follow, for home, dumbbells or the gym
+- FitLens AI assistant for food and training questions, answered with your own numbers, and one-day meal plans that fit your diet and allergies
+- Add a trainer later with their code
+
+## With a personal trainer
+- Join with the trainer's code and get their targets, workout plans, meal plans and tasks
+- The trainer checks meals and leaves notes; chat and a private squad feed are in the app
+
+## For personal trainers
 - Daily attention queue: clients who stop logging or miss targets, ranked by urgency
 - Client snapshots: adherence, weight trend, targets, notes and meals awaiting review
 - Meal plans: single meals or full days, written once and shared with any number of clients
 - Workout plans: weekly or rotating, from 650+ exercises or the trainer's own, with sets, reps, weight, rest and the trainer's demo videos; every client session is logged set by set
+- FitLens AI assistant: questions about a client who has turned it on, and plan drafts the trainer reviews
 - Shared tasks: habits and to-dos either the trainer or the client can add, linked to a meal or workout day
-- Private squads and direct chat with clients; clients join with a trainer code
-
-## For clients
-- Log a meal from a photo or a short text description
-- AI breakdown of calories, protein, carbs and fat with a confidence score
-- Daily calorie ring, macros, water and weight tracking
-- Meal plans from their trainer, a squad feed and chat with their coach
-- Guided workouts: one set at a time, a rest countdown, set times, and exercise swaps
+- Private squads and direct chat with clients
 
 ## Notes
 - Exercise data by RepDB (https://repdb.co)
-- Nutrition values are AI estimates for coaching, not medical advice
+- Nutrition values are AI estimates, not medical advice
 - Data is never sold or used for advertising; users can delete their account in the app
 
 ## Official accounts
@@ -38,7 +48,9 @@ FitLens AI is on the App Store for iPhone (https://apps.apple.com/app/fitlens-ai
 - [Free personal trainer client tracker](https://usefitlens.com/guides/personal-trainer-client-tracker): free Excel and Google Sheets tracker for clients, targets, check-ins and lifts, no sign-up
 
 ## Pages
-- [Home](https://usefitlens.com/): product overview, demo and FAQ
+- [Home](https://usefitlens.com/): what FitLens AI does for everyone, on your own or with a trainer, demo and FAQ
+- [FitLens AI for you](https://usefitlens.com/ai-calorie-counter): using FitLens AI on your own: meals from a photo, daily targets, the assistant
+- [For clients](https://usefitlens.com/for-clients): what a trainer's client gets and how to join with a code
 - [For trainers](https://usefitlens.com/for-trainers): nutrition tracking and meal plan app for personal trainers and coaches, features and getting started
 - [Free app for personal trainers](https://usefitlens.com/free-app-for-personal-trainers): what trainers get free for up to 5 clients, compared with five other free plans from official pages (checked 2026-12-30)
 - [Trainerize alternative](https://usefitlens.com/compare/trainerize-alternative): FitLens AI and ABC Trainerize compared from official pages (checked 2026-12-10): AI meal photos, the AI assistant, platforms, costs and who each suits

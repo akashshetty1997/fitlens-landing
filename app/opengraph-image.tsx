@@ -2,13 +2,14 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "FitLens AI: the personal trainer app to coach more clients";
+export const alt = "FitLens AI. Fitness, simplified: meals, workouts, steps and sleep in one app";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Social preview shown when the site is shared (WhatsApp, LinkedIn, X, iMessage)
 export default async function OpengraphImage() {
   const mark = await readFile(join(process.cwd(), "public/fitlens-mark.png"));
+  const inter = await readFile(join(process.cwd(), "public/fonts/Inter-ExtraBold.ttf"));
   const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
   const dots = ["#F97316", "#10B981", "#3B82F6"];
 
@@ -23,40 +24,40 @@ export default async function OpengraphImage() {
         padding: "64px 72px",
         background: "#09090b",
         color: "#fafafa",
-        fontFamily: "sans-serif",
+        fontFamily: "Inter",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={markSrc} width={64} height={64} alt="" />
-        <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: 4 }}>
-          FITLENS
+        <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: -0.5 }}>
+          FitLens AI
         </span>
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <span
           style={{
-            fontSize: 92,
+            fontSize: 124,
             fontWeight: 800,
             lineHeight: 0.95,
-            letterSpacing: -3,
+            letterSpacing: -5,
           }}
         >
-          MORE CLIENTS.
+          Fitness,
         </span>
         <span
           style={{
-            fontSize: 92,
+            fontSize: 124,
             fontWeight: 800,
             lineHeight: 0.95,
-            letterSpacing: -3,
+            letterSpacing: -5,
             color: "#F97316",
           }}
         >
-          LESS CHASING.
+          simplified.
         </span>
         <span style={{ marginTop: 28, fontSize: 30, color: "#a1a1aa" }}>
-          Meals, workouts and check-ins for personal trainers
+          Meals, workouts, steps, sleep and weight in one app
         </span>
       </div>
       <div
@@ -75,10 +76,10 @@ export default async function OpengraphImage() {
           />
         ))}
         <span style={{ marginLeft: 8 }}>
-          Meals · workouts · who needs you today
+          On your own or with your trainer
         </span>
       </div>
     </div>,
-    size,
+    { ...size, fonts: [{ name: "Inter", data: inter, weight: 800, style: "normal" }] },
   );
 }

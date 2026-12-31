@@ -58,7 +58,7 @@ export default function Page() {
             Free for up to 5 clients. On iPhone and
             Android.
           </p>
-          <StoreBadges placement="tracker-guide" className="mt-5 justify-start!" />
+          <StoreBadges trainers placement="tracker-guide" className="mt-5 justify-start!" />
         </aside>
       }
     >

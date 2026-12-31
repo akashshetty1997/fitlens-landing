@@ -6,14 +6,14 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/wordmark";
 import { LaunchRibbon } from "@/components/launch-ribbon";
-import { APP_STORE_URL, SOLO_PATH, playUrl } from "@/lib/site";
+import { APP_STORE_URL, SOLO_PATH, isTrainerPage, playUrl } from "@/lib/site";
 
 // One navigation bar for every page. The only client code is the mobile menu.
 
 export const NAV_LINKS = [
-  { href: "/for-trainers", label: "Trainers" },
-  { href: "/for-clients", label: "Clients" },
   { href: SOLO_PATH, label: "For you" },
+  { href: "/for-clients", label: "Clients" },
+  { href: "/for-trainers", label: "Trainers" },
   { href: "/workout-plans", label: "Workouts" },
   { href: "/ai-for-personal-trainers", label: "AI" },
   { href: "/fit", label: "FIT" },
@@ -21,7 +21,7 @@ export const NAV_LINKS = [
 ];
 
 // Pages for people who download the app rather than join the trainer pilot
-const APP_PAGES = ["/for-clients", SOLO_PATH];
+const APP_PAGES = ["/", "/for-clients", SOLO_PATH];
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -68,7 +68,7 @@ export function SiteNav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <StoreOrbs />
+            <StoreOrbs trainers={isTrainerPage(path)} />
             <Link
               href={cta.href}
               className="hidden h-11 items-center rounded-full bg-accent px-5 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 sm:inline-flex"
@@ -140,7 +140,7 @@ function Sparks() {
   );
 }
 
-function StoreOrbs() {
+function StoreOrbs({ trainers }: { trainers: boolean }) {
   return (
     <>
       <a
@@ -156,7 +156,7 @@ function StoreOrbs() {
         </svg>
       </a>
       <a
-        href={playUrl("nav")}
+        href={playUrl("nav", trainers)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get FitLens AI on Google Play"

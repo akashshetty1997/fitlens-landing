@@ -4,8 +4,8 @@ import { APP_STORE_URL, playUrl } from "@/lib/site";
 // The two store badges, side by side at the same height: Apple's and Google's
 // official badges, unmodified, each linking to its listing. Apple asks for the
 // App Store badge first when it sits next to other stores' badges.
-// `placement` names this button in the Play link, e.g. "home-hero" (see playUrl)
-export function StoreBadges({ placement, className = "" }: { placement: string; className?: string }) {
+// `placement` names this button in the Play link, e.g. "home-hero"; `trainers` opens the trainer store page (see playUrl)
+export function StoreBadges({ placement, trainers, className = "" }: { placement: string; trainers?: boolean; className?: string }) {
   return (
     <div className={`mt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 ${className}`}>
       <a
@@ -23,7 +23,7 @@ export function StoreBadges({ placement, className = "" }: { placement: string; 
         />
       </a>
       <a
-        href={playUrl(placement)}
+        href={playUrl(placement, trainers)}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-block rounded-[10px] transition-opacity hover:opacity-85"

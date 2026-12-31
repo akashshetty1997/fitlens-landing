@@ -24,9 +24,9 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         name: SITE_NAME,
         // Other products share the name, so say plainly which FitLens AI this is.
         // "FitLens" was the site's short name until Nov 2026; keep it so old mentions match.
-        alternateName: ["FitLens", "FitLens AI for personal trainers"],
+        alternateName: ["FitLens", "FitLens AI for Trainers"],
         description:
-          "FitLens AI is a coaching app for personal trainers: clients log meals by photo and follow workout plans set by set, and trainers see every client in one dashboard.",
+          "FitLens AI is an all-in-one fitness app: meals, workouts, steps, sleep and weight in one place, on your own or with your personal trainer. Trainers see every client in one dashboard.",
         url: SITE_URL,
         logo: `${SITE_URL}/icon.png`,
         sameAs: SOCIAL_LINKS.map((link) => link.href),
@@ -59,14 +59,20 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
         screenshot: [
-          `${SITE_URL}/screens/trainer-dashboard.webp`,
-          `${SITE_URL}/screens/meal-result.webp`,
-          `${SITE_URL}/screens/client-home.webp`,
-          `${SITE_URL}/screens/workout-builder.webp`,
+          `${SITE_URL}/screens/home/home.webp`,
+          `${SITE_URL}/screens/home/meal.webp`,
+          `${SITE_URL}/screens/home/player.webp`,
+          `${SITE_URL}/screens/home/sleep.webp`,
+          `${SITE_URL}/screens/home/trainer.webp`,
         ],
         featureList: [
           "AI meal analysis from a photo or text",
           "Calories, protein, carbs and fat for every meal",
+          "Ready-made workout plans, followed set by set",
+          "Steps and sleep from Apple Health or Health Connect",
+          "Water and weight tracking with trends",
+          "Streaks, milestones and recaps",
+          "FitLens AI assistant for food and training questions",
           "Trainer dashboard with a daily attention queue",
           "Meal plans shared with clients",
           "Workout plans with 650+ exercises, logged set by set",

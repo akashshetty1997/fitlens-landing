@@ -54,8 +54,8 @@ export function SiteFooter() {
         <div>
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm leading-6 text-ink-2">
-            The personal trainer app for coaching nutrition and training in one
-            place.
+            Fitness, simplified. Meals, workouts, steps, sleep and weight in one
+            app, on your own or with your trainer.
           </p>
           <a
             href={`mailto:${SUPPORT_EMAIL}`}

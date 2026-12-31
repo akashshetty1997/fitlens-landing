@@ -134,7 +134,7 @@ export default function TrainerizeAlternativePage() {
           <p className="mt-4">
             Free for up to 5 clients. On iPhone and Android.
           </p>
-          <StoreBadges placement="trainerize-alt" className="mt-5 justify-start!" />
+          <StoreBadges trainers placement="trainerize-alt" className="mt-5 justify-start!" />
         </>
       }
     >
@@ -462,7 +462,7 @@ export default function TrainerizeAlternativePage() {
         <Link href="/workout-plans">set-by-set workout player</Link> are in the
         same app.
       </p>
-      <StoreBadges placement="trainerize-alt-end" className="justify-start!" />
+      <StoreBadges trainers placement="trainerize-alt-end" className="justify-start!" />
 
       <h2>Common questions</h2>
       {faqs.map(({ q, a }) => (

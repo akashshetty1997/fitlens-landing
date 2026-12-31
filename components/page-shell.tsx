@@ -111,7 +111,7 @@ export function PageShell({
             Download FitLens AI and start today. Trainers coach up to 5
             clients free, and clients always use it free.
           </p>
-          <StoreBadges placement="page-end" className="mt-6 justify-start!" />
+          <StoreBadges trainers placement="page-end" className="mt-6 justify-start!" />
         </aside>
 
         {updated && (
