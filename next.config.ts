@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
         destination: "https://usefitlens.com/:path*",
         permanent: true,
       },
+      // The one share picture every page had before each got its own card
+      { source: "/opengraph-image", destination: "/cards/home.png", permanent: true },
       // One address for the privacy policy, the one the app links to
       {
         source: "/privacy",

@@ -10,7 +10,7 @@ export const SITE_TITLE =
   "FitLens AI: All-in-One Fitness App";
 
 export const SITE_DESCRIPTION =
-  "Fitness, simplified: your meals, workouts, steps, sleep and weight in one app. Use FitLens AI on your own or with your personal trainer. Free on iPhone and Android.";
+  "Fitness, simplified: meals, workouts, steps, sleep and weight in one app. Use FitLens AI on your own or with your personal trainer. Free on iPhone and Android.";
 
 // The page for people using FitLens AI on their own (no trainer)
 export const SOLO_PATH = "/ai-calorie-counter";
@@ -29,6 +29,7 @@ const TRAINER_PATHS = [
   "/free-app-for-personal-trainers",
   "/ai-for-personal-trainers",
   "/workout-plans",
+  "/meal-plan-app-for-personal-trainers",
   "/compare/",
   "/guides",
 ];
@@ -37,33 +38,14 @@ export const isTrainerPage = (path: string) => TRAINER_PATHS.some((p) => path.st
 // Play link for a button on the site. `trainers` opens "FitLens AI for Trainers" instead of the main store page. Play hands `referrer` to the app on install and
 // reports installs by utm_source and utm_campaign, so each button is counted separately.
 // Structured data and llms.txt keep the plain PLAY_URL.
+/** Our reviews on Google Play, or one of them by its id. Google shows them only on the page of the country
+    they were written in: without `country` a visitor from elsewhere finds no reviews there */
+export const playReviewsUrl = (country?: string, id?: string) =>
+  playUrl("reviews") + (country ? `&hl=en&gl=${country}` : "") + (id ? `&reviewId=${encodeURIComponent(id)}` : "");
+
 export function playUrl(placement: string, trainers = false) {
   const referrer = `utm_source=usefitlens.com&utm_medium=website&utm_campaign=${placement}`;
   return `${PLAY_URL}${trainers ? "&listing=trainers" : ""}&referrer=${encodeURIComponent(referrer)}`;
-}
-
-// A page that sets its own openGraph replaces the layout's (Next doesn't merge them),
-// so every page builds it here to keep the preview image, site name and locale.
-export function pageOpenGraph(page: {
-  url: string;
-  title: string;
-  description: string;
-  type?: "website" | "article";
-}) {
-  return {
-    siteName: SITE_NAME,
-    locale: "en_US",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "FitLens AI. Fitness, simplified: meals, workouts, steps and sleep in one app",
-      },
-    ],
-    ...page,
-    type: page.type ?? "website",
-  };
 }
 
 // FitLens AI's social accounts: the Follow band above the footer and the Organization schema's sameAs

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { Wordmark } from "@/components/wordmark";
+import { PlayLink } from "@/components/play-link";
 import { FollowBand } from "@/components/social-links";
-import { APP_STORE_URL, SOLO_PATH, SUPPORT_EMAIL, playUrl } from "@/lib/site";
+import { APP_STORE_URL, SOLO_PATH, SUPPORT_EMAIL } from "@/lib/site";
 
 // Header and footer shared by the home page and the content pages.
 
@@ -15,17 +16,24 @@ export function PageHeader() {
 
 const FOOTER_GROUPS = [
   {
-    title: "Product",
+    title: "For you",
+    links: [
+      { href: SOLO_PATH, label: "FitLens AI for you" },
+      { href: "/workout-app", label: "Workout app" },
+      { href: "/for-clients", label: "For clients" },
+      { href: "/fit", label: "FIT" },
+    ],
+  },
+  {
+    title: "For trainers",
     links: [
       { href: "/for-trainers", label: "For trainers" },
-      { href: "/for-clients", label: "For clients" },
-      { href: SOLO_PATH, label: "FitLens AI for you" },
+      { href: "/meal-plan-app-for-personal-trainers", label: "Meal plans" },
       { href: "/workout-plans", label: "Workout plans" },
       { href: "/ai-for-personal-trainers", label: "AI assistant" },
-      { href: "/fit", label: "FIT" },
-      { href: "/compare/trainerize-alternative", label: "Trainerize alternative" },
       { href: "/free-app-for-personal-trainers", label: "Free for trainers" },
-      { href: "/#pilot", label: "Join the pilot" },
+      { href: "/compare/trainerize-alternative", label: "Trainerize alternative" },
+      { href: "/for-trainers#get-app", label: "Start free as a trainer" },
     ],
   },
   {
@@ -50,8 +58,8 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line">
       <FollowBand />
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
-        <div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-5 py-14 sm:px-8 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
+        <div className="max-lg:col-span-full">
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm leading-6 text-ink-2">
             Fitness, simplified. Meals, workouts, steps, sleep and weight in one
@@ -78,14 +86,12 @@ export function SiteFooter() {
           <p className="text-sm font-semibold text-ink">Download</p>
           <ul className="mt-3 space-y-1">
             <li>
-              <a
-                href={playUrl("footer")}
-                target="_blank"
-                rel="noopener noreferrer"
+              <PlayLink
+                placement="footer"
                 className="inline-flex min-h-9 items-center text-sm text-ink-2 transition-colors hover:text-ink"
               >
                 Google Play
-              </a>
+              </PlayLink>
             </li>
             <li>
               <a

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guide-layout";
 import { getGuide } from "@/lib/guides";
@@ -13,14 +13,21 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({
     type: "article",
     url: `/guides/${guide.slug}`,
-    title: guide.title,
+    title: `${guide.title} | FitLens AI`,
     description: guide.description,
   }),
 };
 
 export default function Page() {
   return (
-    <GuideLayout guide={guide}>
+    <GuideLayout
+      guide={guide}
+      cta={{
+        lines: ["One photo.", "No diary."],
+        body: "Let one client log with photos for a week and compare it with the old way.",
+        placement: "diary-guide",
+      }}
+    >
       <p>
         Every coach eventually has to decide how clients will record what they
         eat. The three most common options are a written food diary, a

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
 import { GuideLayout } from "@/components/guide-layout";
 import { DownloadLink } from "@/components/download-link";
-import { StoreBadges } from "@/components/store-badges";
 import { getGuide } from "@/lib/guides";
 
 const guide = getGuide("personal-trainer-client-tracker");
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({
     type: "article",
     url: `/guides/${guide.slug}`,
-    title: guide.title,
+    title: `${guide.title} | FitLens AI`,
     description: guide.description,
   }),
 };
@@ -42,29 +41,15 @@ export default function Page() {
   return (
     <GuideLayout
       guide={guide}
-      cta={
-        <aside className="mt-16 rounded-[20px] bg-card p-7">
-          <p className="text-sm font-semibold text-ink">FitLens AI</p>
-          <p className="mt-3 text-2xl font-bold tracking-tight">
-            When the spreadsheet can&apos;t keep up
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            <Link href="/for-trainers" className="underline underline-offset-2">
-              FitLens AI
-            </Link>{" "}
-            fills in the nutrition and workout columns for you:
-            clients log meals with a photo and workouts set by set, and a daily
-            list shows who needs you, like the Dashboard tab without the typing.
-            Free for up to 5 clients. On iPhone and
-            Android.
-          </p>
-          <StoreBadges trainers placement="tracker-guide" className="mt-5 justify-start!" />
-        </aside>
-      }
+      cta={{
+        lines: ["When the spreadsheet", "can\u2019t keep up."],
+        body: "FitLens AI fills in the nutrition and workout columns for you: clients log meals with a photo and workouts set by set, and a daily list shows who needs you. Free for up to 5 clients, on iPhone and Android.",
+        placement: "tracker-guide",
+      }}
     >
       <p>
-        This is a free spreadsheet for keeping track of your personal training
-        clients: who they are, their calorie and macro targets, their weekly
+        This is a free personal trainer client tracker in one spreadsheet. It
+        holds who your clients are, their calorie and macro targets, their weekly
         check-ins, their key lifts, and a dashboard that shows who needs you
         this week. It works in Excel and Google Sheets. There&apos;s no sign-up
         and no email address to give.
@@ -80,6 +65,10 @@ export default function Page() {
       </p>
 
       <h2>What&apos;s in the tracker</h2>
+      <p>
+        The client tracking sheet has seven tabs. You type in four of them, and
+        the Dashboard adds it all up for you.
+      </p>
       <table>
         <thead>
           <tr>
@@ -157,6 +146,10 @@ export default function Page() {
       </ol>
 
       <h2>What to track, and why</h2>
+      <p>
+        Good fitness client tracking is a few numbers you look at every week,
+        not everything you could measure.
+      </p>
       <ul>
         <li>
           <strong>Targets with their history.</strong> When you can see what
@@ -207,7 +200,8 @@ export default function Page() {
       </p>
       <h3>Is it OK to keep client data in a spreadsheet?</h3>
       <p>
-        Keep it in your own private storage, behind a password, and leave out
+        A client record spreadsheet holds personal details, so keep it in your
+        own private storage, behind a password, and leave out
         medical details. If a client leaves and asks you to delete their data,
         delete their rows on every tab.
       </p>

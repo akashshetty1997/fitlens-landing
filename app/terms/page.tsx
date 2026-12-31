@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
 import Link from "next/link";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
-import { FileText, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -29,10 +29,11 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <main className="landing min-h-screen antialiased">
+    <main className="landing min-h-screen overflow-x-clip antialiased">
       <PageHeader />
 
-      <div className="mx-auto grid max-w-5xl gap-12 px-6 py-16 lg:grid-cols-[220px_1fr] lg:py-24">
+      <div className="on-light read read-first">
+      <div className="grid gap-12 lg:grid-cols-[34%_1fr] lg:gap-0">
         <aside className="hidden lg:block">
           <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-2">
             On this page
@@ -52,17 +53,13 @@ export default function TermsPage() {
 
         <article className="min-w-0 max-w-3xl">
           <div className="mb-10">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-ink">
-              <FileText className="h-4 w-4" />
-              Simple, clear terms
-            </div>
-            <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+            <h1 className="read-title mb-8">
               Terms of Service
             </h1>
             <p className="text-ink-2">Last updated: December 30, 2026</p>
           </div>
 
-          <div className="space-y-10 text-[15px] leading-7 text-ink-2">
+          <div className="space-y-14 text-[17px] leading-[1.65] text-ink-2">
             <section>
               <p>
                 These Terms of Service (&quot;Terms&quot;) are an agreement
@@ -82,7 +79,7 @@ export default function TermsPage() {
             </section>
 
             <section id="eligibility" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 1. Eligibility
               </h2>
               <p>
@@ -95,7 +92,7 @@ export default function TermsPage() {
             </section>
 
             <section id="account" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 2. Your account
               </h2>
               <ul className="list-disc space-y-2 pl-5">
@@ -123,7 +120,7 @@ export default function TermsPage() {
             </section>
 
             <section id="service" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 3. The FitLens AI service
               </h2>
               <p>
@@ -135,7 +132,7 @@ export default function TermsPage() {
                 Features may change, be improved, or be removed as we develop
                 the Services.
               </p>
-              <div className="mt-4 rounded-2xl border border-amber/40 bg-amber/10 p-5 text-ink">
+              <div className="mt-4 border-l-[3px] border-accent pl-5 text-ink">
                 FitLens AI is a tracking and coaching tool, not a medical provider
                 or medical device. AI-generated nutrition estimates and other
                 information may be incomplete or inaccurate and are not medical,
@@ -143,7 +140,7 @@ export default function TermsPage() {
                 professional before making decisions about your health, diet,
                 exercise, or treatment.
               </div>
-              <div className="mt-4 rounded-2xl border border-amber/40 bg-amber/10 p-5 text-ink">
+              <div className="mt-4 border-l-[3px] border-accent pl-5 text-ink">
                 Workout plans in FitLens AI are written by trainers, not by
                 FitLens AI. Exercise carries a risk of injury. Check with a
                 qualified professional before starting a new program, use
@@ -170,7 +167,7 @@ export default function TermsPage() {
             </section>
 
             <section id="content" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 4. Your content
               </h2>
               <p>
@@ -217,7 +214,7 @@ export default function TermsPage() {
             </section>
 
             <section id="acceptable-use" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 5. Acceptable use
               </h2>
               <p>You agree not to use the Services to:</p>
@@ -264,7 +261,7 @@ export default function TermsPage() {
             </section>
 
             <section id="ownership" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 6. FitLens AI ownership
               </h2>
               <p>
@@ -278,7 +275,7 @@ export default function TermsPage() {
             </section>
 
             <section id="termination" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 7. Suspension and termination
               </h2>
               <p>
@@ -298,7 +295,7 @@ export default function TermsPage() {
             </section>
 
             <section id="disclaimers" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 8. Disclaimers and liability
               </h2>
               <p>
@@ -329,7 +326,7 @@ export default function TermsPage() {
             </section>
 
             <section id="changes" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 9. Changes to these Terms
               </h2>
               <p>
@@ -343,7 +340,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 10. General terms
               </h2>
               <p>
@@ -357,7 +354,7 @@ export default function TermsPage() {
               </p>
             </section>
 
-            <section className="rounded-2xl border border-accent/20 bg-accent/5 p-6">
+            <section className="border-t border-line pt-6">
               <div className="flex items-start gap-3">
                 <Mail className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                 <div>
@@ -379,6 +376,7 @@ export default function TermsPage() {
             </section>
           </div>
         </article>
+      </div>
       </div>
       <SiteFooter />
     </main>

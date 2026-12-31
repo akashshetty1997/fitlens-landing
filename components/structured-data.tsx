@@ -23,8 +23,7 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         // Other products share the name, so say plainly which FitLens AI this is.
-        // "FitLens" was the site's short name until Nov 2026; keep it so old mentions match.
-        alternateName: ["FitLens", "FitLens AI for Trainers"],
+        alternateName: ["FitLens AI for Trainers"],
         description:
           "FitLens AI is an all-in-one fitness app: meals, workouts, steps, sleep and weight in one place, on your own or with your personal trainer. Trainers see every client in one dashboard.",
         url: SITE_URL,
@@ -57,7 +56,7 @@ export function StructuredData({ faqs }: { faqs: Faq[] }) {
         applicationCategory: "HealthApplication",
         description: SITE_DESCRIPTION,
         url: SITE_URL,
-        image: `${SITE_URL}/opengraph-image`,
+        image: `${SITE_URL}/cards/home.png`,
         screenshot: [
           `${SITE_URL}/screens/home/home.webp`,
           `${SITE_URL}/screens/home/meal.webp`,

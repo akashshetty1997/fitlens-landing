@@ -41,7 +41,7 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
     <div className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-4 py-12">
       <Wordmark />
       <h1 className="mt-8 text-[30px] font-bold tracking-tight text-ink">Staff sign in</h1>
-      <p className="mt-1 text-ink-2">The FitLens team dashboard. Use your staff account.</p>
+      <p className="mt-1 text-ink-2">The FitLens AI team dashboard. Use your staff account.</p>
       <form onSubmit={submit} className="mt-8 space-y-3" noValidate>
         <label className="block">
           <span className="sr-only">Email</span>

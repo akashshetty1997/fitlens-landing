@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { pageOpenGraph } from "@/lib/cards";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
+import { GuideList } from "@/components/guide-layout";
 import { GUIDES } from "@/lib/guides";
 
 const description =
@@ -21,45 +20,15 @@ export const metadata: Metadata = {
 
 export default function GuidesPage() {
   return (
-    <main className="landing min-h-screen antialiased">
+    <main className="landing min-h-screen overflow-x-clip antialiased">
       <PageHeader />
-      <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-24">
-        <p className="mb-5 text-sm font-semibold text-ink">
-          Guides
-        </p>
-        <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-          Nutrition coaching,{" "}
-          <em className="not-italic text-accent-text">explained.</em>
+      <div className="on-light read read-first">
+        <h1 className="read-title">
+          <span className="block">Nutrition coaching,</span> explained.
         </h1>
-        <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink/65">
-          {description}
-        </p>
-
-        <ul className="mt-14 border-t border-line">
-          {GUIDES.map((guide, i) => (
-            <li key={guide.slug} className="border-b border-line">
-              <Link
-                href={`/guides/${guide.slug}`}
-                className="group grid gap-3 py-7 sm:grid-cols-[3rem_1fr_auto] sm:gap-6"
-              >
-                <span className="text-sm font-semibold text-ink-2">0{i + 1}</span>
-                <span>
-                  <span className="block text-lg font-medium leading-snug group-hover:text-accent">
-                    {guide.title}
-                  </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-ink-2">
-                    {guide.description}
-                  </span>
-                  <span className="mt-3 block text-sm text-ink-2">
-                    {guide.readMinutes} min read
-                  </span>
-                </span>
-                <ArrowRight className="hidden h-5 w-5 text-ink-2 group-hover:text-accent sm:block" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <p className="read-in read-note mt-10 max-w-xl">{description}</p>
+        <GuideList guides={GUIDES} about />
+      </div>
       <SiteFooter />
     </main>
   );

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
-import { StoreBadges } from "@/components/store-badges";
-import { SITE_URL, SUPPORT_EMAIL, pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
+import { SITE_URL } from "@/lib/site";
+import { FAQS, answerId } from "@/lib/faqs";
 
 const path = "/free-app-for-personal-trainers";
 const title = "Free App for Personal Trainers: Track Meals and Workouts";
@@ -70,28 +71,7 @@ const plans = [
   },
 ];
 
-const faqs = [
-  {
-    q: "Is there a free app for personal trainers to track client meals and workouts?",
-    a: "Yes. FitLens AI is free for trainers coaching up to 5 clients. Clients log meals with a photo or a typed description and follow your workout plans set by set. It runs on iPhone and Android.",
-  },
-  {
-    q: "I joined early with 10 free clients. Do I keep them?",
-    a: "Yes. Early trainers who were given 10 free clients keep them. New trainers currently start with 5.",
-  },
-  {
-    q: "Do my clients pay?",
-    a: "No. Clients always use FitLens AI for free.",
-  },
-  {
-    q: "What if I coach more than 5 clients?",
-    a: `Email ${SUPPORT_EMAIL} and we'll add room for more. If you need a published price above 5 clients today, another app on this page may suit you better.`,
-  },
-  {
-    q: "Is there a waitlist?",
-    a: "No. Download FitLens AI from the App Store or Google Play, create a trainer account and share your trainer code with your clients.",
-  },
-];
+const faqs = FAQS["/free-app-for-personal-trainers"];
 
 export default function FreeAppForPersonalTrainersPage() {
   const faqSchema = {
@@ -107,30 +87,35 @@ export default function FreeAppForPersonalTrainersPage() {
 
   return (
     <PageShell
+      placement="free-app"
       path={path}
       title={title}
       description={description}
       crumbs={[
         { name: "For trainers", path: "/for-trainers" },
-        { name: "Free app for personal trainers", path },
+        { name: "Free app", path },
       ]}
-      eyebrow="Free plans for personal trainers compared"
       updated={updated}
-      heading={
-        <>
-          A free app for personal trainers with{" "}
-          <em className="not-italic text-accent-text">up to 5 clients.</em>
-        </>
-      }
+      end={{
+        lines: ["Five clients.", "Nothing to pay."],
+        body: "No card and no waitlist. Get the app and invite your first client.",
+      }}
+      open={{
+        look: "on-paper",
+        left: ["A free app", "for personal", "trainers"],
+        right: ["with up to", "5 clients."],
+        phone: "t-client-u",
+        kind: "With five other free plans, side by side",
+        lead: "Meals and workouts in one app. Your clients never pay.",
+      }}
       intro={
         <>
           <p>
             <strong>The short answer:</strong> FitLens AI is free for trainers
             coaching up to 5 clients. Clients log meals
             with a photo or a typed description, follow your workout plans set
-            by set, and never pay. It runs on iPhone and Android.
+            by set, and never pay.
           </p>
-          <StoreBadges trainers placement="free-app" className="mt-5 justify-start!" />
         </>
       }
     >
@@ -239,7 +224,7 @@ export default function FreeAppForPersonalTrainersPage() {
           </Link>
           .
         </li>
-        <li>FitLens AI is new and has no public reviews yet.</li>
+        <li>FitLens AI is new and has only a few public reviews so far.</li>
       </ul>
 
       <h2>Start in three steps</h2>
@@ -260,7 +245,7 @@ export default function FreeAppForPersonalTrainersPage() {
       <h2>Common questions</h2>
       {faqs.map(({ q, a }) => (
         <div key={q}>
-          <h3>{q}</h3>
+          <h3 id={answerId(q)} className="scroll-mt-28">{q}</h3>
           <p>{a}</p>
         </div>
       ))}

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
-import { WorkoutsStory } from "@/components/page-stories";
-import { Phone } from "@/components/phone";
-import { SITE_URL, pageOpenGraph } from "@/lib/site";
+import { workoutScenes } from "@/components/page-scenes";
+import { pageOpenGraph } from "@/lib/cards";
+import { SITE_URL } from "@/lib/site";
+import { FAQS, answerId } from "@/lib/faqs";
 
 const path = "/workout-plans";
 const title = "Workout Plan App for Personal Trainers";
@@ -18,46 +19,7 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({ url: path, title: `${title} | FitLens AI`, description }),
 };
 
-const screens = [
-  {
-    src: "/screens/workout-builder.webp",
-    alt: "Workout plan builder with sets, reps, weight and a demo video on each exercise",
-    caption: "Plan builder",
-  },
-  {
-    src: "/screens/workout-player.webp",
-    alt: "Client workout player showing the exercise, weight, reps and a tick for every set",
-    caption: "Client workout",
-  },
-  {
-    src: "/screens/workout-today.webp",
-    alt: "Client home screen with today's workout, tasks from the coach and logged meals",
-    caption: "Today's workout",
-  },
-];
-
-const faqs = [
-  {
-    q: "Can I add my own exercises?",
-    a: "Yes. If an exercise isn't in the library of more than 650, add it with your own name, instructions and photo. Your custom exercises are only visible to you and your clients.",
-  },
-  {
-    q: "Can I record a demo video for an exercise?",
-    a: "Yes. Record a short demo or choose one from your phone, or paste a YouTube or Vimeo link. Your client sees a Coach's demo button on that exercise during the workout.",
-  },
-  {
-    q: "What happens when I edit a plan a client is already following?",
-    a: "Your changes apply from the client's next workout. Workouts they have already logged keep the targets they were done against, so their history stays accurate.",
-  },
-  {
-    q: "Can clients log weights and reps without signal in the gym?",
-    a: "Yes. Every set is saved on the phone first and sent when the connection is back, so a dead spot in the gym never loses a set.",
-  },
-  {
-    q: "Do clients have to pay for workouts?",
-    a: "No. Clients always use FitLens AI for free, including workout plans. Trainers coach up to 5 clients free too.",
-  },
-];
+const faqs = FAQS["/workout-plans"];
 
 export default function WorkoutPlansPage() {
   const faqSchema = {
@@ -73,19 +35,25 @@ export default function WorkoutPlansPage() {
 
   return (
     <PageShell
-      story={<WorkoutsStory />}
+      scenes={workoutScenes}
+      placement="workout-plans"
       path={path}
       title={title}
       description={description}
       crumbs={[{ name: "Workout plans", path }]}
-      eyebrow="Workout plans for personal trainers"
       updated={updated}
-      heading={
-        <>
-          Workout plans your clients{" "}
-          <em className="not-italic text-accent-text">actually follow.</em>
-        </>
-      }
+      end={{
+        lines: ["Write the plan.", "See every set."],
+        body: "Build your first plan today and share it with one client.",
+      }}
+      open={{
+        look: "on-graphite",
+        left: ["Workout plans", "your clients"],
+        right: ["actually", "follow."],
+        phone: "t-build-u",
+        kind: "Workout plans for personal trainers",
+        lead: "Pick from 650+ exercises, set the reps and the rest, and share it with any client.",
+      }}
       intro={
         <p>
           FitLens AI is a workout plan app for personal trainers. Build a plan from
@@ -100,19 +68,6 @@ export default function WorkoutPlansPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-
-      <div className="not-prose grid grid-cols-3 gap-3 sm:gap-6">
-        {screens.map((screen) => (
-          <figure key={screen.src} className="m-0">
-            <div className="aspect-[1320/2868]">
-              <Phone screen={screen} />
-            </div>
-            <figcaption className="mt-3 text-center text-sm text-ink-2">
-              {screen.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
 
       <h2>Build a workout plan in minutes</h2>
       <ul>
@@ -191,7 +146,7 @@ export default function WorkoutPlansPage() {
       <h2>Common questions</h2>
       {faqs.map(({ q, a }) => (
         <div key={q}>
-          <h3>{q}</h3>
+          <h3 id={answerId(q)} className="scroll-mt-28">{q}</h3>
           <p>{a}</p>
         </div>
       ))}

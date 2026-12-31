@@ -10,7 +10,7 @@ export function DownloadLink({ href, label, placement }: { href: string; label: 
       href={href}
       download
       onClick={() => track("Resource download", { file: href.split("/").pop() ?? href, placement })}
-      className="not-prose inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-on-accent no-underline hover:opacity-90"
+      className="pill gap-2.5"
     >
       <Download className="h-4 w-4" aria-hidden />
       {label}

@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
-import { AiStory } from "@/components/page-stories";
-import { Phone } from "@/components/phone";
-import { StoreBadges } from "@/components/store-badges";
-import { pageOpenGraph } from "@/lib/site";
+import { aiScenes } from "@/components/page-scenes";
+import { pageOpenGraph } from "@/lib/cards";
 
 const path = "/ai-for-personal-trainers";
 const title = "AI Assistant for Personal Trainers";
 const description =
-  "Ask the FitLens AI assistant how a client's week went, draft workout and meal plans, and turn PDF plans into editable ones. You review every draft before a client sees it.";
+  "Ask how a client's week went, draft workout and meal plans, and turn PDF plans into editable ones. You review every draft before a client sees it.";
 const updated = "2026-12-30";
 
 export const metadata: Metadata = {
@@ -19,40 +17,27 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({ url: path, title: `${title} | FitLens AI`, description }),
 };
 
-// Real Android screens with the sample client Maya Chen
-const screens = [
-  {
-    src: "/screens/ai-assistant.webp",
-    alt: "FitLens AI answering how a sample client's calories went this week, with a 7-day chart against her target",
-    caption: "Ask about a client",
-  },
-  {
-    src: "/screens/ai-charts.webp",
-    alt: "A sample client's 7-day calories and macros and 30-day weight trend, drawn by the assistant",
-    caption: "Her numbers, charted",
-  },
-  {
-    src: "/screens/ai-chat.webp",
-    alt: "A 3-day dumbbell workout plan drafted by the assistant for a sample client, ready to edit",
-    caption: "A plan draft to edit",
-  },
-];
-
 export default function AiForPersonalTrainersPage() {
   return (
     <PageShell
-      story={<AiStory />}
+      scenes={aiScenes}
+      placement="ai-page"
       path={path}
       title={title}
       description={description}
       crumbs={[{ name: "AI assistant", path }]}
-      eyebrow="FitLens AI assistant for personal trainers and coaches"
-      heading={
-        <>
-          An AI assistant for the work{" "}
-          <em className="not-italic text-accent-text">between sessions.</em>
-        </>
-      }
+      end={{
+        lines: ["AI writes it.", "You approve it."],
+        body: "The assistant comes with every trainer account, at no extra cost.",
+      }}
+      open={{
+        look: "on-orange",
+        left: ["An AI assistant", "for the work"],
+        right: ["between", "sessions."],
+        phone: "t-jobs-u",
+        kind: "FitLens AI assistant for personal trainers and coaches",
+        lead: "It writes the message, the workout or the meals. You say yes first.",
+      }}
       intro={
         <>
           <p>
@@ -62,27 +47,14 @@ export default function AiForPersonalTrainersPage() {
             client&apos;s numbers. Ask for a plan and it writes a draft for you
             to edit. Nothing reaches a client until you assign it.
           </p>
-          <p className="mt-4">
-            Part of FitLens AI for every trainer in the free pilot. On iPhone and Android.
+          <p>
+            Part of FitLens AI for every trainer. On iPhone and Android.
           </p>
-          <StoreBadges trainers placement="ai-page" className="mt-5 justify-start!" />
         </>
       }
       updated={updated}
     >
-      <div className="not-prose grid grid-cols-3 gap-3 sm:gap-6">
-        {screens.map((screen) => (
-          <figure key={screen.src} className="m-0">
-            <div className="aspect-[1320/2868]">
-              <Phone screen={screen} />
-            </div>
-            <figcaption className="mt-3 text-center text-sm text-ink-2">
-              {screen.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <p className="text-sm">Screens from the Android app with a sample client.</p>
+      <p className="text-sm">Real screens from the app with a sample client.</p>
 
       <h2>Check on a client without opening five screens</h2>
       <p>
@@ -127,8 +99,8 @@ export default function AiForPersonalTrainersPage() {
       <h2>Bring the plans you already have</h2>
       <p>
         Attach a PDF of a workout program or a meal plan you already use (up to
-        20 pages) and the assistant turns it into an editable plan in FitLens
-        AI. Exercises it can&apos;t match to the library become your own custom
+        20 pages) and the assistant turns it into an editable plan in
+        FitLens AI. Exercises it can&apos;t match to the library become your own custom
         exercises. The PDF is deleted once it has been read. This is the
         quickest way to move clients from PDFs and spreadsheets into the app.
       </p>
@@ -187,7 +159,7 @@ export default function AiForPersonalTrainersPage() {
       </p>
       <h3>Does the AI assistant cost extra?</h3>
       <p>
-        No. During the pilot it&apos;s part of FitLens AI for every trainer, with
+        No. Right now it&apos;s part of FitLens AI for every trainer, with
         up to 20 messages a day. Trainers coach up to 5 clients
         free, and clients always use FitLens AI for free.
       </p>

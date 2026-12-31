@@ -1,37 +1,49 @@
-import Link from "next/link";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
+import { PageFilm, type Opening, type Scene } from "@/components/circle-film";
+import { Ending } from "@/components/plain";
 import { StoreBadges } from "@/components/store-badges";
 import { SITE_URL } from "@/lib/site";
 
 type Crumb = { name: string; path: string };
 
+export function longDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+
 /**
- * Shell for marketing pages (use cases, comparisons): breadcrumbs,
- * WebPage + BreadcrumbList schema, an optional scroll story, a closing call
- * to action and the footer.
+ * Shell for the trainer pages (use cases, comparisons): the first view and its scenes, then
+ * the text on paper, the stores and the footer. WebPage + BreadcrumbList schema.
  */
 export function PageShell({
   path,
   title,
   description,
   crumbs,
-  eyebrow,
-  heading,
+  open,
+  scenes,
+  placement,
   intro,
+  end,
+  mail,
   updated,
-  story,
   children,
 }: {
   path: string;
   title: string;
   description: string;
   crumbs: Crumb[];
-  eyebrow: string;
-  heading: React.ReactNode;
+  /** The heading (H1) split around its phone */
+  open: Omit<Opening, "crumbs">;
+  scenes?: Scene[];
+  /** Names this page's first store buttons in the Play link */
+  placement: string;
+  /** Opens the text, in larger type */
   intro: React.ReactNode;
+  /** The last words of the page, its own on every page */
+  end: { lines: string[]; body: string };
+  /** The trainer email form: ids for the one in the first view and the one at the end */
+  mail?: { open?: string; end?: string };
   updated?: string;
-  /** A full-width ScrollStory between the intro and the page text */
-  story?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const url = `${SITE_URL}${path}`;
@@ -63,69 +75,24 @@ export function PageShell({
   };
 
   return (
-    <main className="landing min-h-screen antialiased">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+    <main className="landing min-h-screen overflow-x-clip antialiased">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <PageHeader />
+      <PageFilm open={{ ...open, crumbs: trail }} scenes={scenes} mail={mail?.open} get={<StoreBadges trainers placement={placement} />} />
 
-      <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-24">
-        <nav
-          aria-label="Breadcrumb"
-          className="text-sm text-ink-2"
-        >
-          {trail.slice(0, -1).map((c) => (
-            <span key={c.path}>
-              <Link href={c.path} className="hover:text-accent">
-                {c.name}
-              </Link>
-              <span className="mx-2 text-ink-2">/</span>
-            </span>
-          ))}
-          <span aria-current="page">{trail[trail.length - 1].name}</span>
-        </nav>
-
-        <p className="mt-8 text-sm font-semibold text-ink">{eyebrow}</p>
-        <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-          {heading}
-        </h1>
-        <div className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink/70">
-          {intro}
+      <div className="on-light read">
+        <div className="guide-prose">
+          <div className="read-lead">{intro}</div>
+          {children}
         </div>
-      </div>
-
-      {story}
-
-      <div className="mx-auto max-w-4xl px-5 pb-16 sm:px-8 lg:pb-24">
-        <div className="guide-prose mt-12">{children}</div>
-
-        <aside className="mt-16 rounded-[20px] bg-card p-7">
-          <p className="text-sm font-semibold text-ink">
-            Free for up to 5 clients
-          </p>
-          <p className="mt-3 text-2xl font-bold tracking-tight">
-            Coach with proof, not guesswork.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-ink/65">
-            Download FitLens AI and start today. Trainers coach up to 5
-            clients free, and clients always use it free.
-          </p>
-          <StoreBadges trainers placement="page-end" className="mt-6 justify-start!" />
-        </aside>
-
         {updated && (
-          <p className="mt-8 text-sm text-ink-2">
-            Last updated{" "}
-            {new Date(`${updated}T12:00:00Z`).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </p>
+          <div>
+            <p className="read-in read-note mt-12">Last updated {longDate(updated)}</p>
+          </div>
         )}
       </div>
 
+      <Ending trainers placement="page-end" mail={mail?.end} {...end} />
       <SiteFooter />
     </main>
   );

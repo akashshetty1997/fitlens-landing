@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { pageOpenGraph } from "@/lib/cards";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -31,14 +32,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   category: "health",
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    locale: "en_US",
-  },
+  openGraph: pageOpenGraph({ url: "/", title: SITE_TITLE, description: SITE_DESCRIPTION }),
   // No title or description here: every page would inherit the home page's.
   // X falls back to each page's og:title, og:description and og:image.
   twitter: { card: "summary_large_image" },

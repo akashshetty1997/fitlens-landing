@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guide-layout";
 import { getGuide } from "@/lib/guides";
@@ -13,14 +13,21 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({
     type: "article",
     url: `/guides/${guide.slug}`,
-    title: guide.title,
+    title: `${guide.title} | FitLens AI`,
     description: guide.description,
   }),
 };
 
 export default function Page() {
   return (
-    <GuideLayout guide={guide}>
+    <GuideLayout
+      guide={guide}
+      cta={{
+        lines: ["Stop asking.", "Start seeing."],
+        body: "Your clients take a photo of each meal, and you get a daily list of who needs you. Free for up to 5 clients.",
+        placement: "nutrition-guide",
+      }}
+    >
       <p>
         Most personal trainers are confident about the training side of
         coaching. Programming, progressions and form checks happen in front of

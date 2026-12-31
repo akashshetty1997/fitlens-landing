@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/site-chrome";
-import { Mail, Smartphone, Trash2 } from "lucide-react";
-import { SUPPORT_EMAIL, pageOpenGraph } from "@/lib/site";
+import { PageHeader, SiteFooter } from "@/components/site-chrome";
+import { pageOpenGraph } from "@/lib/cards";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 // Google Play requires a web page where people can ask for their account to be deleted
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/delete-account" },
   openGraph: pageOpenGraph({
     url: "/delete-account",
-    title: "Delete your FitLens AI account | FitLens AI",
+    title: "Delete your FitLens AI account",
     description:
       "How to delete your FitLens AI account and data, in the app or by email, and what is removed.",
   }),
@@ -36,39 +36,29 @@ const deleted = [
 
 export default function DeleteAccountPage() {
   return (
-    <main className="landing min-h-screen antialiased">
+    <main className="landing min-h-screen overflow-x-clip antialiased">
       <PageHeader />
 
-      <section className="mx-auto max-w-3xl px-6 py-20 md:py-28">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-sm font-medium text-ink">
-          <Trash2 className="h-4 w-4" />
-          FitLens AI account deletion
-        </div>
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Delete your account</h1>
-        <p className="mt-6 text-lg leading-8 text-ink-2">
+      <div className="on-light read read-first">
+        <h1 className="read-title">Delete your account</h1>
+        <div className="guide-prose mt-10">
+        <p className="read-lead">
           You can delete your FitLens AI account and its data at any time, from
           the app or by email. Deletion is permanent and can&apos;t be undone.
         </p>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-accent/20 bg-accent/5 p-6">
-            <Smartphone className="mb-5 h-6 w-6 text-accent" />
-            <h2 className="mb-3 text-lg font-semibold">In the app</h2>
-            <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-ink/70">
+            <h2>In the app</h2>
+            <ol>
               <li>Open FitLens AI and sign in.</li>
               <li>Go to the Profile tab.</li>
               <li>Scroll down and tap Delete account.</li>
               <li>Confirm. Your account is deleted straight away.</li>
             </ol>
-          </div>
 
-          <div className="rounded-3xl border border-ink/10 bg-ink/[0.03] p-6">
-            <Mail className="mb-5 h-6 w-6 text-accent" />
-            <h2 className="mb-3 text-lg font-semibold">By email</h2>
-            <p className="text-sm leading-6 text-ink/70">
+            <h2>By email</h2>
+            <p>
               Can&apos;t open the app? Email{" "}
               <a
-                className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
                 href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Delete my FitLens AI account")}`}
               >
                 {SUPPORT_EMAIL}
@@ -77,18 +67,16 @@ export default function DeleteAccountPage() {
               &ldquo;Delete my FitLens AI account&rdquo;. We confirm and delete it
               within 7 days.
             </p>
-          </div>
-        </div>
 
-        <h2 className="mt-14 text-2xl font-bold tracking-tight">What gets deleted</h2>
-        <ul className="mt-5 list-disc space-y-2 pl-5 text-ink/70">
+        <h2>What gets deleted</h2>
+        <ul>
           {deleted.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
 
-        <h2 className="mt-12 text-2xl font-bold tracking-tight">What we keep</h2>
-        <p className="mt-4 leading-7 text-ink/70">
+        <h2>What we keep</h2>
+        <p>
           Your account and the data above are removed from the live service.
           If another user reported something you posted, that safety report is
           kept for moderation records, no longer linked to your account. Copies
@@ -101,14 +89,16 @@ export default function DeleteAccountPage() {
           sense, but they are no longer linked to your account.
         </p>
 
-        <p className="mt-12 text-sm text-ink-2">
+        <p>
           Questions? Read our{" "}
-          <Link href="/privacy-policy" className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80">
+          <Link href="/privacy-policy">
             privacy policy
           </Link>{" "}
           or email {SUPPORT_EMAIL}.
         </p>
-      </section>
+        </div>
+      </div>
+      <SiteFooter />
     </main>
   );
 }

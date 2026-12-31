@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageOpenGraph, SITE_URL } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
+import { SITE_URL } from "@/lib/site";
+import { FAQS, answerId } from "@/lib/faqs";
 import { PageShell } from "@/components/page-shell";
-import { Phone } from "@/components/phone";
 import { StoreBadges } from "@/components/store-badges";
 
 const path = "/compare/trainerize-alternative";
 const title = "Trainerize Alternative for Personal Trainers and Coaches";
 const description =
-  "FitLens AI and ABC Trainerize compared for personal trainers: AI meal photos, the AI assistant, workouts, platforms and what each costs, from official pages checked December 10, 2026.";
+  "FitLens AI and ABC Trainerize side by side: AI meal photos, the assistant, workouts, platforms and prices, from official pages checked December 10, 2026.";
 // Trainerize facts: docs/marketing/research/trainerize-2026-12-10.md (official pages only)
-const updated = "2026-12-30";
+const updated = "2026-12-31";
 const checked = "December 10, 2026";
 
 export const metadata: Metadata = {
@@ -40,54 +41,7 @@ function Src({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-const screens = [
-  {
-    src: "/screens/hd/meal-review.webp",
-    alt: "Trainer's meal review in FitLens AI: AI confidence, editable calories and macros, a note for the client and a Verify button",
-    caption: "AI meal estimate, checked by you",
-  },
-  {
-    src: "/screens/ai-assistant.webp",
-    alt: "FitLens AI assistant answering how a sample client's calories went this week, with a 7-day chart against her target",
-    caption: "Ask about a client",
-  },
-  {
-    src: "/screens/trainer-dashboard.webp",
-    alt: "FitLens AI trainer dashboard with a prioritised list of clients who need attention",
-    caption: "Who needs you today",
-  },
-];
-
-const faqs = [
-  {
-    q: "Is Trainerize free?",
-    a: "Trainerize has a permanent free plan for one coaching client, and a 30-day trial with unlimited clients and no credit card. After the trial the account goes back to the free plan. Add-ons are not part of the trial.",
-  },
-  {
-    q: "Is FitLens AI free?",
-    a: "Yes, for trainers coaching up to 5 clients. Clients always use FitLens AI for free. Early trainers who were given 10 free clients keep them. Paid plans haven't been announced yet.",
-  },
-  {
-    q: "Does Trainerize have AI meal photo tracking?",
-    a: "Yes, through FitMetrics, an add-on for paid plans: $149 a month plus $0.10 per AI action, and analysing a meal photo is one action. Every Trainerize plan includes a photo food journal, which is a visual log without AI estimates.",
-  },
-  {
-    q: "Is FitLens AI on iPhone?",
-    a: "Yes. FitLens AI is on the App Store for iPhone and on Google Play for Android. Trainerize is on iPhone, Android and the web.",
-  },
-  {
-    q: "Can FitLens AI take client payments or bookings?",
-    a: "No. FitLens AI has no payments, session booking or class scheduling. Trainerize offers those in its Business add-on.",
-  },
-  {
-    q: "Can I move my Trainerize programs to FitLens AI?",
-    a: "There is no direct import from Trainerize. If you have a program or meal plan as a PDF, the FitLens AI assistant turns it into an editable plan (up to 20 pages). Clients join with your trainer code.",
-  },
-  {
-    q: "Is FitLens AI cheaper than Trainerize?",
-    a: "For up to 5 clients, FitLens AI costs nothing, AI meal photos included. Pricing above 5 clients isn't public yet, so a fair comparison at 20 or 50 clients isn't possible today.",
-  },
-];
+const faqs = FAQS["/compare/trainerize-alternative"];
 
 export default function TrainerizeAlternativePage() {
   const faqSchema = {
@@ -103,6 +57,7 @@ export default function TrainerizeAlternativePage() {
 
   return (
     <PageShell
+      placement="trainerize-alt"
       path={path}
       title={title}
       description={description}
@@ -110,14 +65,19 @@ export default function TrainerizeAlternativePage() {
         { name: "For trainers", path: "/for-trainers" },
         { name: "Trainerize alternative", path },
       ]}
-      eyebrow="FitLens AI and ABC Trainerize compared"
       updated={updated}
-      heading={
-        <>
-          A Trainerize alternative for coaching{" "}
-          <em className="not-italic text-accent-text">what clients eat.</em>
-        </>
-      }
+      end={{
+        lines: ["Try both.", "Keep what fits."],
+        body: "FitLens AI costs nothing to try with your first five clients.",
+      }}
+      open={{
+        look: "on-black",
+        left: ["A Trainerize", "alternative"],
+        right: ["for coaching", "what clients", "eat."],
+        phone: "t-review-u",
+        kind: "FitLens AI and ABC Trainerize compared",
+        lead: "See every meal and fix the numbers, without paying for add-ons.",
+      }}
       intro={
         <>
           <p>
@@ -131,10 +91,9 @@ export default function TrainerizeAlternativePage() {
             your clients&apos; nutrition without paying for add-ons, FitLens AI
             is worth a look.
           </p>
-          <p className="mt-4">
+          <p>
             Free for up to 5 clients. On iPhone and Android.
           </p>
-          <StoreBadges trainers placement="trainerize-alt" className="mt-5 justify-start!" />
         </>
       }
     >
@@ -193,7 +152,7 @@ export default function TrainerizeAlternativePage() {
             <td><strong>Food logging</strong></td>
             <td>
               Photo or a typed description. AI estimates calories, protein,
-              carbs and fat with a confidence score. No barcode scanning yet.
+              carbs and fat with a confidence score. Packets can be scanned by barcode.
             </td>
             <td>
               USDA-verified food data, barcode scanning, macros and a photo food
@@ -275,19 +234,6 @@ export default function TrainerizeAlternativePage() {
         </tbody>
       </table>
 
-      <div className="not-prose my-10 grid grid-cols-3 gap-3 sm:gap-5">
-        {screens.map((screen) => (
-          <figure key={screen.src} className="m-0">
-            <div className="aspect-[1320/2868]">
-              <Phone screen={screen} />
-            </div>
-            <figcaption className="mt-3 text-center text-sm text-ink-2">
-              {screen.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
       <h2>What each costs</h2>
       <p>
         Trainerize prices by the number of clients: Grow from $10 a month for 2
@@ -366,7 +312,7 @@ export default function TrainerizeAlternativePage() {
         <li>
           <strong>A long track record.</strong> The iPhone app has a 4.9 rating
           from 70,228 ratings (<Src href={src.ios}>App Store</Src>). FitLens AI
-          is new and has no public reviews yet.
+          is new and has only a few public reviews so far.
         </li>
       </ul>
 
@@ -467,7 +413,7 @@ export default function TrainerizeAlternativePage() {
       <h2>Common questions</h2>
       {faqs.map(({ q, a }) => (
         <div key={q}>
-          <h3>{q}</h3>
+          <h3 id={answerId(q)} className="scroll-mt-28">{q}</h3>
           <p>{a}</p>
         </div>
       ))}

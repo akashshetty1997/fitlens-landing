@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
-import { TrainersStory } from "@/components/page-stories";
-import { Phone } from "@/components/phone";
+import { trainerScenes } from "@/components/page-scenes";
 import { StoreBadges } from "@/components/store-badges";
 
 const path = "/for-trainers";
 const title = "Nutrition Tracking App for Personal Trainers and Coaches";
 const description =
-  "A nutrition tracking app for personal trainers and online coaches. Clients photograph their meals, AI estimates calories and macros, and you check and correct the numbers. Free for up to 5 clients.";
+  "Clients photograph their meals, AI estimates calories and macros, and you check the numbers. For personal trainers and online coaches. 5 clients free.";
 
 export const metadata: Metadata = {
   title,
@@ -18,30 +17,28 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({ url: path, title: `${title} | FitLens AI`, description }),
 };
 
-// iPhone dark-mode screens (1206 x 2622); the scroll story above shows the meal log and the Summary
-const ios = (file: string, alt: string, caption: string) => ({ src: `/screens/ios/${file}.webp`, alt, caption, width: 1206, height: 2622 });
-const screens = [
-  ios("client-detail", "Client page with meals to review, adherence, meals logged and weight change this week", "Client snapshot"),
-  ios("meal-review", "Trainer's meal review: the client's meal photo with calories, protein, carbs and fat to check and edit", "Check and correct"),
-  ios("ai-assistant", "FitLens AI assistant answering how a client's week went, with training, nutrition and weight", "FitLens AI assistant"),
-  ios("meal-plans", "Meal plan library with full-day plans shared with clients", "Meal plans"),
-];
-
 export default function ForTrainersPage() {
   return (
     <PageShell
-      story={<TrainersStory />}
+      scenes={trainerScenes}
+      placement="for-trainers"
+      mail={{ open: "trainers-open-email", end: "trainers-end-email" }}
       path={path}
       title={title}
       description={description}
       crumbs={[{ name: "For trainers", path }]}
-      eyebrow="For personal trainers and online coaches"
-      heading={
-        <>
-          Nutrition tracking for{" "}
-          <em className="not-italic text-accent-text">personal trainers and coaches.</em>
-        </>
-      }
+      end={{
+        lines: ["Coach with proof,", "not guesswork."],
+        body: "Make a trainer account, share your code, and see the first meals come in. Free for up to 5 clients.",
+      }}
+      open={{
+        look: "on-black",
+        left: ["Nutrition", "tracking for"],
+        right: ["personal", "trainers and", "coaches."],
+        phone: "t-clients-u",
+        kind: "For personal trainers and online coaches",
+        lead: "Every client on one screen, on iPhone and Android.",
+      }}
       intro={
         <>
           <p>
@@ -50,27 +47,12 @@ export default function ForTrainersPage() {
             Clients snap a photo of each meal or type a one-line description,
             FitLens AI estimates the calories, protein, carbs and fat, and you
             check the numbers. Every meal lands on your dashboard with a daily
-            list of the clients who need you most.
+            list of the clients who need you most. Workout plans and chat are
+            in the same personal trainer app.
           </p>
-          <p className="mt-4">
-            Free for up to 5 clients. On iPhone and Android.
-          </p>
-          <StoreBadges trainers placement="for-trainers" className="mt-5 justify-start!" />
         </>
       }
     >
-      {/* Phones: a swipeable row of full-size phones. sm and up: four in a row. */}
-      <div className="not-prose -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0">
-        {screens.map((screen) => (
-          <figure key={screen.src} className="m-0 w-[62vw] max-w-[250px] shrink-0 snap-center sm:w-auto sm:max-w-none">
-            <Phone screen={screen} sizes="(min-width: 640px) 200px, 62vw" />
-            <figcaption className="mt-3 text-center text-sm text-ink-2">
-              {screen.caption}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
       <h2>The problem: you coach nutrition blind</h2>
       <p>
         Workouts happen in front of you. Meals happen everywhere else. Most
@@ -91,7 +73,7 @@ export default function ForTrainersPage() {
       <ol>
         <li>
           <strong>Clients log in seconds.</strong> A photo of the plate, a short
-          text description, or both. No weighing, no database searches.
+          text description, or both. No kitchen scale needed.
         </li>
         <li>
           <strong>AI breaks the meal down.</strong> FitLens AI estimates calories,
@@ -136,8 +118,8 @@ export default function ForTrainersPage() {
 
       <h2>A meal plan app for trainers</h2>
       <p>
-        Write a meal plan once and use it for every client it suits. Build a
-        single meal or a full day, set the calories, protein, carbs and fat,
+        Write a meal plan once and use it for every client it suits. Build
+        one meal, a full day or a whole week, set the calories, protein, carbs and fat,
         and share it with as many clients as you like. Clients see your plan in
         their app, follow it, and log what they actually ate with a photo, so
         you can compare the plan with the plate without asking for screenshots.
@@ -156,6 +138,11 @@ export default function ForTrainersPage() {
           your dashboard next to the client&apos;s targets.
         </li>
       </ul>
+      <p>
+        See everything the{" "}
+        <Link href="/meal-plan-app-for-personal-trainers">meal plan app for personal trainers</Link>{" "}
+        does.
+      </p>
 
       <h2>What you get as the trainer</h2>
       <ul>
@@ -242,8 +229,8 @@ export default function ForTrainersPage() {
           <tr>
             <td>FitLens AI</td>
             <td>
-              Included. Free for up to 5 clients, and clients always
-              use it free.
+              Included. Trainers coach 5 clients free, and clients
+              never pay.
             </td>
           </tr>
           <tr>
@@ -278,6 +265,11 @@ export default function ForTrainersPage() {
       </p>
 
       <h2>Is FitLens AI right for you?</h2>
+      <p>
+        Nutrition apps for personal trainers differ in who does the work. Here
+        your client takes a photo, the AI estimates the numbers, and you check
+        them.
+      </p>
       <table>
         <thead>
           <tr>
@@ -346,7 +338,7 @@ export default function ForTrainersPage() {
         </li>
         <li>
           <strong>Trainers who also coach nutrition:</strong> one app for training and nutrition, instead of a
-          workout app plus a separate food tracker your clients have to keep up with.
+          workout app plus separate nutrition software your clients have to keep up with.
         </li>
         <li>
           <strong>Hybrid coaches:</strong> keep one view of every client&apos;s nutrition, whether you see them weekly or
@@ -357,7 +349,7 @@ export default function ForTrainersPage() {
       <h2>Get started in three steps</h2>
       <ol>
         <li>
-          <strong>Download FitLens AI</strong> and create a trainer account. That puts you in the free pilot.
+          <strong>Download FitLens AI</strong> and create a trainer account. No card needed.
         </li>
         <li>
           <strong>Share your trainer code.</strong> Clients download FitLens AI, enter the code, and appear in your roster
@@ -370,6 +362,8 @@ export default function ForTrainersPage() {
       </ol>
 
       <h2>Common questions</h2>
+      <h3>Is there a free nutrition tracking app for trainers?</h3>
+      <p>Yes. FitLens AI is free for up to 5 clients, on iPhone and Android.</p>
       <h3>Do my clients need to pay?</h3>
       <p>No. Clients always use FitLens AI for free.</p>
       <h3>Can clients log without a photo?</h3>
@@ -384,7 +378,7 @@ export default function ForTrainersPage() {
       </p>
       <h3>Does the AI assistant cost extra?</h3>
       <p>
-        No. During the pilot the FitLens AI assistant is part of the app for every trainer, with a daily message limit.
+        No. Right now the FitLens AI assistant is part of the app for every trainer, with a daily message limit.
       </p>
       <h3>Is FitLens AI on iPhone?</h3>
       <p>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { track } from "@/lib/analytics";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 // Pilot signup: posts the email to Formspree (same endpoint and payload as
 // before) and records a "Pilot signup" analytics event with the form id.
@@ -16,7 +17,15 @@ type ModelContext = {
 };
 const FORMSPREE_URL = "https://formspree.io/f/xzddzwjj";
 
-export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: boolean }) {
+/** What the email is for, under every form */
+const Purpose = () => (
+  <p className="mail-note">
+    Only used to help you get started. <Link href="/privacy-policy">Privacy Policy</Link>
+  </p>
+);
+
+/** `small`: one line, for the first view and the end of a page. Takes the colours of what it sits on */
+export function PilotForm({ id, agentTool = false, small = false }: { id: string; agentTool?: boolean; small?: boolean }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle",
@@ -32,10 +41,10 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
     modelContext
       .registerTool(
         {
-          name: "join_trainer_pilot",
-          title: "Join the FitLens AI trainer pilot",
+          name: "request_trainer_help",
+          title: "Get help starting as a trainer on FitLens AI",
           description:
-            "Fills in a personal trainer's email address on the FitLens AI pilot sign-up form. Nothing is sent until the visitor checks it and presses Join.",
+            "Fills in a personal trainer's email address on the FitLens AI getting-started form. Nothing is sent until the visitor checks it and presses the button.",
           inputSchema: {
             type: "object",
             properties: {
@@ -53,7 +62,7 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
               content: [
                 {
                   type: "text",
-                  text: 'The email is filled in on the sign-up form. The visitor needs to check it and press "Join the free trainer pilot" to send it.',
+                  text: 'The email is filled in on the sign-up form. The visitor needs to check it and press "Help me get started" to send it.',
                 },
               ],
             };
@@ -84,6 +93,10 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
     }
   };
 
+  if (status === "done" && small) {
+    return <p role="status" className="mail-done">Thanks. We&apos;ll email you. You can download the app and start now.</p>;
+  }
+
   if (status === "done") {
     return (
       <p
@@ -93,6 +106,22 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
         <Check className="h-4 w-4 text-green" aria-hidden />
         Thanks. We&apos;ll email you. You can download the app and start now.
       </p>
+    );
+  }
+
+  if (small) {
+    return (
+      <div className="mail">
+        <form onSubmit={handleSubmit} aria-describedby={status === "error" ? `${id}-error` : undefined}>
+          <label htmlFor={id}>Want help getting started?</label>
+          <span>
+            <input id={id} type="email" name="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" />
+            <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending\u2026" : "Send"}</button>
+          </span>
+        </form>
+        {status === "error" && <p id={`${id}-error`} role="alert" className="mail-error">That didn&apos;t send. Please try again.</p>}
+        <Purpose />
+      </div>
     );
   }
 
@@ -115,15 +144,14 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@yourgym.com"
-          className="h-[60px] w-full rounded-[22px] border border-line bg-paper px-5 text-base text-ink placeholder:text-ink-2/70 transition-colors focus:border-accent focus:outline-none"
+          className="h-[60px] w-full rounded-full border border-line bg-paper px-6 text-base text-ink placeholder:text-ink-2/70 transition-colors focus:border-accent focus:outline-none"
         />
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn-main inline-flex h-[60px] shrink-0 items-center justify-center gap-2 rounded-[22px] whitespace-nowrap bg-accent px-3 text-[19px] font-bold text-on-accent sm:px-7 transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="btn-main inline-flex h-[60px] shrink-0 items-center justify-center gap-2 rounded-full whitespace-nowrap bg-accent px-3 text-[19px] font-bold text-on-accent sm:px-7 transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          {status === "sending" ? "Joining…" : "Join the free trainer pilot"}
-          {status !== "sending" && <ArrowRight className="hidden h-5 w-5 min-[380px]:block" aria-hidden />}
+          {status === "sending" ? "Sending…" : "Help me get started"}
         </button>
       </form>
       {status === "error" && (
@@ -132,6 +160,7 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
           Something went wrong. Please try again.
         </p>
       )}
+      <Purpose />
     </div>
   );
 }

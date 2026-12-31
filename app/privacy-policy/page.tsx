@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/cards";
 import Link from "next/link";
 import { PageHeader, SiteFooter } from "@/components/site-chrome";
-import { Mail, ShieldCheck } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -33,10 +33,11 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="landing min-h-screen antialiased">
+    <main className="landing min-h-screen overflow-x-clip antialiased">
       <PageHeader />
 
-      <div className="mx-auto grid max-w-5xl gap-12 px-6 py-16 lg:grid-cols-[220px_1fr] lg:py-24">
+      <div className="on-light read read-first">
+      <div className="grid gap-12 lg:grid-cols-[34%_1fr] lg:gap-0">
         <aside className="hidden lg:block">
           <p className="mb-4 text-sm font-semibold text-ink">
             On this page
@@ -56,17 +57,13 @@ export default function PrivacyPolicyPage() {
 
         <article className="min-w-0 max-w-3xl">
           <div className="mb-10">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-ink">
-              <ShieldCheck className="h-4 w-4" />
-              Your privacy matters
-            </div>
-            <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+            <h1 className="read-title mb-8">
               Privacy Policy
             </h1>
             <p className="text-ink-2">Last updated: December 31, 2026</p>
           </div>
 
-          <div className="space-y-10 text-[15px] leading-7 text-ink-2">
+          <div className="space-y-14 text-[17px] leading-[1.65] text-ink-2">
             <section>
               <p>
                 FitLens AI (&quot;FitLens AI,&quot; &quot;we,&quot; &quot;us,&quot; or
@@ -84,7 +81,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="information-we-collect" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Information we collect
               </h2>
               <p>Depending on how you use FitLens AI, we may collect:</p>
@@ -270,7 +267,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="how-we-use-information" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 How we use information
               </h2>
               <p>We use information to:</p>
@@ -332,7 +329,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="how-we-share-information" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 How we share information
               </h2>
               <p>We may share information in these limited situations:</p>
@@ -460,7 +457,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="health-data" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Apple Health and Health Connect
               </h2>
               <p>
@@ -501,7 +498,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="google-calendar" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Google Calendar
               </h2>
               <p>
@@ -582,7 +579,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="fitlens-ai" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 FitLens AI assistant
               </h2>
               <p>
@@ -689,7 +686,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="meal-plan-ai" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 FitLens AI for meal plans
               </h2>
               <p>
@@ -741,7 +738,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="your-choices" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Your choices and rights
               </h2>
               <ul className="list-disc space-y-2 pl-5">
@@ -805,7 +802,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="retention-and-security" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Retention and security
               </h2>
               <p>
@@ -848,7 +845,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="children" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Children&apos;s privacy
               </h2>
               <p>
@@ -861,7 +858,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section id="changes" className="scroll-mt-8">
-              <h2 className="mb-3 text-2xl font-semibold text-ink">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-ink">
                 Changes to this policy
               </h2>
               <p>
@@ -873,7 +870,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section className="rounded-2xl border border-accent/20 bg-accent/5 p-6">
+            <section className="border-t border-line pt-6">
               <div className="flex items-start gap-3">
                 <Mail className="mt-1 h-5 w-5 flex-shrink-0 text-accent" />
                 <div>
@@ -895,6 +892,7 @@ export default function PrivacyPolicyPage() {
             </section>
           </div>
         </article>
+      </div>
       </div>
       <SiteFooter />
     </main>

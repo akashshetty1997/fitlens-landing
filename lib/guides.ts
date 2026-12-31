@@ -10,10 +10,18 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "client-check-in-questions",
+    title: "Weekly Client Check-In Questions for Personal Trainers",
+    description:
+      "Ten weekly check-in questions to copy, a three-question version for busy weeks, and how to read the answers so you know what to change next.",
+    published: "2026-12-31",
+    readMinutes: 4,
+  },
+  {
     slug: "personal-trainer-client-tracker",
     title: "Free Personal Trainer Client Tracker (Excel and Google Sheets)",
     description:
-      "A free spreadsheet for personal trainers: clients, calorie and macro targets, weekly check-ins, key lifts and a dashboard of who needs you this week. Works in Excel and Google Sheets, no sign-up.",
+      "A free spreadsheet for clients, macro targets, weekly check-ins and key lifts, with a list of who needs you. Works in Excel and Google Sheets, no sign-up.",
     published: "2026-12-10",
     readMinutes: 5,
   },
@@ -21,7 +29,7 @@ export const GUIDES: Guide[] = [
     slug: "track-client-nutrition",
     title: "How to Track Your Clients' Nutrition as a Personal Trainer",
     description:
-      "A practical system for tracking client nutrition: which method to use, what to measure, how to review it weekly without burning out, and how to give feedback that sticks.",
+      "Which method to use, what to measure, how to review it each week without burning out, and how to give feedback that sticks. A system you can start today.",
     published: "2026-10-04",
     updated: "2026-12-10",
     readMinutes: 7,
@@ -39,7 +47,7 @@ export const GUIDES: Guide[] = [
     slug: "food-diary-vs-photo-logging",
     title: "Food Diaries vs. Photo Logging: What Works Better for Clients?",
     description:
-      "Written food diaries, calorie-counting apps and photo food diaries compared on effort, accuracy and trainer workload, with what the research says and when to use each.",
+      "Written diaries, calorie-counting apps and photo logs compared on effort, accuracy and trainer workload, with what the research says and when to use each.",
     published: "2026-10-04",
     updated: "2026-12-10",
     readMinutes: 8,

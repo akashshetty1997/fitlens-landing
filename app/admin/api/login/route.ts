@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
   const probe = await fetchDashboard(token, "?period=7").catch(() => null);
   if (!probe) return json({ error: "Couldn't reach FitLens. Try again in a moment." }, 502);
-  if (probe.status === 403) return json({ error: "This account isn't a FitLens staff account." }, 403);
+  if (probe.status === 403) return json({ error: "This account isn't a FitLens AI staff account." }, 403);
   if (!probe.ok) return json({ error: "Couldn't load the dashboard. Try again." }, 502);
 
   (await cookies()).set(sessionCookie(token, SESSION_MAX_AGE));
