@@ -156,7 +156,7 @@ const pilotFacts = [
   ["Free for up to 5 clients", "Early trainers who were given 10 free clients keep them. Coaching more? Email us and we'll add room."],
   ["Clients always free", "Your clients never pay to use FitLens AI."],
   ["iPhone and Android", "FitLens AI is on the App Store and Google Play now."],
-  ["Private by default", "No ads. Data is never sold, and clients can delete their account any time."],
+  ["No ads, never sold", "Your data is never sold, and clients can delete their account any time."],
 ];
 
 // Every feature in the app today, grouped. The hero's feature count comes

@@ -59,7 +59,7 @@ export default function TermsPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Terms of Service
             </h1>
-            <p className="text-ink-2">Last updated: December 30, 2026</p>
+            <p className="text-ink-2">Last updated: December 31, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -86,10 +86,8 @@ export default function TermsPage() {
                 1. Eligibility
               </h2>
               <p>
-                You must be at least 13 years old, or the minimum age required
-                in your country, to use FitLens AI. If you are under 18, you
-                confirm that a parent or legal guardian has reviewed these Terms
-                and agrees to your use where required by law. You may not use
+                You must be at least 18 years old to use FitLens AI. You may
+                not use
                 FitLens AI if applicable law prohibits you from doing so.
               </p>
             </section>
@@ -144,8 +142,10 @@ export default function TermsPage() {
                 exercise, or treatment.
               </div>
               <div className="mt-4 rounded-2xl border border-amber/40 bg-amber/10 p-5 text-ink">
-                Workout plans in FitLens AI are written by trainers, not by
-                FitLens AI. Exercise carries a risk of injury. Check with a
+                Workout plans in FitLens AI are written or approved by
+                trainers, or are ready-made plans you pick yourself. FitLens
+                AI can draft a plan, but a trainer decides whether to use it.
+                Exercise carries a risk of injury. Check with a
                 qualified professional before starting a new program, use
                 weights and form you can manage safely, and stop if you feel
                 pain or discomfort. Trainers are responsible for the plans,
@@ -174,8 +174,7 @@ export default function TermsPage() {
                 4. Your content
               </h2>
               <p>
-                You keep ownership of the photos, meal descriptions, voice
-                input, messages, notes, posts, comments, workout logs, demo
+                You keep ownership of the photos, meal descriptions, messages, notes, posts, comments, workout logs, demo
                 videos, custom exercises, tasks, and other material you submit
                 to FitLens AI (&quot;Your Content&quot;). You give FitLens AI a
                 worldwide, non-exclusive, royalty-free license to host, store,
@@ -202,12 +201,15 @@ export default function TermsPage() {
                 descriptions you add; the FitLens AI assistant sends a trainer&apos;s
                 questions and the data of clients who allowed it, or, for
                 people without a trainer, their own messages, profile, food
-                preferences, meals and weight. The FitLens AI assistant is not a trainer or a medical
+                preferences, meals, water, workouts and weight. FitLens AI for
+                meal plans sends the meals a trainer is writing and any recipe
+                text they paste. The FitLens AI assistant is not a trainer or a medical
                 professional, and it only changes your plan, goal or
                 weigh-ins after you confirm. The app asks
                 for your permission before it sends anything to an AI provider,
-                and nothing is sent if you say no. You can turn each feature
-                off at any time in your Profile. Our providers don&apos;t use
+                and nothing is sent if you say no. Clients can turn each
+                feature off at any time in Settings. Trainers can ask us to
+                turn theirs off at contact@usefitlens.com. Our providers don&apos;t use
                 this data to train AI models. Our{" "}
                 <Link className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80" href="/privacy-policy">
                   Privacy Policy
@@ -282,8 +284,9 @@ export default function TermsPage() {
                 7. Suspension and termination
               </h2>
               <p>
-                You may stop using FitLens AI at any time and request deletion of
-                your account by emailing{" "}
+                You may stop using FitLens AI at any time. You can delete your
+                account in the app (Profile, Settings, Delete account) or by
+                emailing{" "}
                 <a
                   className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
                   href="mailto:contact@usefitlens.com"

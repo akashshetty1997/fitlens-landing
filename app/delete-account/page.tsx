@@ -30,7 +30,7 @@ const deleted = [
   "Calendar events and sessions you created, and your Google Calendar connection",
   "FitLens AI assistant conversations and workout drafts, and coaching profiles (the notes a trainer keeps about you, or that you kept as a trainer)",
   "Anything the FitLens AI assistant kept from your data, if you were a client who turned it on",
-  "Problem reports you sent, including their screenshots",
+  "Problem reports you sent, including their screenshots, from our database",
   "Your notification settings and device push tokens",
 ];
 
@@ -56,9 +56,9 @@ export default function DeleteAccountPage() {
             <h2 className="mb-3 text-lg font-semibold">In the app</h2>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-ink/70">
               <li>Open FitLens AI and sign in.</li>
-              <li>Go to the Profile tab.</li>
+              <li>Go to the Profile tab and tap Settings.</li>
               <li>Scroll down and tap Delete account.</li>
-              <li>Confirm. Your account is deleted straight away.</li>
+              <li>Type DELETE and confirm. Your account is deleted straight away.</li>
             </ol>
           </div>
 
@@ -91,9 +91,12 @@ export default function DeleteAccountPage() {
         <p className="mt-4 leading-7 text-ink/70">
           Your account and the data above are removed from the live service.
           If another user reported something you posted, that safety report is
-          kept for moderation records, no longer linked to your account. Copies
-          may remain in encrypted backups for up to 30 days before those
-          backups are deleted.
+          kept for moderation records, no longer linked to your account. Problem
+          and safety reports are also emailed to our support mailbox: email us
+          and we delete those too, except safety reports we must keep.
+          Analytics linked to your user ID stay with our analytics provider,
+          PostHog, until you ask us to delete them. Copies may remain in our
+          database backups for up to 30 days before those backups are deleted.
           If you were a trainer&apos;s client, your trainer loses access to your
           data as soon as your account is deleted. If you were a trainer,
           workout plans and custom exercises you wrote stay attached to the

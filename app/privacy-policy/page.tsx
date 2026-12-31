@@ -171,12 +171,11 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">Content you provide:</strong>{" "}
-                  meal photos, text descriptions, barcode data, voice-based meal
-                  input or its transcription, trainer notes, messages, squad
+                  meal photos, text descriptions, barcode data, trainer notes, messages, squad
                   posts, comments, and reactions; and, for trainers, exercise
                   demo videos (including their sound) that you record or
                   choose, video links you add, and custom exercises with their
-                  names, instructions, and photos.
+                  names and instructions.
                 </li>
                 <li>
                   <strong className="text-ink">Your plan:</strong> if you make
@@ -219,8 +218,8 @@ export default function PrivacyPolicyPage() {
                     Device and usage information:
                   </strong>{" "}
                   device identifiers or push-notification tokens, app activity,
-                  logs, approximate technical information, and information
-                  needed to keep the Services secure and reliable. The app reads
+                  logs, your IP address and other technical information (such
+                  as your device type), and information needed to keep the Services secure and reliable. The app reads
                   your device&apos;s motion sensor on the device only to notice
                   a shake for problem reports; motion data is not stored or
                   sent to us.
@@ -341,7 +340,9 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">With people you choose:</strong>{" "}
                   information may be visible to your assigned trainer or to
                   members of a squad when you use those features. Your trainer
-                  can see the meals and workouts you log and the tasks you
+                  can see your profile details (such as your age, height,
+                  weight and goals), the meals and workouts you log, your
+                  water, your weight history and progress, and the tasks you
                   share. If you turn on sharing in Health settings, your
                   trainer can also see your daily steps and how long you slept,
                   but not when you fell asleep or woke up. A
@@ -356,8 +357,10 @@ export default function PrivacyPolicyPage() {
                   you are a trainer, your clients can open a page with your
                   name, photo, what you help with, certifications, years of
                   experience and what you write about yourself. The price you
-                  charge is shown only if you turn that on. You can change your
-                  answers in Edit profile.
+                  charge is shown only if you turn that on. You can change
+                  your answers in Edit profile. Pictures your clients share
+                  from the app, such as a finished workout, can show your name
+                  and photo.
                 </li>
                 <li>
                   <strong className="text-ink">Your squad profile:</strong>{" "}
@@ -376,12 +379,14 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-ink">For meal analysis:</strong> when
                   you use photo or text meal logging, and only after you agree
                   in the app, we send the meal photo or description you add to
-                  OpenAI to estimate calories and nutrients, to make a picture of
-                  a meal you described, and to find where each food is in the
-                  picture. Nothing else from
-                  your account is sent with it, and OpenAI does not use it to
+                  OpenAI to estimate calories and nutrients (also for an
+                  ingredient you add or change), to name the meal, to make a
+                  picture of a meal you described, and to find where each food
+                  is in the picture. Nothing else from your account is sent
+                  with it, except that a photo&apos;s web address contains
+                  your account number, and OpenAI does not use it to
                   train its models. You can turn AI meal analysis off at any
-                  time in your Profile. We then stop sending your meal photos
+                  time in Settings. We then stop sending your meal photos
                   and descriptions, and the app asks again before you next log
                   a meal with a photo or description. Meals you already logged
                   stay in your account.
@@ -412,8 +417,9 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">For the FitLens AI assistant:</strong>{" "}
-                  when a trainer uses it, we send their question and the data
-                  needed to answer it, only from clients who have turned it on,
+                  when a trainer uses it, we send their question, or a request
+                  to suggest a short check-in message, and the data needed for
+                  it, only from clients who have turned it on,
                   to Anthropic, the company that makes the Claude AI model. See{" "}
                   <a
                     className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80"
@@ -534,8 +540,8 @@ export default function PrivacyPolicyPage() {
                 Clients can choose to add their plan to Google Calendar. FitLens AI
                 then creates a separate calendar named &quot;FitLens AI&quot; in
                 their Google account and adds all-day entries for the next two
-                weeks: the name of each day&apos;s workout and its number of
-                exercises, and the names and calories of that day&apos;s planned
+                weeks: the name of each day&apos;s workout, its plan and its
+                number of exercises, and the names and calories of that day&apos;s planned
                 meals. We receive their Google account email address and
                 permission to manage only calendars FitLens AI creates; we cannot
                 see their other calendars or events, and we read nothing back
@@ -611,7 +617,7 @@ export default function PrivacyPolicyPage() {
                 weight, a weigh-in to log or a weigh-in reminder, but nothing
                 is saved until you tap Confirm. Your email address, phone
                 number, password and photos are not sent. You can turn it off
-                in your Profile at any time; it then asks again before you
+                in Settings at any time; it then asks again before you
                 use it. If you later connect a trainer, the FitLens AI assistant chat is
                 replaced by chat with your trainer, and your trainer cannot
                 see your FitLens AI assistant chats.
@@ -636,9 +642,10 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">What is sent.</strong> The
-                  trainer&apos;s question and, for clients who have turned it
-                  on, the data needed to answer it: their profile and goals,
-                  the coaching profile their trainer keeps, the meals they log
+                  trainer&apos;s question, or a request to suggest a short
+                  check-in message, and, for clients who have turned it on,
+                  the data needed for it: their name, profile and goals, the
+                  coaching profile and injury notes their trainer keeps, the meals they log
                   with their nutrition, the water they log, their workouts, weight and progress,
                   and their messages with their trainer, past and future.
                   Steps and sleep are included only if the client shares them
@@ -775,9 +782,9 @@ export default function PrivacyPolicyPage() {
                   , and we will stop sending their meals.
                 </li>
                 <li>
-                  You can turn AI meal analysis off, or back on, in your Profile
-                  at any time. Without a trainer, you can turn the FitLens AI assistant
-                  off in your Profile. You can delete a FitLens AI assistant chat at any
+                  You can turn AI meal analysis off, or back on, in Settings
+                  at any time. Without a trainer, you can turn the FitLens AI
+                  assistant off there too. You can delete a FitLens AI assistant chat at any
                   time.
                 </li>
                 <li>
@@ -822,8 +829,8 @@ export default function PrivacyPolicyPage() {
                 we delete your account data, including your logged workouts,
                 shared tasks, demo videos, synced steps and sleep, calendar
                 events, your Google Calendar connection, FitLens AI assistant
-                conversations and coaching profiles, and problem reports,
-                as described on
+                conversations and coaching profiles, and problem reports, as
+                described on
                 our{" "}
                 <Link className="text-ink underline decoration-accent decoration-2 underline-offset-2 hover:opacity-80" href="/delete-account">
                   account deletion page
@@ -831,10 +838,25 @@ export default function PrivacyPolicyPage() {
                 .
               </p>
               <p className="mt-4">
+                A meal you delete is hidden straight away. It and its photo are
+                removed from our servers when you delete your account. Problem
+                and safety reports are also emailed to our support mailbox.
+                Email us and we will delete those emails too, except safety
+                reports we must keep. Analytics linked to your user ID stay
+                with PostHog until you ask us to delete them.
+              </p>
+              <p className="mt-4">
+                If you add a FitLens AI widget to your phone, it shows your
+                meals, targets and photos (for trainers, their clients&apos;
+                names, photos and meals) to anyone who can see your screen. A
+                copy is kept on your phone and removed when you sign out.
+              </p>
+              <p className="mt-4">
                 Messages are sent over encrypted connections. Chat messages
                 between you and your trainer, and FitLens AI assistant
                 conversations, are also stored encrypted in our database, and
-                our staff admin tools do not show chat content. This is not
+                our staff admin tools do not show chat content, except a
+                message someone reports. This is not
                 end-to-end encryption: our servers can decrypt messages to
                 provide the Services, for example when your trainer asks the
                 FitLens AI assistant to search your chat.
@@ -852,11 +874,10 @@ export default function PrivacyPolicyPage() {
                 Children&apos;s privacy
               </h2>
               <p>
-                FitLens AI is not directed to children under 13, and we do not
-                knowingly collect personal information from children under 13.
-                If you believe a child has provided us with personal
-                information, please contact us so we can take appropriate
-                action.
+                FitLens AI is for adults. It is not directed to anyone under
+                18, and we do not knowingly collect personal information from
+                anyone under 18. If you believe someone under 18 has given us
+                personal information, please contact us so we can delete it.
               </p>
             </section>
 
