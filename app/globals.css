@@ -127,6 +127,8 @@
 html {
   scroll-behavior: smooth;
 }
+/* black behind the page too, for overscroll */
+html:has(.landing), body:has(.landing) { background: #000; }
 
 /* Site theme: the FitLens app's own tokens (fitness-app/constants/theme.js).
    Light by default; dark when the visitor's system is in dark mode.
@@ -155,11 +157,13 @@ html {
   --ink: #fafafa;
   --ink-2: #a1a1aa;
   --accent: #f97316;
-  --accent-text: #fb923c;
-  --on-accent: #09090b;
+  --accent-text: #f97316;
+  --on-accent: #ffffff;
   --protein: #a6ff00;
   --carbs: #ffd60a;
   --fat: #bf5af2;
+  /* keeps the nav's top margin inside, or a white strip shows above it */
+  display: flow-root;
   background: var(--paper);
   color: var(--ink);
   color-scheme: dark;
@@ -175,6 +179,11 @@ html {
   font-family: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.035em;
 }
+
+/* Orange buttons: the app's own "Lit" values (fitness-app/constants/theme.js, BUTTONS).
+   Small words sit on the deeper pair (4.5:1); .btn-main is for bold labels of 19px and up. */
+.landing .bg-accent.text-on-accent { background: linear-gradient(#ce4a06, #c24303); box-shadow: inset 0 1px 0 #e8773a; }
+.landing .bg-accent.text-on-accent.btn-main { background: linear-gradient(#f5711f, #e25a0a); box-shadow: inset 0 1px 0 #f79050, 0 12px 40px -12px rgb(249 115 22 / 0.55); }
 
 /* Hero over the background video: dark in both themes. The video sits under
    a 66% black overlay, so white text stays above 7:1 and --ink-2 above 5:1
@@ -489,25 +498,33 @@ html {
 @keyframes count-up { from { --count: 1; } to { --count: 21; } }
 
 /* ---------- Home: hero hand-off scene and video scene ---------- */
-.landing .hero-orange {
-  --ink: #0c0a09;
-  --ink-2: rgb(12 10 9 / 0.8);
-  --line: rgb(12 10 9 / 0.25);
-  --paper: rgb(255 255 255 / 0.94);
-  --accent: #0c0a09;
-  --accent-text: #431407;
-  --on-accent: #ffffff;
-  color: var(--ink);
-}
+/* White words on black, lit by the brand orange (#f97316, the same as the app) */
+.landing .hero-lit input { background: #18181b; border-color: #3f3f46; }
+.landing .hero-lit input::placeholder { color: var(--ink-2); }
 .hs-card {
   position: relative;
   border-radius: 40px;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 0%, #fdba74 0%, #f97316 40%, #9a3412 85%, #431407 100%);
+  background: #000;
   text-align: center;
   padding: 96px 20px 300px;
   margin: 12px 12px 0;
 }
+/* Laptop screens: everything up to the store buttons fits above the horizon */
+@media (min-width: 1180px) and (max-height: 919px) {
+  .hs-title { font-size: 84px; }
+  .hs-lede { max-width: 760px; }
+  .hs-how { display: none; }
+}
+@media (min-width: 1180px) and (max-height: 780px) {
+  .hs-title { font-size: 72px; }
+  .landing .hs-card { padding-top: 40px; }
+}
+/* The sunrise: a dark curve with a brand-orange rim. The phone rises from it */
+.hs-card::before, .hs-card::after { content: ""; position: absolute; left: 50%; translate: -50% 0; pointer-events: none; }
+.hs-card::before { bottom: 0; width: 100%; height: 420px; background: radial-gradient(62% 72% at 50% 78%, rgb(249 115 22 / 0.6), rgb(249 115 22 / 0.2) 50%, transparent 100%); }
+.hs-card::after { top: calc(100% - 190px); width: max(150%, 900px); aspect-ratio: 2.6; border-radius: 50%; background: #000; box-shadow: 0 -2px 6px #ffd9b0, 0 -6px 26px #f97316, 0 -14px 80px rgb(249 115 22 / 0.75), inset 0 14px 60px -10px rgb(249 115 22 / 0.55); }
+.hs-card > * { position: relative; z-index: 1; }
 .hs-phone { position: relative; width: min(300px, 72vw); margin: -260px auto 0; z-index: 3; }
 .hs-rings { display: none; position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
 .hs-cap { max-width: 380px; }
@@ -528,7 +545,9 @@ html {
   @supports (animation-timeline: view()) {
     .hs { height: 560vh; view-timeline-name: --hs; }
     .hs-stk { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-    .hs-card { position: absolute; inset: 12px 16px; margin: 0; padding-top: 120px; animation: hs-card linear both; animation-timeline: --hs; animation-range: contain 0% contain 20%; }
+    .hs-card::before { height: 420px; background: radial-gradient(48% 60% at 50% 74%, rgb(249 115 22 / 0.5), rgb(249 115 22 / 0.16) 55%, transparent 100%); }
+    .hs-card::after { top: calc(100% - 140px); aspect-ratio: 3.6; }
+    .hs-card { position: absolute; inset: 0; border-radius: 0; margin: 0; padding-top: clamp(64px, 11vh, 120px); animation: hs-card linear both; animation-timeline: --hs; animation-range: contain 0% contain 20%; }
     /* Phone and pieces scale with the window height and sit below the floating nav */
     .hs { --pw: min(300px, calc((100vh - 150px) * 0.46)); }
     .hs-phone { position: absolute; left: 50%; top: calc(50% + 35px); width: var(--pw); margin: calc(var(--pw) * -1.09) 0 0 calc(var(--pw) / -2); animation: hs-phone linear both; animation-timeline: --hs; animation-range: contain 0% contain 20%; }
@@ -567,7 +586,7 @@ html {
     .vpill.p4 { animation: p-in linear both; animation-timeline: --vs; animation-range: contain 81% contain 89%; }
   }
 }
-@keyframes hs-card { to { transform: translateY(-70%) scale(0.9); opacity: 0; } }
+@keyframes hs-card { to { transform: translateY(-70%); opacity: 0; } }
 @keyframes hs-phone { from { transform: translateY(calc(50vh + 240px)) scale(1.04); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes cap-a { 0% { opacity: 0; transform: translateY(40px); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-40px); } }

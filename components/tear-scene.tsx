@@ -156,7 +156,7 @@ const SWAPS: { before: string; lead: string; rest: string; color: string; screen
     lead: "Every client",
     rest: "on one screen.",
     color: "#FB923C",
-    screen: { src: "/screens/ios/client-detail.webp", alt: "Client page with meals to review, adherence, meals logged and weight change this week" },
+    screen: { src: "/screens/ios/client-detail.webp", alt: "Client page: 76% of the plan followed this week, meals to check and adherence day by day" },
   },
   {
     before: "Food photos in a chat.",
@@ -170,14 +170,14 @@ const SWAPS: { before: string; lead: string; rest: string; color: string; screen
     lead: "Workout plans",
     rest: "ticked set by set.",
     color: "#4ADE80",
-    screen: { src: "/screens/ios/workout-builder.webp", alt: "Workout plan editor with sets, reps, weight and rest for each exercise" },
+    screen: { src: "/screens/ios/workout-builder.webp", alt: "Workout plan with its three days, the sets and reps for each exercise, and the clients who have it" },
   },
   {
     before: "Food diaries in screenshots.",
     lead: "Meal plans",
     rest: "written once.",
     color: "#FACC15",
-    screen: { src: "/screens/ios/meal-plans.webp", alt: "Meal plan library with plans shared with clients" },
+    screen: { src: "/screens/ios/meal-plans.webp", alt: "Meal plan with calories, macros, its meals and the clients who have it" },
   },
 ];
 

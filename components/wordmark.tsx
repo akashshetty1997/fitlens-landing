@@ -10,7 +10,7 @@ export function Wordmark() {
       className="flex items-center gap-2 text-ink"
     >
       <LogoMark className="h-7 w-7" />
-      <span className="text-[17px] font-semibold tracking-tight">FitLens AI</span>
+      <span className="whitespace-nowrap text-[17px] font-semibold tracking-tight">FitLens AI</span>
     </Link>
   );
 }

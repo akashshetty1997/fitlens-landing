@@ -67,16 +67,16 @@ const ios = (file: string, alt: string): Screen => ({ src: `/screens/ios/${file}
 
 const screens = {
   dashboard: ios("dashboard", "FitLens AI trainer Summary: 3 clients need you today, who logged today and adherence this week"),
-  clientDetail: ios("client-detail", "Client page with meals to review, adherence, meals logged and weight change this week"),
-  mealReview: ios("meal-review", "Trainer reviewing a client's logged meal with its photo, calories and macros"),
-  builder: ios("workout-builder", "Workout plan editor with sets, reps, weight and rest for each exercise"),
+  clientDetail: ios("client-detail", "Client page: 76% of the plan followed this week, meals to check and adherence day by day"),
+  mealReview: ios("meal-review", "Trainer checking a client's dinner: its picture, calories, macros and what's in it"),
+  builder: ios("workout-builder", "Workout plan with its three days, the sets and reps for each exercise, and the clients who have it"),
   player: ios("workout-player", "Client workout player showing the exercise, weight, reps and a tick for every set"),
-  mealResult: ios("meal-result", "Meal logged from a photo with calories, protein, carbs and fat"),
-  mealPlans: ios("meal-plans", "Meal plan library with plans shared with clients"),
+  mealResult: ios("meal-result", "Meal photo with a calorie label on each food, then total calories, protein, carbs and fat"),
+  mealPlans: ios("meal-plans", "Meal plan with calories, macros, its meals and the clients who have it"),
   clientHome: ios("client-home", "Client home with calorie, protein and water rings for the day"),
   today: ios("workout-today", "Today's workout from the coach, with every exercise, set and rest time"),
   describe: ios("describe-meal", "Client describing a meal in one sentence to log it"),
-  journey: ios("journey", SCREENS.journey.alt),
+  journey: ios("journey", "Journey trail: 22 days in a row, the medals earned so far and the next one at 30 days"),
   celebration: ios("celebration", SCREENS.celebration.alt),
 } satisfies Record<string, Screen>;
 
@@ -140,7 +140,7 @@ const pilotFacts = [
 const featureGroups = [
   {
     title: "Trainer tools",
-    chips: [{ src: "/screens/chips/assistant.webp", h: 358, alt: "FitLens AI assistant answering how is Maya doing this week" }, { src: "/screens/chips/needs-you.webp", h: 331, alt: "Summary card: 3 clients need you today" }, { src: "/screens/chips/snapshot.webp", h: 226, alt: "Client week: 68% adherence, 78 meals logged, weight down 1.2 lbs" }],
+    chips: [{ src: "/screens/chips/assistant.webp", h: 358, alt: "FitLens AI assistant answering how is Maya doing this week" }, { src: "/screens/chips/needs-you.webp", h: 343, alt: "Summary card: 3 clients need you today" }, { src: "/screens/chips/snapshot.webp", h: 470, alt: "Maya Chen: 3 meals today, 76% of the plan followed this week" }],
     features: [
       { icon: Sparkles, name: "FitLens AI assistant", body: "Ask how a client's week went, or get a plan draft you edit and assign." },
       { icon: FileText, name: "PDF plan import", body: "Turn a PDF program or meal plan into an editable plan." },
@@ -156,7 +156,7 @@ const featureGroups = [
   },
   {
     title: "Workouts",
-    chips: [{ src: "/screens/chips/sets.webp", h: 438, alt: "Workout player: 95 lb by 8 reps, set 1 ticked, set 2 now" }, { src: "/screens/chips/rest.webp", h: 525, alt: "Rest timer counting down from 1:58" }, { src: "/screens/chips/builder.webp", h: 226, alt: "Plan editor: Barbell Bench Press, 4 sets of 8, 2 min rest" }],
+    chips: [{ src: "/screens/chips/sets.webp", h: 453, alt: "Workout player: 95 lb by 8 reps, set 1 ticked, set 2 now" }, { src: "/screens/chips/rest.webp", h: 525, alt: "Rest timer counting down from 1:58" }, { src: "/screens/chips/builder.webp", h: 276, alt: "Workout plan: Barbell Bench Press 4 by 8, Barbell Overhead Press 3 by 8" }],
     features: [
       { icon: CalendarDays, name: "Workout plan builder", body: "Weekly days or a rotation, with sets, reps, weight and rest." },
       { icon: Library, name: "650+ exercise library", body: "Search by muscle or equipment, with illustrations." },
@@ -171,7 +171,7 @@ const featureGroups = [
   },
   {
     title: "Nutrition",
-    chips: [{ src: "/screens/chips/meal-result.webp", h: 575, alt: "Meal logged from a photo: 301 kcal with protein, carbs and fat" }, { src: "/screens/chips/rings.webp", h: 326, alt: "Calorie, protein and water rings for the day" }, { src: "/screens/chips/describe.webp", h: 226, alt: "A meal described in one sentence" }],
+    chips: [{ src: "/screens/chips/meal-result.webp", h: 724, alt: "Meal photo with a calorie label on each food, 635 kcal in total" }, { src: "/screens/chips/rings.webp", h: 370, alt: "Calorie, protein and water rings for the day" }, { src: "/screens/chips/describe.webp", h: 226, alt: "A meal described in one sentence" }],
     features: [
       { icon: Camera, name: "Photo meal logging", body: "Snap a plate; FitLens AI estimates calories and macros." },
       { icon: Type, name: "Describe a meal", body: "Type what you ate in one sentence instead." },
@@ -351,15 +351,15 @@ function Hero() {
       <HeroScene
         dashboard={screens.dashboard}
         card={
-          <div className={container}>
+          <div className="mx-auto w-full max-w-6xl">
             <h1 className="mx-auto max-w-4xl">
-              <span className="block text-[15px] font-bold text-accent-text">Personal trainer app</span>{" "}
+              <span className="block text-[15px] font-bold tracking-normal text-accent-text">Personal trainer app</span>{" "}
               {/* the space keeps "app" and "More" separate words for search engines */}
-              <span className="mt-3 block text-[3rem] font-extrabold leading-[0.95] sm:text-7xl lg:text-[6.5rem]">
+              <span className="hs-title mt-3 block text-[min(3rem,12.2vw)] font-extrabold leading-[0.95] sm:text-7xl lg:text-[6.5rem]">
                 <span className="block">More clients.</span> <em className="block not-italic">Less chasing.</em>
               </span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-[17px] font-medium leading-7 text-ink-2">
+            <p className="hs-lede mx-auto mt-6 max-w-2xl text-[17px] font-medium leading-7 text-ink-2">
               FitLens AI is the personal trainer app for coaching nutrition and
               training in one place. Clients log meals with a photo and follow your
               workouts set by set; you get one dashboard that shows who needs you
@@ -369,7 +369,7 @@ function Hero() {
             <div className="mt-7 flex flex-col items-center gap-4">
               <PilotForm id="hero-email" agentTool />
               <StoreBadges placement="home-hero" />
-              <Link href="#how" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink">
+              <Link href="#how" className="hs-how inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-ink">
                 See how it works <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>

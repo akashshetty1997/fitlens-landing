@@ -9,19 +9,19 @@ import { ClipVideo } from "@/components/clip-video";
 
 // Parts of the Summary below the fold of the phone above, so each one adds detail
 const PIECES = [
-  { src: "/screens/pieces/inbox.webp", w: 720, h: 210, alt: "Inbox: unread messages and tasks waiting" },
-  { src: "/screens/pieces/review.webp", w: 720, h: 225, alt: "5 meals to review and the next booked session" },
-  { src: "/screens/pieces/needs-list.webp", w: 720, h: 523, alt: "Needs you: three clients with protein under target and days since their last log" },
-  { src: "/screens/pieces/trends.webp", w: 720, h: 330, alt: "Trends week on week: 1 client improving, 5 declining" },
-  { src: "/screens/pieces/recap.webp", w: 720, h: 139, alt: "November recap of your coaching month" },
+  { src: "/screens/pieces/inbox.webp", w: 720, h: 272, alt: "Inbox: unread messages and tasks waiting" },
+  { src: "/screens/pieces/review.webp", w: 720, h: 238, alt: "12 meals to review and the next session, with Maya Chen" },
+  { src: "/screens/pieces/needs-list.webp", w: 720, h: 522, alt: "Needs you: three clients with protein under target and days since their last log" },
+  { src: "/screens/pieces/trends.webp", w: 720, h: 357, alt: "Trends week on week: 2 clients improving, 5 declining" },
+  { src: "/screens/pieces/recap.webp", w: 720, h: 136, alt: "November recap: what your clients earned" },
 ];
 
-/** Orange hero card that hands off to the trainer Summary, then the Summary flies apart */
+/** Hero card that hands off to the trainer Summary, then the Summary flies apart */
 export function HeroScene({ card, dashboard }: { card: ReactNode; dashboard: Screen }) {
   return (
     <section className="hs" aria-label="FitLens AI personal trainer app">
       <div className="hs-stk">
-        <div className="hs-card hero-orange">{card}</div>
+        <div className="hs-card hero-lit">{card}</div>
         <div className="hs-rings" aria-hidden>
           <Rings sizes={[560, 860, 1160, 1460]} pulse />
         </div>

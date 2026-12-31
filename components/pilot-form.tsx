@@ -97,7 +97,7 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
   }
 
   return (
-    <div className="w-full max-w-lg">
+    <div className="w-full max-w-xl">
       <form
         onSubmit={handleSubmit}
         className="flex flex-col gap-2 sm:flex-row"
@@ -115,15 +115,15 @@ export function PilotForm({ id, agentTool = false }: { id: string; agentTool?: b
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@yourgym.com"
-          className="h-12 w-full rounded-full border border-line bg-paper px-5 text-base text-ink placeholder:text-ink-2/70 transition-colors focus:border-accent focus:outline-none"
+          className="h-[60px] w-full rounded-[22px] border border-line bg-paper px-5 text-base text-ink placeholder:text-ink-2/70 transition-colors focus:border-accent focus:outline-none"
         />
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[15px] font-semibold text-on-accent transition-opacity hover:opacity-90 disabled:opacity-60"
+          className="btn-main inline-flex h-[60px] shrink-0 items-center justify-center gap-2 rounded-[22px] whitespace-nowrap bg-accent px-3 text-[19px] font-bold text-on-accent sm:px-7 transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {status === "sending" ? "Joining…" : "Join the free trainer pilot"}
-          {status !== "sending" && <ArrowRight className="h-4 w-4" aria-hidden />}
+          {status !== "sending" && <ArrowRight className="hidden h-5 w-5 min-[380px]:block" aria-hidden />}
         </button>
       </form>
       {status === "error" && (
