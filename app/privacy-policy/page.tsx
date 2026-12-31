@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
               Privacy Policy
             </h1>
-            <p className="text-ink-2">Last updated: December 29, 2026</p>
+            <p className="text-ink-2">Last updated: December 30, 2026</p>
           </div>
 
           <div className="space-y-10 text-[15px] leading-7 text-ink-2">
@@ -180,7 +180,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-ink">Your plan:</strong> if you make
-                  a pass, the short plan on it: what would feel good, what
+                  a pass, what you&apos;re here for and, if you add them, what
                   you&apos;d do, the time of day, what gets in the way, and
                   what you&apos;d do on a day like that. Only you see it unless
                   you choose to let your trainer see it. You can change or
