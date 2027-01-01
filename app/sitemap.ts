@@ -9,7 +9,7 @@ const guideDates = GUIDES.map((g) => g.updated ?? g.published);
 const newestGuide = guideDates.reduce((a, b) => (a > b ? a : b));
 
 const pages: { path: string; updated: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }[] = [
-  { path: "/", updated: "2026-12-30", changeFrequency: "weekly", priority: 1 },
+  { path: "/", updated: "2027-01-01", changeFrequency: "weekly", priority: 1 },
   { path: "/for-trainers", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
   { path: "/free-app-for-personal-trainers", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
   { path: "/ai-for-personal-trainers", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.9 },
@@ -18,9 +18,9 @@ const pages: { path: string; updated: string; changeFrequency: "weekly" | "month
   { path: "/fit", updated: "2026-12-30", changeFrequency: "monthly", priority: 0.8 },
   { path: "/guides", updated: newestGuide, changeFrequency: "weekly", priority: 0.8 },
   { path: "/support", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/delete-account", updated: "2026-11-30", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/privacy-policy", updated: "2026-12-10", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", updated: "2026-12-30", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/delete-account", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/privacy-policy", updated: "2027-01-01", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", updated: "2027-01-01", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
