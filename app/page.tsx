@@ -177,8 +177,8 @@ export default function Home() {
       <Reviews />
       <Finale>
         <p>One meal, one walk or one workout is enough. FitLens AI is free on iPhone and Android.</p>
-        <StoreBadges placement="home-end" className="for-me mt-7! sm:flex-nowrap lg:justify-start!" />
-        <StoreBadges trainers placement="home-end-trainers" className="for-pro mt-7! sm:flex-nowrap lg:justify-start!" />
+        <StoreBadges placement="home-end" className="for-me mt-7! sm:[&>div]:flex-nowrap lg:justify-start!" />
+        <StoreBadges trainers placement="home-end-trainers" className="for-pro mt-7! sm:[&>div]:flex-nowrap lg:justify-start!" />
       </Finale>
       <SiteFooter />
     </main>

@@ -37,7 +37,7 @@ export default function MealPlanAppPage() {
       path={path}
       title={title}
       description={description}
-      updated="2026-12-31"
+      updated="2027-01-01"
       crumbs={[
         { name: "For trainers", path: "/for-trainers" },
         { name: "Meal plan app", path },

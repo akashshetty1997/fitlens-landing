@@ -1,7 +1,7 @@
 // Copy for /fit. Every string is from the approved preview; lib/fit.test.mjs checks the copy rules.
 
 export const FIT_PATH = "/fit";
-export const FIT_UPDATED = "2026-12-31";
+export const FIT_UPDATED = "2027-01-01";
 export const CTA = "Get started for free";
 export const FIT_TITLE = "FIT: Streaks, Milestones and Recaps";
 export const FIT_DESCRIPTION =

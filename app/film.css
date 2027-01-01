@@ -107,6 +107,7 @@
   .one .who-kind { position: static; }
   .one .who-foot { top: calc(var(--cy) + var(--fs) * (var(--right) * 0.54 + 0.12) + 20px); margin: 0; }
   .one .who-foot > div { flex-wrap: nowrap; justify-content: flex-start; width: max-content; }
+  .one .who-foot > div:has(> .store-note) { flex-wrap: wrap; }
   .last, .film .scene { position: relative; display: block; height: 100vh; min-height: 640px; padding: 0; text-align: left; --ph: min(80vh, 62vw); --pw: calc(var(--ph) * 0.4826); --cy: calc(50% + 30px); --gap: clamp(28px, 4vw, 76px); }
   .film .scene { --fs: min(clamp(3rem, 5.9vw - 3px, 8.5rem), 12.5vh, (50vw - var(--pw) / 2 - var(--gap) - 20px) / var(--len) / 0.54); }
   .last { --cy: 50%; }
@@ -220,7 +221,8 @@
 .try-shown { opacity: 1; pointer-events: auto; }
 .try-end p { font-size: 17cqw; font-weight: 800; line-height: 0.98; letter-spacing: -0.052em; }
 .try-end > span { font-size: max(15px, 5cqw); font-weight: 600; }
-.try-end > div { flex-direction: column; margin-top: 3cqw; }
+.try-end > div, .try-end > div > div { flex-flow: column; }
+.try-end > div { margin-top: 3cqw; }
 .try-end img { height: 15cqw; }
 .try-end > button { min-height: 44px; margin-top: 2cqw; padding: 0 16px; font-size: max(16px, 5cqw); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
 @media (min-width: 1000px) { .last.try { --ph: min(86vh, 62vw); --cy: calc(50% + 24px); } .try .scene-phone { width: var(--pw); } }

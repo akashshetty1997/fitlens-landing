@@ -14,7 +14,7 @@ export const GUIDES: Guide[] = [
     title: "Weekly Client Check-In Questions for Personal Trainers",
     description:
       "Ten weekly check-in questions to copy, a three-question version for busy weeks, and how to read the answers so you know what to change next.",
-    published: "2026-12-31",
+    published: "2027-01-01",
     readMinutes: 4,
   },
   {
