@@ -141,7 +141,9 @@ export default function Page() {
       <p>
         A target is only useful if the client can act on it in the moment.
         &ldquo;Hit 140 g of protein&rdquo; is clear. &ldquo;Eat cleaner&rdquo;
-        is not. When you set or update targets:
+        is not. Our <Link href="/macro-calculator">macro calculator</Link> gives
+        you starting numbers and a message to send. When you set or update
+        targets:
       </p>
       <ul>
         <li>

@@ -31,6 +31,7 @@ const TRAINER_PATHS = [
   "/workout-plans",
   "/meal-plan-app-for-personal-trainers",
   "/compare/",
+  "/macro-calculator",
   "/guides",
 ];
 export const isTrainerPage = (path: string) => TRAINER_PATHS.some((p) => path.startsWith(p));

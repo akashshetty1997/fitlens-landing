@@ -60,6 +60,7 @@ FitLens AI is on the App Store for iPhone (https://apps.apple.com/app/fitlens-ai
 - [AI assistant](https://usefitlens.com/ai-for-personal-trainers): the FitLens AI assistant for personal trainers: questions about client progress and nutrition, workout and meal plan drafts the coach reviews, PDF plan import, client consent
 - [Meal plan app for personal trainers](https://usefitlens.com/meal-plan-app-for-personal-trainers): writing one meal, a day or a week with calories and macros, sharing it with any number of clients, PDF import, AI drafts the trainer edits, FAQ
 - [Workout plans](https://usefitlens.com/workout-plans): workout plan app for personal trainers: building plans, what clients see, session logs, FAQ
+- [Macro calculator](https://usefitlens.com/macro-calculator): free calculator for trainers and clients, no sign-up: daily calories, protein, carbs and fat from the Mifflin-St Jeor equation, in pounds or kilos, with the math shown and a message to copy
 - [FIT](https://usefitlens.com/fit): FIT (Fitness Intelligence & Trends) in FitLens AI: meal-logging streaks with an automatic Streak Freeze, milestones and personal records kept in a Journey, weekly and monthly recaps, what trainers see; future directions are listed separately and are not available yet
 - [Support](https://usefitlens.com/support): contact and help
 - [Privacy Policy](https://usefitlens.com/privacy-policy)

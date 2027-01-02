@@ -18,6 +18,7 @@ export const CARDS: Record<string, Card> = {
   "/meal-plan-app-for-personal-trainers": { look: "paper", lines: ["Write a meal", "plan once."], sub: "Share it with every client it suits.", phone: "t-plans" },
   "/free-app-for-personal-trainers": { look: "paper", lines: ["Coach five", "clients free."], sub: "Meals and workouts in one app for personal trainers.", phone: "t-client" },
   "/compare/trainerize-alternative": { look: "black", lines: ["A Trainerize", "alternative."], sub: "Two apps for trainers, side by side.", phone: "t-analytics" },
+  "/macro-calculator": { look: "graphite", lines: ["Macros for", "your clients."], sub: "Calories, protein, carbs and fat. Free, no sign-up." },
   "/guides": { look: "green", lines: ["Guides for", "trainers."], sub: "Client nutrition, calorie counting and check-ins.", phone: "t-dash" },
   "/guides/client-check-in-questions": { look: "orange", lines: ["Ten check-in", "questions", "to copy."], sub: "A weekly check-in for personal trainers.", phone: "chat" },
   "/guides/personal-trainer-client-tracker": { look: "green", lines: ["A free client", "tracker."], sub: "A spreadsheet for Excel and Google Sheets. No sign-up." },

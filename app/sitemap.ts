@@ -16,6 +16,7 @@ const pages: { path: string; updated: string; changeFrequency: "weekly" | "month
   { path: "/compare/trainerize-alternative", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/workout-plans", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.9 },
   { path: "/meal-plan-app-for-personal-trainers", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/macro-calculator", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/workout-app", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/fit", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/for-clients", updated: "2027-01-01", changeFrequency: "monthly", priority: 0.8 },

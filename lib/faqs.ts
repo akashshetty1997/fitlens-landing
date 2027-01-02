@@ -143,6 +143,20 @@ export const FAQS = {
       a: "For up to 5 clients, FitLens AI costs nothing, AI meal photos included. Pricing above 5 clients isn't public yet, so a fair comparison at 20 or 50 clients isn't possible today.",
     },
   ],
+  "/macro-calculator": [
+    {
+      q: "Can I change a client's macros?",
+      a: "Yes. Treat the calculator's numbers as a first guess, because two people with the same details can burn different amounts. Watch the weekly average weight, and adjust the calories if it isn't moving as planned.",
+    },
+    {
+      q: "Why does the calculator sometimes take off less than 500 calories?",
+      a: "For a smaller or less active person, taking off 500 could go below what the body burns at rest, or below 1,200. The calculator stops before that and tells you.",
+    },
+    {
+      q: "Who should not use the macro calculator?",
+      a: "Anyone under 18, pregnant or breastfeeding, or anyone who has had an eating disorder. With a medical condition such as diabetes or kidney disease, ask a doctor or dietitian for the numbers.",
+    },
+  ],
   "/for-clients": [
     { q: "Do I have to pay?", a: "No. Clients always use FitLens AI for free." },
     {

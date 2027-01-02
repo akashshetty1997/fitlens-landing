@@ -26,7 +26,7 @@ export const NAV_LINKS = [
 const APP_PAGES = ["/", "/for-clients", SOLO_PATH, "/workout-app", "/fit"];
 
 // Pages without store buttons of their own
-const NO_BUTTONS = ["/guides", "/support", "/privacy-policy", "/terms", "/delete-account"];
+const NO_BUTTONS = ["/macro-calculator", "/guides", "/support", "/privacy-policy", "/terms", "/delete-account"];
 
 /** `lost`: the page not found, which has no store buttons of its own */
 export function SiteNav({ lost }: { lost?: boolean }) {

@@ -83,6 +83,7 @@ const PAGES: Entry[] = [
   { kind: "Page", who: "pro", title: "AI assistant for trainers", words: "artificial intelligence chatgpt assistant draft pdf import automate", href: "/ai-for-personal-trainers", text: "It drafts plans and answers questions about clients. You approve." },
   { kind: "Page", who: "pro", title: "Free app for personal trainers", words: "free plan pricing price cost compare software cheap", href: "/free-app-for-personal-trainers", text: "What is free for up to 5 clients, next to five other apps." },
   { kind: "Page", who: "pro", title: "Trainerize alternative", words: "abc trainerize truecoach everfit pt distinction versus vs compare comparison switch competitor", href: "/compare/trainerize-alternative", text: "FitLens AI and Trainerize, side by side." },
+  { kind: "Page", title: "Macro calculator", words: "tdee bmr macros calories protein carbs fat deficit maintenance targets calculate work out", href: "/macro-calculator", text: "Daily calories, protein, carbs and fat, ready to copy for a client." },
   { kind: "Page", title: "Get the app", words: "download install iphone android app store google play ios apk", href: "/#get-app", text: "On the App Store and Google Play." },
   { kind: "Page", title: "Contact and support", words: "interested newsletter updates question ask contact email help support bug problem broken not working talk human feedback password login", href: "/support", text: "Write to the FitLens AI team." },
   { kind: "Page", title: "Delete your account", words: "remove cancel close erase data account unsubscribe", href: "/delete-account", text: "In the app, or by email." },
@@ -91,7 +92,7 @@ const PAGES: Entry[] = [
 ];
 
 const soloPages = [SOLO_PATH, "/workout-app", "/for-clients"];
-const proPages = ["/free-app-for-personal-trainers", "/workout-plans", "/meal-plan-app-for-personal-trainers", "/compare/trainerize-alternative"];
+const proPages = ["/macro-calculator", "/free-app-for-personal-trainers", "/workout-plans", "/meal-plan-app-for-personal-trainers", "/compare/trainerize-alternative"];
 const whoOf = (path: string): Who | undefined => (soloPages.includes(path) ? "me" : proPages.includes(path) ? "pro" : undefined);
 
 export const ENTRIES: Entry[] = [

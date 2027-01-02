@@ -40,6 +40,7 @@ const FOOTER_GROUPS = [
     title: "Learn",
     links: [
       { href: "/guides", label: "Guides" },
+      { href: "/macro-calculator", label: "Macro calculator" },
       { href: "/#faq", label: "FAQ" },
       { href: "/support", label: "Support" },
     ],
